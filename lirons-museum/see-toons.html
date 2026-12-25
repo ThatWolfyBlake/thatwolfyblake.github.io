@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -110,6 +111,57 @@ nav button.active {
   box-shadow: 0 0 18px #ff9b3233;
 }
 
+/* CLASS SUBFILTERS */
+
+.subfilter-wrap {
+  display: none;
+  padding: 8px 0 2px;
+}
+
+.subfilter-wrap.visible {
+  display: block;
+}
+
+.subfilter-label {
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 0 0 7px 2px;
+}
+
+.subfilter-nav {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 7px;
+  scrollbar-width: thin;
+}
+
+.subfilter-nav button {
+  flex: 0 0 auto;
+  border: 1px solid #70401f;
+  background: #241006;
+  color: var(--beige);
+  padding: 8px 12px;
+  border-radius: 9px;
+  font: 750 .82rem system-ui;
+  cursor: pointer;
+  transition: .18s;
+}
+
+.subfilter-nav button:hover {
+  border-color: var(--orange);
+  color: var(--cream);
+}
+
+.subfilter-nav button.active {
+  background: #633016;
+  border-color: var(--orange);
+  color: var(--gold);
+}
+
 .section-head {
   display: flex;
   align-items: center;
@@ -142,7 +194,7 @@ nav button.active {
   margin: -6px 0 22px;
 }
 
-/* HOLIDAY EVENT BUTTON */
+/* EVENT BUTTON */
 
 .event-button-wrap {
   display: flex;
@@ -298,6 +350,21 @@ nav button.active {
   color: #a4e7bd;
 }
 
+.class-badge.summertides {
+  border-color: #4c9a9c;
+  background: #153c40;
+  color: #a8e9e8;
+}
+
+.class-badge.hm,
+.class-badge.hr,
+.class-badge.huc,
+.class-badge.hc {
+  border-color: #4c9a9c;
+  background: #153c40;
+  color: #a8e9e8;
+}
+
 .human-role {
   margin-top: 5px;
   color: var(--gold);
@@ -390,6 +457,7 @@ footer {
   </header>
 
   <div class="nav-wrap">
+
     <nav id="categoryNav" aria-label="Museum categories">
 
       <button class="active" data-category="Primary">Primary</button>
@@ -403,11 +471,18 @@ footer {
       <button data-category="Hallow">Hallow</button>
       <button data-category="EggHunter">EggHunter</button>
       <button data-category="Gifter">Gifter</button>
+      <button data-category="SummerTides">Summer Tides</button>
 
       <button data-category="All">All</button>
       <button data-category="Humans">Humans</button>
 
     </nav>
+
+    <div class="subfilter-wrap" id="subfilterWrap">
+      <p class="subfilter-label" id="subfilterLabel">Class filters</p>
+      <div class="subfilter-nav" id="subfilterNav"></div>
+    </div>
+
   </div>
 
   <main>
@@ -431,6 +506,8 @@ footer {
 
 <script>
 
+/* MAIN TOON CATEGORIES */
+
 const categories = {
 
   Primary: [
@@ -441,9 +518,9 @@ const categories = {
     "Don",
     "Countess Lockie",
     "Nixxy",
-    "K",
-    "M",
-    "J"
+    "Kellia Musikaix",
+    "Marikus Con Putter",
+    "Dr. Jainfer Lettrix"
   ],
 
   Mains: [
@@ -476,7 +553,8 @@ const categories = {
     "Harley",
     "Basley",
     "Cappy",
-    "Sleeper"
+    "Sleeper",
+    "Kooler Kyle"
   ],
 
   Uncommons: [
@@ -504,7 +582,10 @@ const categories = {
     "Henry"
   ],
 
-  EX: [],
+  EX: [
+    "Miss Cherry Chocolate",
+    "Toby Blossom"
+  ],
 
   Humans: {
     Founders: [
@@ -526,42 +607,133 @@ const categories = {
 };
 
 /*
-  Each toon can have up to three classes.
-  Holiday toons have their regular rarity and holiday class.
+  Holiday Toons use their actual Holiday rarity classes.
+
+  HM = Holiday Main
+  HR = Holiday Rare
+  HUC = Holiday Uncommon
+  HC = Holiday Common
+
+  Their regular rarity is NOT added as a second class.
 */
 
 const characterClasses = {
 
-  "Batly": ["Common", "Hallow"],
-  "Billy": ["Uncommon", "Hallow"],
-  "Harley": ["Rare", "Hallow"],
-  "Candy SugarTooth": ["Main", "Hallow"],
+  /* A Hallow */
 
-  "Eggsley": ["Common", "EggHunter"],
-  "Carrol Bluefield": ["Uncommon", "EggHunter"],
-  "Basley": ["Rare", "EggHunter"],
-  "Choccy Vanilloa": ["Main", "EggHunter"],
+  "Batly": ["HC", "Hallow"],
+  "Billy": ["HUC", "Hallow"],
+  "Harley": ["HR", "Hallow"],
+  "Candy SugarTooth": ["HM", "Hallow"],
 
-  "Henry": ["Common", "Gifter"],
-  "Frostey": ["Uncommon", "Gifter"],
-  "Cappy": ["Rare", "Gifter"],
-  "Fiona Starling": ["Main", "Gifter"]
+  /* The Great EggHunt */
+
+  "Eggsley": ["HC", "EggHunter"],
+  "Carrol Bluefield": ["HUC", "EggHunter"],
+  "Basley": ["HR", "EggHunter"],
+  "Choccy Vanilloa": ["HM", "EggHunter"],
+
+  /* Winter Gifting */
+
+  "Henry": ["HC", "Gifter"],
+  "Frostey": ["HUC", "Gifter"],
+  "Cappy": ["HR", "Gifter"],
+  "Fiona Starling": ["HM", "Gifter"],
+
+  /* Summer Tides */
+
+  "Kooler Kyle": ["HR", "SummerTides"]
 
 };
+
+/* HOLIDAY CLASS INFORMATION */
+
+const holidayClasses = {
+  HM: {
+    name: "Holiday Main",
+    group: "Mains"
+  },
+
+  HR: {
+    name: "Holiday Rare",
+    group: "Rares"
+  },
+
+  HUC: {
+    name: "Holiday Uncommon",
+    group: "Uncommons"
+  },
+
+  HC: {
+    name: "Holiday Common",
+    group: "Commons"
+  }
+};
+
+/* NORMAL CLASS INFORMATION */
+
+const normalClasses = {
+  Mains: {
+    label: "Main",
+    holidayCode: "HM"
+  },
+
+  Rares: {
+    label: "Rare",
+    holidayCode: "HR"
+  },
+
+  Uncommons: {
+    label: "Uncommon",
+    holidayCode: "HUC"
+  },
+
+  Commons: {
+    label: "Common",
+    holidayCode: "HC"
+  }
+};
+
+/* SHORT IMAGE FILENAMES */
+
+const toonImageNames = {
+  "Kellia Musikaix": "keila",
+  "Marikus Con Putter": "markus",
+  "Dr. Jainfer Lettrix": "jane",
+  "Miss Cherry Chocolate": "cherry",
+  "Toby Blossom": "toby",
+  "Kooler Kyle": "kk"
+};
+
+/* NICKNAMES USED IN TOON CARD PAGE URLS */
+
+const toonNicknames = {
+  "Kellia Musikaix": "Keila",
+  "Marikus Con Putter": "Markus",
+  "Dr. Jainfer Lettrix": "Jane",
+  "Miss Cherry Chocolate": "Cherry",
+  "Toby Blossom": "Toby",
+  "Kooler Kyle": "KK"
+};
+
+/* CATEGORY DESCRIPTIONS */
 
 const descriptions = {
 
   Primary: "Meet the museum's one-of-a-kind toon.",
   Leads: "The faces guiding the museum's story.",
-  Mains: "The main cast of Liron's Museum.",
-  Rares: "Meet the museum's rare toons.",
-  Uncommons: "Discover the uncommon members of the collection.",
-  Commons: "Meet the museum's common toons.",
-  EX: "Extraordinary exhibits. Coming soon.",
 
-  Hallow: "Meet the toons of the Halloween season.",
-  EggHunter: "Meet the toons of the Easter season.",
-  Gifter: "Meet the toons of the Christmas season.",
+  Mains: "Meet the museum's Main Toons.",
+  Rares: "Meet the museum's Rare Toons.",
+  Uncommons: "Discover the museum's Uncommon Toons.",
+  Commons: "Meet the museum's Common Toons.",
+
+  EX: "Extraordinary exhibits and experimental toons.",
+
+  Hallow: "Meet the toons of A Hallow.",
+  EggHunter: "Meet the toons of The Great EggHunt.",
+  Gifter: "Meet the toons of Winter Gifting.",
+  SummerTides: "Meet the toon of the Summer Tides event.",
 
   All: "Every toon in Liron's Museum, all in one place.",
 
@@ -569,18 +741,32 @@ const descriptions = {
 
 };
 
-/* HOLIDAY EVENT LINKS */
+/* EVENT PAGE LINKS */
 
 const eventLinks = {
   Hallow: "Hallow",
   EggHunter: "EggHunt",
-  Gifter: "Gifting"
+  Gifter: "Gifting",
+  SummerTides: "SummerTides"
 };
+
+/* ELEMENTS */
 
 const grid = document.getElementById("toonGrid");
 const title = document.getElementById("categoryTitle");
 const description = document.getElementById("categoryDescription");
 const nav = document.getElementById("categoryNav");
+
+const subfilterWrap = document.getElementById("subfilterWrap");
+const subfilterNav = document.getElementById("subfilterNav");
+const subfilterLabel = document.getElementById("subfilterLabel");
+
+/* CURRENT FILTER STATE */
+
+let currentCategory = "Primary";
+let currentSubfilter = null;
+
+/* HELPERS */
 
 function slugify(name) {
   return name.toLowerCase()
@@ -588,7 +774,59 @@ function slugify(name) {
     .replace(/^-|-$/g, "");
 }
 
-/* CREATE HOLIDAY EVENT BUTTON */
+function getAllToons() {
+  return [
+    ...categories.Primary,
+    ...categories.Leads,
+    ...categories.Mains,
+    ...categories.Rares,
+    ...categories.Uncommons,
+    ...categories.Commons,
+    ...categories.EX
+  ];
+}
+
+function getOriginalCategory(name) {
+  return Object.keys(categories).find(key =>
+    Array.isArray(categories[key]) &&
+    categories[key].includes(name)
+  );
+}
+
+function getHolidayCode(name) {
+  const classes = characterClasses[name] || [];
+
+  return classes.find(className =>
+    holidayClasses[className]
+  ) || null;
+}
+
+function isHolidayToon(name) {
+  return getHolidayCode(name) !== null;
+}
+
+/* GET BADGES */
+
+function getCharacterClasses(name, category) {
+
+  if (characterClasses[name]) {
+    return characterClasses[name].slice(0, 3);
+  }
+
+  const rarityLabels = {
+    Primary: "Primary",
+    Leads: "Lead",
+    Mains: "Main",
+    Rares: "Rare",
+    Uncommons: "Uncommon",
+    Commons: "Common",
+    EX: "EX"
+  };
+
+  return [rarityLabels[category] || category].slice(0, 3);
+}
+
+/* CREATE EVENT BUTTON */
 
 function createEventButton(category) {
 
@@ -612,35 +850,19 @@ function createEventButton(category) {
   return wrapper;
 }
 
-function getCharacterClasses(name, category) {
-
-  if (characterClasses[name]) {
-    return characterClasses[name].slice(0, 3);
-  }
-
-  const rarityLabels = {
-    Primary: "Primary",
-    Leads: "Lead",
-    Mains: "Main",
-    Rares: "Rare",
-    Uncommons: "Uncommon",
-    Commons: "Common",
-    EX: "EX"
-  };
-
-  return [rarityLabels[category] || category].slice(0, 3);
-}
+/* CREATE TOON CARD */
 
 function createCard(name, category, role = "") {
 
   const card = document.createElement("a");
   card.className = "toon-card";
 
-  const slug = slugify(name);
+  const slug = toonImageNames[name] || slugify(name);
+  const cardName = toonNicknames[name] || name;
 
   card.href =
     "/lirons-museum/toon-card.html?="
-    + encodeURIComponent(name);
+    + encodeURIComponent(cardName);
 
   card.setAttribute("aria-label", "View " + name);
 
@@ -650,7 +872,8 @@ function createCard(name, category, role = "") {
 
   const classHTML = classes.map(className => {
 
-    const classSlug = className.toLowerCase();
+    const classSlug = className.toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-");
 
     return `
       <span class="class-badge ${classSlug}">
@@ -692,28 +915,122 @@ function createCard(name, category, role = "") {
   return card;
 }
 
-function getAllToons() {
+/* SUBFILTER BUTTONS */
 
-  return [
-    ...categories.Primary,
-    ...categories.Leads,
-    ...categories.Mains,
-    ...categories.Rares,
-    ...categories.Uncommons,
-    ...categories.Commons,
-    ...categories.EX
+function showSubfilters(category) {
+
+  const settings = normalClasses[category];
+
+  if (!settings) {
+    subfilterWrap.classList.remove("visible");
+    subfilterNav.innerHTML = "";
+    currentSubfilter = null;
+    return;
+  }
+
+  subfilterWrap.classList.add("visible");
+  subfilterLabel.textContent = category + " filters";
+
+  const options = [
+    {
+      id: "Regular",
+      label: "Regular " + settings.label + "s"
+    },
+    {
+      id: "Holiday",
+      label: "Holiday " + settings.label + "s"
+    }
   ];
+
+  subfilterNav.innerHTML = "";
+
+  options.forEach(option => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.dataset.subfilter = option.id;
+    button.textContent = option.label;
+
+    button.classList.toggle(
+      "active",
+      option.id === currentSubfilter
+    );
+
+    subfilterNav.appendChild(button);
+
+  });
 
 }
 
-function render(category) {
+/* FILTER TOONS BY CLASS SUBFILTER */
 
-  title.textContent = category;
-  description.textContent = descriptions[category] || "";
+function getClassSubfilterToons(category, subfilter) {
+
+  const settings = normalClasses[category];
+
+  if (!settings) return [];
+
+  const toons = categories[category] || [];
+
+  if (subfilter === "Regular") {
+
+    return toons.filter(name => !isHolidayToon(name));
+
+  }
+
+  if (subfilter === "Holiday") {
+
+    return toons.filter(name =>
+      getHolidayCode(name) === settings.holidayCode
+    );
+
+  }
+
+  return [];
+}
+
+/* HUMANS */
+
+function renderHumans() {
+
+  const humans = categories.Humans;
+
+  const foundersTitle = document.createElement("h2");
+  foundersTitle.className = "subsection-title";
+  foundersTitle.style.gridColumn = "1 / -1";
+  foundersTitle.textContent = "Founders";
+  grid.appendChild(foundersTitle);
+
+  humans.Founders.forEach(name => {
+    grid.appendChild(createCard(name, "Humans", "Founder"));
+  });
+
+  const handlersTitle = document.createElement("h2");
+  handlersTitle.className = "subsection-title";
+  handlersTitle.style.gridColumn = "1 / -1";
+  handlersTitle.textContent = "Handlers";
+  grid.appendChild(handlersTitle);
+
+  humans.Handlers.forEach(name => {
+    grid.appendChild(createCard(name, "Humans", "Handler"));
+  });
+
+}
+
+/* MAIN RENDER FUNCTION */
+
+function render(category, subfilter = null) {
+
+  currentCategory = category;
+  currentSubfilter = subfilter;
+
+  title.textContent =
+    category === "SummerTides" ? "Summer Tides" : category;
 
   grid.innerHTML = "";
 
-  /* REMOVE PREVIOUS EVENT BUTTON */
+  /* REMOVE OLD EVENT BUTTON */
 
   const oldEventButton = document.querySelector(".event-button-wrap");
 
@@ -721,7 +1038,45 @@ function render(category) {
     oldEventButton.remove();
   }
 
-  /* ADD EVENT BUTTON WHEN A HOLIDAY CATEGORY IS SELECTED */
+  /* SHOW OR HIDE CLASS SUBFILTERS */
+
+  if (normalClasses[category]) {
+
+    if (!currentSubfilter) {
+      currentSubfilter = "Regular";
+    }
+
+    showSubfilters(category);
+
+  } else {
+
+    showSubfilters(null);
+
+  }
+
+  /* UPDATE DESCRIPTION */
+
+  if (normalClasses[category] && currentSubfilter) {
+
+    const settings = normalClasses[category];
+
+    description.textContent =
+      currentSubfilter === "Holiday"
+        ? "Meet the " + holidayClasses[settings.holidayCode].name + " Toons."
+        : "Meet the regular " + settings.label + " Toons.";
+
+    title.textContent =
+      currentSubfilter === "Holiday"
+        ? holidayClasses[settings.holidayCode].name
+        : "Regular " + settings.label + "s";
+
+  } else {
+
+    description.textContent = descriptions[category] || "";
+
+  }
+
+  /* ADD EVENT BUTTON */
 
   const eventButton = createEventButton(category);
 
@@ -729,53 +1084,58 @@ function render(category) {
     grid.before(eventButton);
   }
 
+  /* HUMANS FILTER */
+
   if (category === "Humans") {
-
-    const humans = categories.Humans;
-
-    const foundersTitle = document.createElement("h2");
-    foundersTitle.className = "subsection-title";
-    foundersTitle.textContent = "Founders";
-    grid.appendChild(foundersTitle);
-
-    humans.Founders.forEach(name => {
-      grid.appendChild(createCard(name, category, "Founder"));
-    });
-
-    const handlersTitle = document.createElement("h2");
-    handlersTitle.className = "subsection-title";
-    handlersTitle.style.gridColumn = "1 / -1";
-    handlersTitle.textContent = "Handlers";
-    grid.appendChild(handlersTitle);
-
-    humans.Handlers.forEach(name => {
-      grid.appendChild(createCard(name, category, "Handler"));
-    });
-
+    renderHumans();
     return;
   }
 
   let toons = [];
 
+  /* ALL TOONS */
+
   if (category === "All") {
 
     toons = getAllToons();
 
-  } else if (
+  }
+
+  /* EVENT FILTERS */
+
+  else if (
     category === "Hallow" ||
     category === "EggHunter" ||
-    category === "Gifter"
+    category === "Gifter" ||
+    category === "SummerTides"
   ) {
 
     toons = getAllToons().filter(name =>
       characterClasses[name]?.includes(category)
     );
 
-  } else {
+  }
+
+  /* CLASS SUBFILTERS */
+
+  else if (normalClasses[category]) {
+
+    toons = getClassSubfilterToons(
+      category,
+      currentSubfilter
+    );
+
+  }
+
+  /* OTHER CATEGORIES */
+
+  else {
 
     toons = categories[category] || [];
 
   }
+
+  /* EMPTY STATE */
 
   if (!toons.length) {
 
@@ -789,18 +1149,21 @@ function render(category) {
     return;
   }
 
+  /* DISPLAY CARDS */
+
   toons.forEach(name => {
 
-    const originalCategory = Object.keys(categories).find(key =>
-      Array.isArray(categories[key]) &&
-      categories[key].includes(name)
-    );
+    const originalCategory = getOriginalCategory(name);
 
-    grid.appendChild(createCard(name, originalCategory || category));
+    grid.appendChild(
+      createCard(name, originalCategory || category)
+    );
 
   });
 
 }
+
+/* MAIN CATEGORY NAVIGATION */
 
 nav.addEventListener("click", event => {
 
@@ -815,6 +1178,26 @@ nav.addEventListener("click", event => {
   render(button.dataset.category);
 
 });
+
+/* SUBFILTER NAVIGATION */
+
+subfilterNav.addEventListener("click", event => {
+
+  const button = event.target.closest("button[data-subfilter]");
+
+  if (!button) return;
+
+  const subfilter = button.dataset.subfilter;
+
+  subfilterNav.querySelectorAll("button").forEach(item => {
+    item.classList.toggle("active", item === button);
+  });
+
+  render(currentCategory, subfilter);
+
+});
+
+/* INITIAL PAGE */
 
 render("Primary");
 
