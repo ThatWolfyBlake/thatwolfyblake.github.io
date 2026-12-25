@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,7 +36,7 @@ body {
 }
 
 .page {
-  width: min(100% - 32px, 760px);
+  width: min(100% - 32px, 850px);
   margin: auto;
   padding: 30px 0 56px;
 }
@@ -144,11 +145,11 @@ nav a:hover {
 }
 
 .event-description {
-  max-width: 500px;
+  max-width: 550px;
   margin: auto;
   color: var(--beige);
   font-size: .98rem;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 /* SECTION HEADINGS */
@@ -183,21 +184,70 @@ nav a:hover {
 .section-description {
   color: var(--beige);
   margin: -6px 0 22px;
+  line-height: 1.6;
+}
+
+/* INFORMATION GRID */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.info-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #87431f;
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 100% 0%, #70351033, transparent 65%),
+    linear-gradient(160deg, #3b1d0d99, #241006d9);
+  box-shadow: 0 8px 24px #00000020;
+  transition: .2s;
+}
+
+.info-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.info-icon {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.info-card h3 {
+  color: var(--gold);
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+  font-weight: 850;
+}
+
+.info-card p {
+  color: var(--beige);
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.info-card.full {
+  grid-column: 1 / -1;
 }
 
 /* TOON GRID */
 
-.grid {
+.toon-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .toon-card {
   display: block;
   min-width: 0;
   text-align: center;
-  padding: 12px;
+  padding: 10px;
   border: 1px solid #87431f;
   border-radius: 15px;
   background: linear-gradient(160deg, #3b1d0d99, #241006d9);
@@ -265,13 +315,13 @@ nav a:hover {
   margin: 11px 0 1px;
   font-weight: 800;
   color: var(--cream);
-  font-size: 1rem;
+  font-size: .95rem;
   overflow-wrap: anywhere;
 }
 
-/* EVENT FEATURE */
+/* EVENT SPECIAL LOCATION */
 
-.feature-card {
+.location-card {
   position: relative;
   overflow: hidden;
   padding: 30px 22px;
@@ -284,35 +334,40 @@ nav a:hover {
   text-align: center;
 }
 
-.feature-icon {
-  font-size: 2.8rem;
+.location-icon {
+  font-size: 3rem;
   margin-bottom: 12px;
   filter: drop-shadow(0 0 12px #ff9b3255);
 }
 
-.feature-card h3 {
+.location-card h3 {
   margin: 0 0 10px;
   color: var(--gold);
   font-size: 1.5rem;
   font-weight: 850;
 }
 
-.feature-card p {
-  margin: 0;
+.location-card p {
+  max-width: 500px;
+  margin: auto;
   color: var(--beige);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-.feature-placeholder {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 9px 16px;
-  border: 1px dashed #a85a2b;
-  border-radius: 9px;
-  background: #2b140866;
-  color: var(--muted);
-  font-size: .8rem;
-  font-weight: 750;
+/* FUN FACT */
+
+.fun-fact {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--orange);
+  border-radius: 0 12px 12px 0;
+  background: #3b1d0d99;
+  color: var(--beige);
+  line-height: 1.7;
+}
+
+.fun-fact strong {
+  color: var(--gold);
 }
 
 /* UNKNOWN EVENT */
@@ -332,6 +387,18 @@ nav a:hover {
   margin-top: 0;
 }
 
+.error-card a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid #a85a2b;
+  border-radius: 9px;
+  background: #3b1d0d;
+  color: var(--gold);
+  font-weight: 750;
+  text-decoration: none;
+}
+
 /* FOOTER */
 
 footer {
@@ -343,10 +410,9 @@ footer {
 
 /* MOBILE */
 
-@media(max-width:520px) {
-
+@media(max-width:600px) {
   .page {
-    width: min(100% - 22px, 760px);
+    width: min(100% - 22px, 850px);
     padding-top: 22px;
   }
 
@@ -359,7 +425,7 @@ footer {
     font-size: .82rem;
   }
 
-  .grid {
+  .toon-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 11px;
   }
@@ -368,18 +434,20 @@ footer {
     padding: 9px;
   }
 
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-card.full {
+    grid-column: auto;
+  }
+
   .section-head h2 {
     font-size: 1.5rem;
   }
 
   .event-hero {
     padding: 32px 16px;
-  }
-}
-
-@media(min-width:680px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 </style>
@@ -408,57 +476,63 @@ footer {
 
   <main id="eventContent">
 
-    <!-- EVENT HERO -->
-
     <section class="event-hero">
       <span class="event-label">Museum Event</span>
-
       <h1 id="eventTitle">Loading...</h1>
-
       <p class="event-description" id="eventDescription"></p>
     </section>
 
-    <!-- SECTION 1: TOONS -->
+    <!-- SEASONAL TOONS -->
 
     <section>
-
       <div class="section-head">
-        <h2>Event Toons</h2>
+        <h2>Seasonal Toons</h2>
         <span class="line"></span>
       </div>
 
       <p class="section-description">
-        Meet the special toons featured in this event.
-        Select a toon to discover more about them.
+        Meet the special Toons featured in this seasonal event.
+        Select a Toon to discover more about them.
       </p>
 
-      <div class="grid" id="toonGrid"></div>
-
+      <div class="toon-grid" id="toonGrid"></div>
     </section>
 
-    <!-- SECTION 2: EVENT FEATURES -->
+    <!-- SEASONAL FEATURES -->
 
     <section>
-
       <div class="section-head">
-        <h2>Event Features</h2>
+        <h2>Seasonal Features</h2>
         <span class="line"></span>
       </div>
 
-      <div class="feature-card">
+      <div class="info-grid" id="featureGrid"></div>
+    </section>
 
-        <div class="feature-icon" id="featureIcon"></div>
+    <!-- SPECIAL LOCATION -->
 
-        <h3 id="featureTitle"></h3>
-
-        <p id="featureDescription"></p>
-
-        <div class="feature-placeholder" id="featurePlaceholder">
-          Coming Soon
-        </div>
-
+    <section>
+      <div class="section-head">
+        <h2>Special Location</h2>
+        <span class="line"></span>
       </div>
 
+      <div class="location-card">
+        <div class="location-icon" id="locationIcon"></div>
+        <h3 id="locationTitle"></h3>
+        <p id="locationDescription"></p>
+      </div>
+    </section>
+
+    <!-- FUN FACT -->
+
+    <section id="funFactSection" hidden>
+      <div class="section-head">
+        <h2>Fun Fact</h2>
+        <span class="line"></span>
+      </div>
+
+      <div class="fun-fact" id="funFact"></div>
     </section>
 
   </main>
@@ -471,7 +545,9 @@ footer {
 
 <script>
 
-/* CHARACTER DATA */
+/* =========================================
+   SEASONAL EVENT DATABASE
+========================================= */
 
 const events = {
 
@@ -479,9 +555,13 @@ const events = {
 
     title: "A Hallow",
 
+    shortName: "AH",
+
     description:
-      "Something mysterious is happening at Liron's Museum... " +
-      "Explore the Halloween collection and meet its special toons!",
+      "A Hallow is a seasonal event that introduces an exclusive " +
+      "Lobby location, a special shop, seasonal Toons, skins, and more.",
+
+    icon: "🎃",
 
     toons: [
       "Batly",
@@ -490,29 +570,86 @@ const events = {
       "Candy SugarTooth"
     ],
 
-    feature: {
+    features: [
 
-      icon: "🎃",
+      {
+        icon: "🏛️",
+        title: "Seasonal Lobby Location",
+        description:
+          "The Scary Salon is an exclusive seasonal location " +
+          "available during A Hallow."
+      },
 
-      title: "Trick or Treat",
+      {
+        icon: "🛍️",
+        title: "Seasonal Shop",
+        description:
+          "Candy's Shop is a seasonal shop exclusive to this event."
+      },
 
+      {
+        icon: "🎨",
+        title: "Seasonal Skins",
+        description:
+          "A Hallow introduces exclusive seasonal skins."
+      },
+
+      {
+        icon: "👹",
+        title: "Seasonal Beasts",
+        description:
+          "The Beast counterparts of this season's Toons " +
+          "become available during Runs."
+      },
+
+      {
+        icon: "👔",
+        title: "Seasonal Shopkeeper Outfits",
+        description:
+          "Shopkeepers receive exclusive seasonal outfits " +
+          "during the event."
+      },
+
+      {
+        icon: "🏅",
+        title: "Seasonal Badges",
+        description:
+          "Special A Hallow badges become obtainable."
+      },
+
+      {
+        icon: "🏛️",
+        title: "Seasonal Museum Run Floor",
+        description:
+          "A special seasonal Museum Run Floor becomes available " +
+          "every 5 floors."
+      }
+
+    ],
+
+    location: {
+      icon: "🏚️",
+      title: "Hallow's Haunted Manor",
       description:
-        "Get ready for some Halloween fun! " +
-        "Discover the event's special trick-or-treat feature.",
+        "A huge manor dedicated to scares and fun!"
+    },
 
-      placeholder: "Trick or Treat"
-
-    }
+    funFact:
+      "<strong>Billy</strong> is Chris Gravey's transgender brother."
 
   },
 
   EggHunt: {
 
-    title: "Great EggHunt",
+    title: "The Great EggHunt",
+
+    shortName: "TGE",
 
     description:
-      "The Easter season has arrived! " +
-      "Meet the special toons celebrating this egg-cellent event.",
+      "The Great EggHunt is a seasonal event that introduces an " +
+      "exclusive Lobby location, special shops, seasonal Toons, skins, and more.",
+
+    icon: "🥚",
 
     toons: [
       "Eggsley",
@@ -521,18 +658,69 @@ const events = {
       "Choccy Vanilloa"
     ],
 
-    feature: {
+    features: [
 
+      {
+        icon: "🏛️",
+        title: "Seasonal Lobby Location",
+        description:
+          "The Tour Egg Painting is an exclusive seasonal location " +
+          "available during The Great EggHunt."
+      },
+
+      {
+        icon: "🛍️",
+        title: "Seasonal Shops",
+        description:
+          "Choccy and Basley's Shop is a seasonal shop exclusive " +
+          "to this event."
+      },
+
+      {
+        icon: "🎨",
+        title: "Seasonal Skins",
+        description:
+          "The Great EggHunt introduces exclusive seasonal skins."
+      },
+
+      {
+        icon: "👹",
+        title: "Seasonal Beasts",
+        description:
+          "The Beast counterparts of this season's Toons " +
+          "become available during Runs."
+      },
+
+      {
+        icon: "👔",
+        title: "Seasonal Shopkeeper Outfits",
+        description:
+          "Shopkeepers receive exclusive seasonal outfits " +
+          "during the event."
+      },
+
+      {
+        icon: "🏅",
+        title: "Seasonal Badges",
+        description:
+          "Special Great EggHunt badges become obtainable."
+      },
+
+      {
+        icon: "🏛️",
+        title: "Seasonal Museum Run Floor",
+        description:
+          "A special seasonal Museum Run Floor becomes available " +
+          "every 5 floors."
+      }
+
+    ],
+
+    location: {
       icon: "🥚",
-
-      title: "Egg Hunting",
-
+      title: "Egg Hunting Workshop",
       description:
-        "Something is hidden around the museum... " +
-        "Get ready to explore and discover the Easter event feature!",
-
-      placeholder: "Egg Hunting"
-
+        "A huge Workshop dedicated to painting eggs and making Egg Hunts!"
     }
 
   },
@@ -541,9 +729,13 @@ const events = {
 
     title: "Winter Gifting",
 
+    shortName: "WG",
+
     description:
-      "Winter has arrived at Liron's Museum! " +
-      "Discover the festive toons and celebrate the season of giving.",
+      "Winter Gifting is a seasonal event that introduces an " +
+      "exclusive Lobby location, a special shop, seasonal Toons, skins, and more.",
+
+    icon: "❄️",
 
     toons: [
       "Henry",
@@ -552,25 +744,160 @@ const events = {
       "Fiona Starling"
     ],
 
-    feature: {
+    features: [
 
-      icon: "🎁",
+      {
+        icon: "🏛️",
+        title: "Seasonal Lobby Location",
+        description:
+          "The Tour Workshop is an exclusive seasonal location " +
+          "available during Winter Gifting."
+      },
 
-      title: "Open Gifts",
+      {
+        icon: "🛍️",
+        title: "Seasonal Shop",
+        description:
+          "Fiona's Shop is a seasonal shop exclusive to Winter Gifting."
+      },
 
+      {
+        icon: "🎨",
+        title: "Seasonal Skins",
+        description:
+          "Winter Gifting introduces exclusive seasonal skins."
+      },
+
+      {
+        icon: "👹",
+        title: "Seasonal Beasts",
+        description:
+          "The Beast counterparts of the season's Toons " +
+          "become available during Runs."
+      },
+
+      {
+        icon: "👔",
+        title: "Seasonal Shopkeeper Outfits",
+        description:
+          "Shopkeepers receive exclusive seasonal outfits " +
+          "during the event."
+      },
+
+      {
+        icon: "🏅",
+        title: "Seasonal Badges",
+        description:
+          "Special Winter Gifting badges become obtainable."
+      },
+
+      {
+        icon: "🏛️",
+        title: "Seasonal Museum Run Floor",
+        description:
+          "A special seasonal Museum Run Floor becomes available " +
+          "every 5 floors."
+      }
+
+    ],
+
+    location: {
+      icon: "🏭",
+      title: "Holiday Workshop",
       description:
-        "The museum is full of surprises! " +
-        "Discover the special gifts waiting for you this winter.",
+        "A huge Workshop dedicated to making gifts."
+    }
 
-      placeholder: "Open Gifts"
+  },
 
+  SummerTides: {
+
+    title: "Summer Tides",
+
+    shortName: "ST",
+
+    description:
+      "Summer Tides is a seasonal event that introduces an " +
+      "exclusive Lobby location, a special shop, a seasonal Toon, skins, and more.",
+
+    icon: "🌊",
+
+    toons: [
+      "Kooler Kyle"
+    ],
+
+    features: [
+
+      {
+        icon: "🏛️",
+        title: "Seasonal Lobby Location",
+        description:
+          "The Summer Shop is an exclusive seasonal location " +
+          "available during Summer Tides."
+      },
+
+      {
+        icon: "🛍️",
+        title: "Seasonal Shop",
+        description:
+          "Solaris and KK's Shop is a seasonal shop exclusive " +
+          "to this event."
+      },
+
+      {
+        icon: "🎨",
+        title: "Seasonal Skins",
+        description:
+          "Summer Tides introduces exclusive seasonal skins."
+      },
+
+      {
+        icon: "👹",
+        title: "Seasonal Beasts",
+        description:
+          "The Beast counterpart of this season's Toon " +
+          "becomes available during Runs."
+      },
+
+      {
+        icon: "👔",
+        title: "Seasonal Shopkeeper Outfits",
+        description:
+          "Shopkeepers receive exclusive seasonal outfits " +
+          "during the event."
+      },
+
+      {
+        icon: "🏅",
+        title: "Seasonal Badges",
+        description:
+          "Special Summer Tides badges become obtainable."
+      },
+
+      {
+        icon: "🏛️",
+        title: "Seasonal Museum Run Floor",
+        description:
+          "A special seasonal Museum Run Floor becomes available " +
+          "every 5 floors."
+      }
+
+    ],
+
+    location: {
+      icon: "🌊",
+      title: "Summer Park",
+      description:
+        "A huge indoor water park!"
     }
 
   }
 
 };
 
-/* UTILITIES */
+/* =========================================
+   UTILITIES
+========================================= */
 
 function slugify(name) {
 
@@ -580,20 +907,28 @@ function slugify(name) {
 
 }
 
-/* GET EVENT FROM URL */
+/* =========================================
+   GET EVENT FROM URL
+========================================= */
 
 function getEventFromURL() {
 
   const params = new URLSearchParams(window.location.search);
 
-  // Supports ?=Hallow, ?=EggHunt and ?=Gifting
-  // Also supports ?event=Hallow as an alternative.
+  // Supports:
+  // ?=Hallow
+  // ?=EggHunt
+  // ?=Gifting
+  // ?=SummerTides
+  // Also supports ?event=Hallow
 
   return params.get("") || params.get("event");
 
 }
 
-/* CREATE TOON CARDS */
+/* =========================================
+   CREATE TOON CARDS
+========================================= */
 
 function createToonCard(name) {
 
@@ -609,37 +944,69 @@ function createToonCard(name) {
 
   const slug = slugify(name);
 
-  card.innerHTML = `
+  const portrait = document.createElement("div");
+  portrait.className = "portrait";
 
-    <div class="portrait">
+  const img = document.createElement("img");
+  img.src = "/lirons-museum/assets/" + slug + ".png";
+  img.alt = name;
+  img.loading = "lazy";
 
-      <img
-        src="/lirons-museum/assets/${slug}.png"
-        alt="${name}"
-        loading="lazy"
-        onerror="
-          this.style.display='none';
-          this.nextElementSibling.style.display='grid';
-        "
-      >
+  const placeholder = document.createElement("span");
+  placeholder.className = "placeholder";
+  placeholder.textContent = name.charAt(0);
+  placeholder.style.display = "none";
+  placeholder.setAttribute("aria-hidden", "true");
 
-      <span
-        class="placeholder"
-        style="display:none"
-        aria-hidden="true"
-      >${name.charAt(0)}</span>
+  img.addEventListener("error", () => {
+    img.style.display = "none";
+    placeholder.style.display = "grid";
+  });
 
-    </div>
+  portrait.appendChild(img);
+  portrait.appendChild(placeholder);
 
-    <div class="toon-name">${name}</div>
+  const title = document.createElement("div");
+  title.className = "toon-name";
+  title.textContent = name;
 
-  `;
+  card.appendChild(portrait);
+  card.appendChild(title);
 
   return card;
 
 }
 
-/* RENDER EVENT */
+/* =========================================
+   CREATE FEATURE CARDS
+========================================= */
+
+function createFeatureCard(feature) {
+
+  const card = document.createElement("article");
+  card.className = "info-card";
+
+  const icon = document.createElement("div");
+  icon.className = "info-icon";
+  icon.textContent = feature.icon;
+
+  const title = document.createElement("h3");
+  title.textContent = feature.title;
+
+  const description = document.createElement("p");
+  description.textContent = feature.description;
+
+  card.appendChild(icon);
+  card.appendChild(title);
+  card.appendChild(description);
+
+  return card;
+
+}
+
+/* =========================================
+   RENDER EVENT
+========================================= */
 
 function renderEvent(eventKey) {
 
@@ -650,9 +1017,7 @@ function renderEvent(eventKey) {
   if (!event) {
 
     content.innerHTML = `
-
       <div class="error-card">
-
         <h2>Event Not Found</h2>
 
         <p>
@@ -660,15 +1025,10 @@ function renderEvent(eventKey) {
           Please check the event link and try again.
         </p>
 
-        <a
-          href="/lirons-museum/"
-          class="event-placeholder"
-        >
+        <a href="/lirons-museum/">
           Return to Museum
         </a>
-
       </div>
-
     `;
 
     document.title = "Event Not Found — Liron's Museum";
@@ -691,33 +1051,58 @@ function renderEvent(eventKey) {
 
   /* TOONS */
 
-  const grid = document.getElementById("toonGrid");
+  const toonGrid = document.getElementById("toonGrid");
 
-  grid.innerHTML = "";
+  toonGrid.innerHTML = "";
 
   event.toons.forEach(name => {
-
-    grid.appendChild(createToonCard(name));
-
+    toonGrid.appendChild(createToonCard(name));
   });
 
-  /* EVENT FEATURE */
+  /* FEATURES */
 
-  document.getElementById("featureIcon").textContent =
-    event.feature.icon;
+  const featureGrid = document.getElementById("featureGrid");
 
-  document.getElementById("featureTitle").textContent =
-    event.feature.title;
+  featureGrid.innerHTML = "";
 
-  document.getElementById("featureDescription").textContent =
-    event.feature.description;
+  event.features.forEach(feature => {
+    featureGrid.appendChild(createFeatureCard(feature));
+  });
 
-  document.getElementById("featurePlaceholder").textContent =
-    event.feature.placeholder;
+  /* SPECIAL LOCATION */
+
+  document.getElementById("locationIcon").textContent =
+    event.location.icon;
+
+  document.getElementById("locationTitle").textContent =
+    event.location.title;
+
+  document.getElementById("locationDescription").textContent =
+    event.location.description;
+
+  /* FUN FACT */
+
+  const funFactSection =
+    document.getElementById("funFactSection");
+
+  if (event.funFact) {
+
+    document.getElementById("funFact").innerHTML =
+      event.funFact;
+
+    funFactSection.hidden = false;
+
+  } else {
+
+    funFactSection.hidden = true;
+
+  }
 
 }
 
-/* INITIALIZE */
+/* =========================================
+   INITIALIZE
+========================================= */
 
 const currentEvent = getEventFromURL();
 
