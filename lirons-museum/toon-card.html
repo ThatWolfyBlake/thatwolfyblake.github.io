@@ -230,6 +230,16 @@ header {
   color: var(--cream);
   font-size: 1.05rem;
   font-weight: 750;
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+.trinket-note {
+  color: var(--beige);
+  font-size: .9rem;
+  line-height: 1.6;
+  margin: 8px 0 0;
+  white-space: pre-line;
 }
 
 /* HANDLER TRACE BUTTONS */
@@ -393,8 +403,8 @@ const categories = {
     "Countess Lockie",
     "Nixxy",
     "Kellia Musikaix",
-    "Marikus Con Putter",
-    "Dr. Jainfer Lettrix"
+    "Marikus Con Putte",
+    "Dr. Jainfer Lettricx"
   ],
 
   Mains: [
@@ -552,8 +562,8 @@ const handlerToons = {
 const imageFiles = {
 
   "Kellia Musikaix": "keila",
-  "Marikus Con Putter": "markus",
-  "Dr. Jainfer Lettrix": "jane",
+  "Marikus Con Putte": "markus",
+  "Dr. Jainfer Lettricx": "jane",
 
   "Miss Cherry Chocolate": "cherry",
   "Toby Blossom": "toby",
@@ -568,8 +578,8 @@ const imageFiles = {
 const nicknameAliases = {
 
   "Keila": "Kellia Musikaix",
-  "Markus": "Marikus Con Putter",
-  "Jane": "Dr. Jainfer Lettrix",
+  "Markus": "Marikus Con Putte",
+  "Jane": "Dr. Jainfer Lettricx",
 
   "Cherry": "Miss Cherry Chocolate",
   "Toby": "Toby Blossom",
@@ -597,69 +607,88 @@ const toonData = {
     trinket: "Liron Plush"
   },
 
-  /* LEADS */
+  /* =====================================
+     LEADS
+  ===================================== */
 
   "Don": {
-    displayName: "Donovan",
+    displayName: "Don",
 
     description:
-      "Donovan is the one who's always here for the other toons.\n\nThough he was kept a secret just like other Leads, hidden from the visitors, not a character in the show.\n\nBut he is here to help whatever toon needs it. He likes pirates.",
+      "Donovan is the one who looks out for other toons, he is the one who brings Downed Toons back to the lobby.\n\nHe runs the Cave's elevator, you might see his shop during Depths Runs.\n\nAs a Lead class toon, he was kept a secret from the public, he wasn't a character of the Show.\n\nHe enjoys Pirates, and tries sewing.",
 
     appearance:
       "You can see, you know.",
 
-    trinket: "TreasureMap"
+    trinket: "Pirate Hat"
   },
 
   "Countess Lockie": {
     displayName: "Countess Lockie",
 
     description:
-      "The countess, she runs the train system, she enjoys having activities, such like fancy meals with toons whom she trusts.\n\nAs a lead, she was also hidden from the public, not a character in the show, not seen by visitors.",
+      "The Countess.\n\nShe runs the Medical Sector at the lobby, along with her team of 2 experimental toons.\n\nShe enjoys having activities, such as fancy meals with toons whom she trusts.\n\nAs a Lead, she was also hidden from the public, not a character in the show, not seen by visitors.",
 
     appearance:
       "Look.",
 
-    trinket: "MasterKey"
+    trinket: "Golden Health~Kit"
   },
 
   "Nixxy": {
-    displayName: "Nixxy Timely",
+    displayName: "Nixxy",
 
     description:
-      "Nixxy makes sure the elevators are working, he has a strange way of talking, always putting time related words in his speech...\n\nAs a Lead, he was too, hidden from the public eye, not seen by visitors, not a character in the show.",
+      "Nixxy keeps the trains running on time, He makes sure the museum keeps getting supplies.\n\nHe has a strange way of talking, always putting time-related words in his speech...\n\nAs a Lead, he was too, hidden from the public eye, not seen by visitors, not a character in the show.",
 
     appearance:
       "If you can read, you can see.",
 
-    trinket: "StopWatch",
+    trinket: "StopWatch"
+  },
 
-    quote:
-      "I remember the past, memories of a long lost time, the children's laughter, even if i couldn't be part of the reason they were laughing, always made my time happier."
+  "Dr. Jainfer Lettricx": {
+    displayName: "Dr. Jainfer Lettricx",
+
+    description:
+      "The Leader of The Followers.\n\nLike the others leads, she was a secret from visitors, she was never a character in the show.\n\nShe believes toons should never change.\n\nBut she questions her choices.\n\nPrefers to be called \"Jane\".",
+
+    appearance:
+      "Jane is a battery Toon. She wears a long white lab coat over a black shirt, dark blue pants, and black shoes. She carries a single Amenosia vial on her belt.",
+
+    trinket: "Staff card"
+  },
+
+  "Marikus Con Putte": {
+    displayName: "Marikus Con Putte",
+
+    description:
+      "One of The Followers.\n\nLike the others leads, he was a secret from visitors, he was never a character in the show.\n\nHe talks in a weird way.\n\nHe is by Jane's side purely out of fear of her.\n\nHe prefers to be called \"Markus\".",
+
+    appearance:
+      "Markus is an old box-computer Toon with a CRT monitor head. His face is a green pixel display. He wears a red sweater, brown pants, and gray shoes. His black belt has a rainbow-colored detail.",
+
+    trinket: "Red NameTag",
+
+    trinketDescription:
+      "\"Hello! This is\"\n\"Markuss\""
   },
 
   "Kellia Musikaix": {
     displayName: "Kellia Musikaix",
 
-    appearance:
-      "Kellia is a music-box ballerina Toon. She has a lavender music-box head with a side winding crank. She wears a blue top with ruffled sleeves and a purple heart, along with a light purple ruffled skirt."
-  },
-
-  "Marikus Con Putter": {
-    displayName: "Marikus Con Putter",
+    description:
+      "One of The Followers.\n\nLike the others leads, she was a secret from visitors, she was never a character in the show.\n\nShe is by Jane's side purely because she believes it is what Mary would've wanted her to do.\n\nShe prefers to be called \"Keila\".",
 
     appearance:
-      "Markus is an old box-computer Toon with a CRT monitor head. His face is a green pixel display. He wears a red sweater, brown pants, and gray shoes. His black belt has a rainbow-colored detail."
+      "Kellia is a music-box ballerina Toon. She has a lavender music-box head with a side winding crank. She wears a blue top with ruffled sleeves and a purple heart, along with a light purple ruffled skirt.",
+
+    trinket: "Ballet Shoes"
   },
 
-  "Dr. Jainfer Lettrix": {
-    displayName: "Dr. Jainfer Lettrix",
-
-    appearance:
-      "Jane is a battery Toon. She wears a long white lab coat over a black shirt, dark blue pants, and black shoes. She carries a single Amenosia vial on her belt."
-  },
-
-  /* MAINS */
+  /* =====================================
+     MAINS
+  ===================================== */
 
   "Bluy": {
     displayName: "Blyenn Bluefield",
@@ -1218,6 +1247,12 @@ function renderProfile() {
           <p class="trinket">
             ${escapeHTML(trinket)}
           </p>
+
+          ${data.trinketDescription ? `
+            <p class="trinket-note">
+              ${escapeHTML(data.trinketDescription)}
+            </p>
+          ` : ""}
 
         ` : ""}
 
