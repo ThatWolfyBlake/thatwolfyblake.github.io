@@ -392,9 +392,9 @@ const categories = {
     "Don",
     "Countess Lockie",
     "Nixxy",
-    "K",
-    "M",
-    "J"
+    "Kellia Musikaix",
+    "Marikus Con Putter",
+    "Dr. Jainfer Lettrix"
   ],
 
   Mains: [
@@ -404,8 +404,6 @@ const categories = {
     "N3x0r",
     "Rose",
     "Shiro",
-
-    // Christmas / Easter / Halloween
     "Candy SugarTooth",
     "Choccy Vanilloa",
     "Fiona Starling"
@@ -426,11 +424,10 @@ const categories = {
     "Leon",
     "Balley",
     "Ashy",
-
-    // Holiday toons
     "Harley",
     "Basley",
-    "Cappy"
+    "Cappy",
+    "Kooler Kyle"
   ],
 
   Uncommons: [
@@ -444,8 +441,6 @@ const categories = {
     "Violet-Lizzy",
     "Cardog",
     "Marshy",
-
-    // Holiday toons
     "Billy",
     "Carrol Bluefield",
     "Frostey"
@@ -456,14 +451,15 @@ const categories = {
     "Spike",
     "Straps",
     "Gummy",
-
-    // Holiday toons
     "Batly",
     "Eggsley",
     "Henry"
   ],
 
-  EX: [],
+  EX: [
+    "Toby Blossom",
+    "Miss Cherry Chocolate"
+  ],
 
   Humans: [
     "Kevin",
@@ -481,84 +477,34 @@ const categories = {
 
 /* =====================================
    CHARACTER CLASSES
-
-   Each character can have up to THREE
-   rarity/class labels.
-
-   Example:
-   ["Common", "Hallow", "Special"]
-
-   Holiday toons have their normal rarity
-   PLUS their holiday class.
 ===================================== */
 
 const characterClasses = {
 
   /* HALLOWEEN */
 
-  "Batly": [
-    "Common",
-    "Hallow"
-  ],
-
-  "Billy": [
-    "Uncommon",
-    "Hallow"
-  ],
-
-  "Harley": [
-    "Rare",
-    "Hallow"
-  ],
-
-  "Candy SugarTooth": [
-    "Main",
-    "Hallow"
-  ],
+  "Batly": ["Common", "Hallow"],
+  "Billy": ["Uncommon", "Hallow"],
+  "Harley": ["Rare", "Hallow"],
+  "Candy SugarTooth": ["Main", "Hallow"],
 
   /* EASTER */
 
-  "Eggsley": [
-    "Common",
-    "EggHunter"
-  ],
-
-  "Carrol Bluefield": [
-    "Uncommon",
-    "EggHunter"
-  ],
-
-  "Basley": [
-    "Rare",
-    "EggHunter"
-  ],
-
-  "Choccy Vanilloa": [
-    "Main",
-    "EggHunter"
-  ],
+  "Eggsley": ["Common", "EggHunter"],
+  "Carrol Bluefield": ["Uncommon", "EggHunter"],
+  "Basley": ["Rare", "EggHunter"],
+  "Choccy Vanilloa": ["Main", "EggHunter"],
 
   /* CHRISTMAS */
 
-  "Henry": [
-    "Common",
-    "Gifter"
-  ],
+  "Henry": ["Common", "Gifter"],
+  "Frostey": ["Uncommon", "Gifter"],
+  "Cappy": ["Rare", "Gifter"],
+  "Fiona Starling": ["Main", "Gifter"],
 
-  "Frostey": [
-    "Uncommon",
-    "Gifter"
-  ],
+  /* SUMMER */
 
-  "Cappy": [
-    "Rare",
-    "Gifter"
-  ],
-
-  "Fiona Starling": [
-    "Main",
-    "Gifter"
-  ]
+  "Kooler Kyle": ["Holiday Rare", "Summer Tides"]
 
 };
 
@@ -593,6 +539,41 @@ const handlerToons = {
   Eliza: ["Rose"],
   Charlie: ["Hazel"],
   Aubrey: ["Liron FireBloom", "Shiro"]
+
+};
+
+/* =====================================
+   IMAGE FILE NAMES
+
+   These characters use shorter filenames
+   instead of their full character names.
+===================================== */
+
+const imageFiles = {
+
+  "Kellia Musikaix": "keila",
+  "Marikus Con Putter": "markus",
+  "Dr. Jainfer Lettrix": "jane",
+
+  "Miss Cherry Chocolate": "cherry",
+  "Toby Blossom": "toby",
+  "Kooler Kyle": "kk"
+
+};
+
+/* =====================================
+   NICKNAME URL SUPPORT
+===================================== */
+
+const nicknameAliases = {
+
+  "Keila": "Kellia Musikaix",
+  "Markus": "Marikus Con Putter",
+  "Jane": "Dr. Jainfer Lettrix",
+
+  "Cherry": "Miss Cherry Chocolate",
+  "Toby": "Toby Blossom",
+  "KK": "Kooler Kyle"
 
 };
 
@@ -655,6 +636,27 @@ const toonData = {
 
     quote:
       "I remember the past, memories of a long lost time, the children's laughter, even if i couldn't be part of the reason they were laughing, always made my time happier."
+  },
+
+  "Kellia Musikaix": {
+    displayName: "Kellia Musikaix",
+
+    appearance:
+      "Kellia is a music-box ballerina Toon. She has a lavender music-box head with a side winding crank. She wears a blue top with ruffled sleeves and a purple heart, along with a light purple ruffled skirt."
+  },
+
+  "Marikus Con Putter": {
+    displayName: "Marikus Con Putter",
+
+    appearance:
+      "Markus is an old box-computer Toon with a CRT monitor head. His face is a green pixel display. He wears a red sweater, brown pants, and gray shoes. His black belt has a rainbow-colored detail."
+  },
+
+  "Dr. Jainfer Lettrix": {
+    displayName: "Dr. Jainfer Lettrix",
+
+    appearance:
+      "Jane is a battery Toon. She wears a long white lab coat over a black shirt, dark blue pants, and black shoes. She carries a single Amenosia vial on her belt."
   },
 
   /* MAINS */
@@ -735,52 +737,24 @@ const toonData = {
 
   /* HOLIDAY TOONS */
 
-  "Batly": {
-    displayName: "Batly"
-  },
+  "Batly": { displayName: "Batly" },
+  "Billy": { displayName: "Billy" },
+  "Harley": { displayName: "Harley" },
+  "Candy SugarTooth": { displayName: "Candy SugarTooth" },
+  "Eggsley": { displayName: "Eggsley" },
+  "Carrol Bluefield": { displayName: "Carrol Bluefield" },
+  "Basley": { displayName: "Basley" },
+  "Choccy Vanilloa": { displayName: "Choccy Vanilloa" },
+  "Henry": { displayName: "Henry" },
+  "Frostey": { displayName: "Frostey" },
+  "Cappy": { displayName: "Cappy" },
+  "Fiona Starling": { displayName: "Fiona Starling" },
 
-  "Billy": {
-    displayName: "Billy"
-  },
+  "Kooler Kyle": {
+    displayName: "Kooler Kyle",
 
-  "Harley": {
-    displayName: "Harley"
-  },
-
-  "Candy SugarTooth": {
-    displayName: "Candy SugarTooth"
-  },
-
-  "Eggsley": {
-    displayName: "Eggsley"
-  },
-
-  "Carrol Bluefield": {
-    displayName: "Carrol Bluefield"
-  },
-
-  "Basley": {
-    displayName: "Basley"
-  },
-
-  "Choccy Vanilloa": {
-    displayName: "Choccy Vanilloa"
-  },
-
-  "Henry": {
-    displayName: "Henry"
-  },
-
-  "Frostey": {
-    displayName: "Frostey"
-  },
-
-  "Cappy": {
-    displayName: "Cappy"
-  },
-
-  "Fiona Starling": {
-    displayName: "Fiona Starling"
+    appearance:
+      "Kooler Kyle is a small, mobile cooler Toon with a light blue ice-chest head and a white lid. He wears a dark blue open short-sleeve shirt with a light blue flower print over a dark gray T-shirt, brown cropped pants, and blue strapped sandals."
   },
 
   /* RARES */
@@ -813,19 +787,27 @@ const toonData = {
     trinket: "CloudCushion"
   },
 
+  /* EXPERIMENTAL TOONS */
+
+  "Toby Blossom": {
+    displayName: "Toby Blossom",
+
+    appearance:
+      "Toby is a blue flower Toon with blue petals around his face and neck. He has a small brown band-aid on his face. He wears a white hoodie and blue socks, with no shoes."
+  },
+
+  "Miss Cherry Chocolate": {
+    displayName: "Miss Cherry Chocolate",
+
+    appearance:
+      "Cherry is a chocolate-ball Toon with wavy chocolate-brown hair falling over one eye. She wears a pink puff-sleeve dress with a scalloped hem, a brown backpack, and one pink knee-high leg warmer. She is barefoot."
+  },
+
   /* HUMANS */
 
-  "Kevin": {
-    displayName: "Kevin"
-  },
-
-  "Mary": {
-    displayName: "Mary"
-  },
-
-  "John": {
-    displayName: "John"
-  },
+  "Kevin": { displayName: "Kevin" },
+  "Mary": { displayName: "Mary" },
+  "John": { displayName: "John" },
 
   /* HANDLERS */
 
@@ -889,11 +871,15 @@ const toonData = {
 /* =====================================
    GET CHARACTER FROM URL
 
-   Existing URLs use ?=CharacterName
+   Existing URLs use ?=CharacterName.
+   Nicknames are also accepted.
 ===================================== */
 
 const params = new URLSearchParams(window.location.search);
-const toonName = params.get("");
+
+const requestedName = params.get("");
+
+const toonName = nicknameAliases[requestedName] || requestedName;
 
 const container = document.getElementById("profileContainer");
 
@@ -905,6 +891,10 @@ function slugify(name) {
   return name.toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+function getImageSlug(name) {
+  return imageFiles[name] || slugify(name);
 }
 
 function escapeHTML(value) {
@@ -935,12 +925,6 @@ function formatDescription(text) {
 
 /* =====================================
    CHARACTER CLASS SYSTEM
-
-   Custom classes take priority.
-   Characters without custom classes
-   receive their normal category.
-
-   Maximum: THREE labels per character.
 ===================================== */
 
 function getCharacterClasses(name) {
@@ -992,7 +976,7 @@ function renderClassLabels(classes) {
 
 function changeImage(type) {
 
-  const slug = slugify(toonName);
+  const slug = getImageSlug(toonName);
 
   const image = document.getElementById("toonImage");
   const placeholder = document.getElementById("imagePlaceholder");
@@ -1104,17 +1088,6 @@ function renderProfile() {
 
   if (!allCharacters.includes(toonName) && !isInvestigator) {
     showNotFound("This character does not exist in the museum's collection.");
-    return;
-  }
-
-  /*
-    K, M, and J are not ready for profile pages yet.
-  */
-
-  const unavailableProfiles = ["K", "M", "J"];
-
-  if (unavailableProfiles.includes(toonName)) {
-    showNotFound("This toon does not have a profile yet.");
     return;
   }
 
