@@ -235,6 +235,21 @@ nav a:hover {
   grid-column: 1 / -1;
 }
 
+/* SHOP IMAGE */
+
+.shop-image {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  border-radius: 10px;
+  border: 1px solid #a85a2b55;
+  object-fit: cover;
+}
+
+.shop-image[hidden] {
+  display: none;
+}
+
 /* TOON GRID */
 
 .toon-grid {
@@ -354,6 +369,64 @@ nav a:hover {
   line-height: 1.7;
 }
 
+/* CURRENCY */
+
+.currency-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 20px;
+  border: 1px solid #87431f;
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 100% 0%, #70351044, transparent 65%),
+    linear-gradient(160deg, #3b1d0d99, #241006d9);
+  box-shadow: 0 8px 24px #00000020;
+  text-align: center;
+}
+
+.currency-icon {
+  font-size: 2.5rem;
+}
+
+.currency-name {
+  color: var(--gold);
+  font-size: 1.35rem;
+  font-weight: 850;
+}
+
+/* EXCLUSIVE TRINKETS */
+
+.trinket-card {
+  padding: 25px 22px;
+  border: 1px solid #87431f;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%, #70351044, transparent 65%),
+    linear-gradient(160deg, #3b1d0d99, #241006d9);
+  box-shadow: 0 8px 24px #00000020;
+  text-align: center;
+}
+
+.trinket-icon {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.trinket-card h3 {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+
+.trinket-card p {
+  max-width: 500px;
+  margin: auto;
+  color: var(--beige);
+  line-height: 1.7;
+}
+
 /* FUN FACT */
 
 .fun-fact {
@@ -449,6 +522,11 @@ footer {
   .event-hero {
     padding: 32px 16px;
   }
+
+  .currency-card {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
 </style>
 </head>
@@ -509,6 +587,37 @@ footer {
       <div class="info-grid" id="featureGrid"></div>
     </section>
 
+    <!-- EVENT CURRENCY -->
+
+    <section>
+      <div class="section-head">
+        <h2>Event Currency</h2>
+        <span class="line"></span>
+      </div>
+
+      <div class="currency-card">
+        <div class="currency-icon" id="currencyIcon"></div>
+        <div class="currency-name" id="currencyName"></div>
+      </div>
+    </section>
+
+    <!-- EXCLUSIVE TRINKETS -->
+
+    <section id="trinketSection" hidden>
+      <div class="section-head">
+        <h2>Exclusive Trinkets</h2>
+        <span class="line"></span>
+      </div>
+
+      <div class="trinket-card">
+        <div class="trinket-icon">🎁</div>
+        <h3>Summer Tides Trinkets</h3>
+        <p>
+          Discover the exclusive trinkets available during Summer Tides!
+        </p>
+      </div>
+    </section>
+
     <!-- SPECIAL LOCATION -->
 
     <section>
@@ -561,14 +670,17 @@ const events = {
       "A Hallow is a seasonal event that introduces an exclusive " +
       "Lobby location, a special shop, seasonal Toons, skins, and more.",
 
-    icon: "🎃",
-
     toons: [
       "Batly",
       "Billy",
       "Harley",
       "Candy SugarTooth"
     ],
+
+    currency: {
+      name: "Candies",
+      icon: "🍬"
+    },
 
     features: [
 
@@ -649,14 +761,17 @@ const events = {
       "The Great EggHunt is a seasonal event that introduces an " +
       "exclusive Lobby location, special shops, seasonal Toons, skins, and more.",
 
-    icon: "🥚",
-
     toons: [
       "Eggsley",
       "Carrol Bluefield",
       "Basley",
       "Choccy Vanilloa"
     ],
+
+    currency: {
+      name: "Eggs",
+      icon: "🥚"
+    },
 
     features: [
 
@@ -735,14 +850,17 @@ const events = {
       "Winter Gifting is a seasonal event that introduces an " +
       "exclusive Lobby location, a special shop, seasonal Toons, skins, and more.",
 
-    icon: "❄️",
-
     toons: [
       "Henry",
       "Frostey",
       "Cappy",
       "Fiona Starling"
     ],
+
+    currency: {
+      name: "Stars",
+      icon: "⭐"
+    },
 
     features: [
 
@@ -820,11 +938,14 @@ const events = {
       "Summer Tides is a seasonal event that introduces an " +
       "exclusive Lobby location, a special shop, a seasonal Toon, skins, and more.",
 
-    icon: "🌊",
-
     toons: [
       "Kooler Kyle"
     ],
+
+    currency: {
+      name: "SunCrystals",
+      icon: "☀️"
+    },
 
     features: [
 
@@ -841,7 +962,9 @@ const events = {
         title: "Seasonal Shop",
         description:
           "Solaris and KK's Shop is a seasonal shop exclusive " +
-          "to this event."
+          "to this event.",
+        image: "summer-shop.png",
+        imageAlt: "Summer Tides Shop"
       },
 
       {
@@ -889,7 +1012,9 @@ const events = {
       title: "Summer Park",
       description:
         "A huge indoor water park!"
-    }
+    },
+
+    hasExclusiveTrinkets: true
 
   }
 
@@ -1000,6 +1125,22 @@ function createFeatureCard(feature) {
   card.appendChild(title);
   card.appendChild(description);
 
+  // Optional image slot.
+  // Only features with an image property display one.
+
+  if (feature.image) {
+
+    const image = document.createElement("img");
+
+    image.className = "shop-image";
+    image.src = "/lirons-museum/assets/" + feature.image;
+    image.alt = feature.imageAlt || feature.title;
+    image.loading = "lazy";
+
+    card.appendChild(image);
+
+  }
+
   return card;
 
 }
@@ -1068,6 +1209,19 @@ function renderEvent(eventKey) {
   event.features.forEach(feature => {
     featureGrid.appendChild(createFeatureCard(feature));
   });
+
+  /* EVENT CURRENCY */
+
+  document.getElementById("currencyIcon").textContent =
+    event.currency.icon;
+
+  document.getElementById("currencyName").textContent =
+    event.currency.name;
+
+  /* EXCLUSIVE TRINKETS */
+
+  document.getElementById("trinketSection").hidden =
+    !event.hasExclusiveTrinkets;
 
   /* SPECIAL LOCATION */
 
