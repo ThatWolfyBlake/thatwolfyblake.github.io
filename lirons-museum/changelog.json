@@ -2,16 +2,6 @@
 {
   "updates": [
     {
-      "version": "Beta 0.0.1",
-      "date": "December 25, 2026",
-      "changes": [
-        "Homepage redesigned.",
-        "Toon Classes section added.",
-        "Website Changelog introduced."
-      ]
-    }
-
-    {
       "version": "Beta 0.0.1.1",
       "date": "December 25, 2026",
       "changes": [
@@ -19,6 +9,5 @@
         "New page to explore."
       ]
     }
-    
   ]
 }
