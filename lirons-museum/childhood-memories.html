@@ -1,0 +1,932 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SunnySide Research Network</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e4e4e4;
+  color: #333;
+  font: 11px Verdana, Arial, sans-serif;
+}
+
+a {
+  color: #174f7b;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #a05222;
+  text-decoration: underline;
+}
+
+.announcement {
+  height: 25px;
+  overflow: hidden;
+  background: #dce6ef;
+  border-bottom: 1px solid #a9b8c6;
+  color: #174f7b;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.announcement span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 23s linear infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-100%); }
+}
+
+.wrapper {
+  width: 94%;
+  max-width: 1000px;
+  margin: 14px auto;
+  background: white;
+  border: 1px solid #999;
+}
+
+.header {
+  padding: 13px 14px 10px;
+  border-bottom: 1px solid #bbb;
+}
+
+.header h1 {
+  margin: 0;
+  color: #174f7b;
+  font-size: 21px;
+  font-weight: normal;
+}
+
+.header p {
+  margin: 4px 0 0;
+  color: #777;
+  font-size: 10px;
+}
+
+.navbar {
+  padding: 5px 10px;
+  background: #e8edf2;
+  border-bottom: 1px solid #b4c0ca;
+}
+
+.navbar a {
+  display: inline-block;
+  padding: 5px 9px;
+  margin-right: 2px;
+  border: 1px solid #b7c2cc;
+  background: linear-gradient(#fff, #e1e7ed);
+  color: #174f7b;
+  font-weight: bold;
+}
+
+.content {
+  padding: 12px;
+}
+
+.breadcrumb {
+  margin-bottom: 10px;
+  color: #777;
+  font-size: 10px;
+}
+
+.board-title,
+.topic-title {
+  padding: 7px 9px;
+  border: 1px solid #9eafbf;
+  background: linear-gradient(#dce6ef, #c4d2df);
+  color: #23445f;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.board-description {
+  padding: 8px 9px;
+  border: 1px solid #ccc;
+  border-top: 0;
+  background: #f8f8f8;
+  line-height: 1.5;
+}
+
+.board-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 2px;
+  color: #777;
+  font-size: 10px;
+}
+
+.section-title {
+  padding: 6px 8px;
+  margin-top: 5px;
+  border: 1px solid #aab9c7;
+  background: #dce5ed;
+  color: #294a66;
+  font-weight: bold;
+}
+
+.thread-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.thread-table th {
+  padding: 6px 7px;
+  background: #f0f0f0;
+  border: 1px solid #d0d0d0;
+  color: #555;
+  font-size: 10px;
+  text-align: left;
+}
+
+.thread-table td {
+  padding: 7px;
+  border: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+.thread-table tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.thread-table tr:hover td {
+  background: #f1f5f8;
+}
+
+.topic-col { width: 54%; }
+.replies-col { width: 8%; }
+.views-col { width: 8%; }
+.last-col { width: 30%; }
+
+.topic-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topic-icon {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7edf2;
+  border: 1px solid #c5d0da;
+  color: #58738b;
+  font-size: 13px;
+}
+
+.topic-name {
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.topic-info {
+  color: #888;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.number {
+  text-align: center;
+  color: #555;
+}
+
+.last-post {
+  color: #777;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.last-post a {
+  font-weight: bold;
+}
+
+.board-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 2px;
+  color: #777;
+  font-size: 10px;
+}
+
+.page-button {
+  display: inline-block;
+  padding: 4px 7px;
+  border: 1px solid #bbb;
+  background: #f4f4f4;
+  color: #555;
+}
+
+.notice {
+  margin-top: 7px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  background: #f8f8f8;
+  color: #777;
+  line-height: 1.5;
+  font-size: 10px;
+}
+
+/* DISCUSSION POSTS */
+
+.topic-subtitle {
+  padding: 9px;
+  border: 1px solid #ccc;
+  border-top: 0;
+  background: #fafafa;
+  color: #777;
+  line-height: 1.5;
+}
+
+.post {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  border: 1px solid #ccc;
+  border-top: 0;
+  min-height: 135px;
+}
+
+.post-user {
+  padding: 13px 10px;
+  background: #f3f3f3;
+  border-right: 1px solid #ccc;
+  text-align: center;
+}
+
+.avatar {
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+  border: 2px solid rgba(0,0,0,.08);
+}
+
+.username {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.user-rank {
+  color: #888;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.post-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.post-top {
+  padding: 7px 10px;
+  background: #f7f7f7;
+  border-bottom: 1px solid #ddd;
+  color: #777;
+  font-size: 10px;
+}
+
+.post-message {
+  padding: 12px;
+  line-height: 1.7;
+  font-size: 11px;
+  min-height: 85px;
+}
+
+.post-bottom {
+  margin-top: auto;
+  padding: 5px 10px;
+  border-top: 1px dotted #ddd;
+  color: #999;
+  font-size: 10px;
+  text-align: right;
+}
+
+.reply-heading {
+  margin-top: 17px;
+  padding: 7px 9px;
+  background: #dce5ed;
+  border: 1px solid #aab9c7;
+  color: #294a66;
+  font-weight: bold;
+}
+
+.thread-footer {
+  padding: 9px;
+  border: 1px solid #ddd;
+  border-top: 0;
+  background: #f8f8f8;
+  color: #777;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.footer {
+  padding: 10px;
+  background: #eee;
+  border-top: 1px solid #ccc;
+  color: #777;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width: 650px) {
+  .wrapper {
+    width: 98%;
+    margin: 5px auto;
+  }
+
+  .content {
+    padding: 7px;
+  }
+
+  .topic-col { width: 66%; }
+  .replies-col, .views-col { width: 10%; }
+  .last-col { display: none; }
+
+  .thread-table th,
+  .thread-table td {
+    padding: 6px 4px;
+  }
+
+  .post {
+    grid-template-columns: 83px minmax(0, 1fr);
+  }
+
+  .post-user {
+    padding: 10px 4px;
+  }
+
+  .avatar {
+    width: 39px;
+    height: 39px;
+    font-size: 17px;
+  }
+
+  .username {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .user-rank {
+    font-size: 9px;
+  }
+
+  .post-message {
+    padding: 9px;
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  <span>Welcome to SunnySide's little group of researchers!</span>
+</div>
+
+<div class="wrapper">
+
+<header class="header">
+  <h1>SunnySide Research Network</h1>
+  <p>A local community for memories, history and research.</p>
+</header>
+
+<nav class="navbar">
+  <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">Forum Index</a>
+  <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">Community Boards</a>
+  <a href="#">Search</a>
+  <a href="#">Members</a>
+</nav>
+
+<main class="content">
+
+<!-- BOARD VIEW -->
+
+<section id="board-view">
+
+  <div class="breadcrumb">
+    <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
+    &raquo; Community Boards &raquo; <strong>Childhood Memories</strong>
+  </div>
+
+  <div class="board-title">Childhood Memories</div>
+
+  <div class="board-description">
+    Remembering old places, television programmes, toys, school days,
+    and other things from our childhood.
+    <br>
+    Moderator: <strong>Margaret H.</strong>
+  </div>
+
+  <div class="board-stats">
+    <span>Topics: 18 &nbsp; | &nbsp; Posts: 64</span>
+    <span>Users browsing this forum: 2 guests, 1 member</span>
+  </div>
+
+  <div class="section-title">Topics in this forum</div>
+
+  <table class="thread-table">
+    <colgroup>
+      <col class="topic-col">
+      <col class="replies-col">
+      <col class="views-col">
+      <col class="last-col">
+    </colgroup>
+
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th style="text-align:center">Replies</th>
+        <th style="text-align:center">Views</th>
+        <th class="last-col">Last Post</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td>
+          <div class="topic-cell">
+            <div class="topic-icon">▤</div>
+            <div>
+              <div class="topic-name"><a href="#">Does anyone remember the old town library?</a></div>
+              <div class="topic-info">Started by Margaret H. · 08 Dec 2004</div>
+            </div>
+          </div>
+        </td>
+        <td class="number">6</td>
+        <td class="number">42</td>
+        <td class="last-post"><a href="#">OldPhotographer</a><br>18 Dec 2004, 16:32</td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="topic-cell">
+            <div class="topic-icon">▤</div>
+            <div>
+              <div class="topic-name"><a href="#">School photographs from the early 90s</a></div>
+              <div class="topic-info">Started by Peter W. · 09 Dec 2004</div>
+            </div>
+          </div>
+        </td>
+        <td class="number">3</td>
+        <td class="number">27</td>
+        <td class="last-post"><a href="#">Peter W.</a><br>17 Dec 2004, 11:08</td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="topic-cell">
+            <div class="topic-icon">▤</div>
+            <div>
+              <div class="topic-name"><a href="#">A strange building behind the old cinema</a></div>
+              <div class="topic-info">Started by Elaine R. · 10 Dec 2004</div>
+            </div>
+          </div>
+        </td>
+        <td class="number">8</td>
+        <td class="number">91</td>
+        <td class="last-post"><a href="#">Margaret H.</a><br>16 Dec 2004, 20:14</td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="topic-cell">
+            <div class="topic-icon">▤</div>
+            <div>
+              <div class="topic-name"><a href="#">Old toys and things we used to collect</a></div>
+              <div class="topic-info">Started by David C. · 11 Dec 2004</div>
+            </div>
+          </div>
+        </td>
+        <td class="number">4</td>
+        <td class="number">36</td>
+        <td class="last-post"><a href="#">Elaine R.</a><br>15 Dec 2004, 09:41</td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="topic-cell">
+            <div class="topic-icon">▤</div>
+            <div>
+              <div class="topic-name">
+                <a href="?=Old-Museum">Old Museum For a Animated Show</a>
+              </div>
+              <div class="topic-info">Started by Daniel B. · 12 Dec 2004</div>
+            </div>
+          </div>
+        </td>
+        <td class="number">12</td>
+        <td class="number">108</td>
+        <td class="last-post"><a href="#">Daniel B.</a><br>14 Dec 2004, 22:06</td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="topic-cell">
+            <div class="topic-icon">▤</div>
+            <div>
+              <div class="topic-name"><a href="#">Old television adverts I still remember</a></div>
+              <div class="topic-info">Started by Susan M. · 12 Dec 2004</div>
+            </div>
+          </div>
+        </td>
+        <td class="number">5</td>
+        <td class="number">53</td>
+        <td class="last-post"><a href="#">Susan M.</a><br>13 Dec 2004, 18:20</td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="topic-cell">
+            <div class="topic-icon">▤</div>
+            <div>
+              <div class="topic-name"><a href="#">The playground that was removed</a></div>
+              <div class="topic-info">Started by Robert K. · 13 Dec 2004</div>
+            </div>
+          </div>
+        </td>
+        <td class="number">7</td>
+        <td class="number">64</td>
+        <td class="last-post"><a href="#">Robert K.</a><br>12 Dec 2004, 14:03</td>
+      </tr>
+
+      <tr>
+        <td>
+          <div class="topic-cell">
+            <div class="topic-icon">▤</div>
+            <div>
+              <div class="topic-name"><a href="#">Does anyone still have old local newspapers?</a></div>
+              <div class="topic-info">Started by Helen P. · 14 Dec 2004</div>
+            </div>
+          </div>
+        </td>
+        <td class="number">2</td>
+        <td class="number">19</td>
+        <td class="last-post"><a href="#">Helen P.</a><br>10 Dec 2004, 08:55</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="board-stats">
+    <span>Showing topics 1 to 8 of 18</span>
+    <span>Page: 1 &nbsp; 2 &nbsp; 3</span>
+  </div>
+
+  <div class="notice">
+    <strong>Board information:</strong>
+    This forum is currently open for reading. New topics and replies
+    are handled by the research group moderators.
+  </div>
+
+</section>
+
+
+<!-- OLD MUSEUM DISCUSSION VIEW -->
+
+<section id="thread-view" class="hidden">
+
+  <div class="breadcrumb">
+    <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
+    &raquo;
+    <a href="childhood-memories.html">Childhood Memories</a>
+    &raquo;
+    <strong>Old Museum For a Animated Show</strong>
+  </div>
+
+  <div class="topic-title">
+    Old Museum For a Animated Show
+  </div>
+
+  <div class="topic-subtitle">
+    Started by <strong>Daniel B.</strong> on 12 December 2004, 19:43.
+    <br>
+    12 replies &nbsp; | &nbsp; 108 views
+  </div>
+
+  <div class="reply-heading">Topic discussion</div>
+
+  <!-- POST 1 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#527d9c">D</div>
+      <div class="username">Daniel B.</div>
+      <div class="user-rank">Member<br>Joined: Oct 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 12 Dec 2004, 19:43 &nbsp; | &nbsp; Post #1</div>
+      <div class="post-message">
+        Hello everyone.<br><br>
+        Does anybody remember an animated show that was set in an old museum?
+        I cannot remember the name of it, but I remember seeing something like
+        it when I was younger.<br><br>
+        I think the museum had different rooms, and there were characters
+        associated with the exhibits. I might be remembering it wrong, though.
+        <br><br>
+        Any help would be appreciated.
+      </div>
+      <div class="post-bottom">Daniel B.</div>
+    </div>
+  </article>
+
+  <!-- POST 2 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#9b7653">M</div>
+      <div class="username">Margaret H.</div>
+      <div class="user-rank">Moderator<br>Joined: May 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 12 Dec 2004, 20:01 &nbsp; | &nbsp; Post #2</div>
+      <div class="post-message">
+        Are you certain it was a television programme? There were a few
+        children's programmes that used museum settings in the past.
+        <br><br>
+        Do you remember what channel it was on?
+      </div>
+      <div class="post-bottom">Margaret H.</div>
+    </div>
+  </article>
+
+  <!-- POST 3 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#648b65">P</div>
+      <div class="username">Peter W.</div>
+      <div class="user-rank">Member<br>Joined: Jun 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 12 Dec 2004, 20:17 &nbsp; | &nbsp; Post #3</div>
+      <div class="post-message">
+        I think I know what you mean, Daniel. Was it one of those shows
+        where the characters were based on objects?
+        <br><br>
+        I have a vague memory of something similar, but I cannot put a name
+        to it.
+      </div>
+      <div class="post-bottom">Peter W.</div>
+    </div>
+  </article>
+
+  <!-- POST 4 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#a16c80">E</div>
+      <div class="username">Elaine R.</div>
+      <div class="user-rank">Member<br>Joined: Aug 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 12 Dec 2004, 21:05 &nbsp; | &nbsp; Post #4</div>
+      <div class="post-message">
+        This is interesting. I used to watch quite a lot of cartoons as a
+        child, but I do not remember a museum one.
+        <br><br>
+        Was it shown on weekends?
+      </div>
+      <div class="post-bottom">Elaine R.</div>
+    </div>
+  </article>
+
+  <!-- POST 5 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#7776a5">R</div>
+      <div class="username">Robert K.</div>
+      <div class="user-rank">Member<br>Joined: Sep 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 13 Dec 2004, 08:32 &nbsp; | &nbsp; Post #5</div>
+      <div class="post-message">
+        I searched through an old television listing this morning.
+        Unfortunately I did not find anything that matched the description.
+        <br><br>
+        Do you remember approximately which year you watched it?
+      </div>
+      <div class="post-bottom">Robert K.</div>
+    </div>
+  </article>
+
+  <!-- POST 6 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#bd8a48">D</div>
+      <div class="username">Daniel B.</div>
+      <div class="user-rank">Member<br>Joined: Oct 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 13 Dec 2004, 12:46 &nbsp; | &nbsp; Post #6</div>
+      <div class="post-message">
+        I believe it was around 1998 or 1999. I was quite young.
+        <br><br>
+        I remember the museum being rather large. It seemed to have a lot
+        of different sections.
+      </div>
+      <div class="post-bottom">Daniel B.</div>
+    </div>
+  </article>
+
+  <!-- POST 7 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#568d8c">S</div>
+      <div class="username">Susan M.</div>
+      <div class="user-rank">Member<br>Joined: Jul 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 13 Dec 2004, 14:20 &nbsp; | &nbsp; Post #7</div>
+      <div class="post-message">
+        My brother remembers something about a museum cartoon too.
+        He says there may have been a character who guided visitors around.
+        <br><br>
+        I will ask him if he remembers anything else.
+      </div>
+      <div class="post-bottom">Susan M.</div>
+    </div>
+  </article>
+
+  <!-- POST 8 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#8a725f">D</div>
+      <div class="username">David C.</div>
+      <div class="user-rank">Member<br>Joined: Nov 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 13 Dec 2004, 16:54 &nbsp; | &nbsp; Post #8</div>
+      <div class="post-message">
+        Could it have been a local production? There were a few small
+        animation studios around during that period.
+        <br><br>
+        Perhaps it was not broadcast very widely.
+      </div>
+      <div class="post-bottom">David C.</div>
+    </div>
+  </article>
+
+  <!-- POST 9 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#527d9c">D</div>
+      <div class="username">Daniel B.</div>
+      <div class="user-rank">Member<br>Joined: Oct 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 14 Dec 2004, 09:12 &nbsp; | &nbsp; Post #9</div>
+      <div class="post-message">
+        Thank you for the replies.
+        <br><br>
+        I do not remember the channel, unfortunately. I am fairly sure
+        it was animated, though.
+        <br><br>
+        I will see if I can find an old drawing I made of one of the
+        characters.
+      </div>
+      <div class="post-bottom">Daniel B.</div>
+    </div>
+  </article>
+
+  <!-- POST 10 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#9b7653">M</div>
+      <div class="username">Margaret H.</div>
+      <div class="user-rank">Moderator<br>Joined: May 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 14 Dec 2004, 11:30 &nbsp; | &nbsp; Post #10</div>
+      <div class="post-message">
+        If you find the drawing, you may attach it to a reply here.
+        It could help us identify the programme.
+        <br><br>
+        I will leave this topic open for now.
+      </div>
+      <div class="post-bottom">Margaret H.</div>
+    </div>
+  </article>
+
+  <!-- POST 11 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#648b65">P</div>
+      <div class="username">Peter W.</div>
+      <div class="user-rank">Member<br>Joined: Jun 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 14 Dec 2004, 18:42 &nbsp; | &nbsp; Post #11</div>
+      <div class="post-message">
+        I would be interested in seeing that drawing as well.
+        <br><br>
+        It is strange how some programmes seem to disappear completely.
+      </div>
+      <div class="post-bottom">Peter W.</div>
+    </div>
+  </article>
+
+  <!-- POST 12 -->
+
+  <article class="post">
+    <div class="post-user">
+      <div class="avatar" style="background:#527d9c">D</div>
+      <div class="username">Daniel B.</div>
+      <div class="user-rank">Member<br>Joined: Oct 2004</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">Posted: 14 Dec 2004, 22:06 &nbsp; | &nbsp; Post #12</div>
+      <div class="post-message">
+        I found the drawing.
+        <br><br>
+        It is not very clear anymore, but I can still recognize the
+        museum entrance I remember.
+        <br><br>
+        I will try to scan it tomorrow.
+        <br><br>
+        Thanks again, everyone.
+      </div>
+      <div class="post-bottom">Daniel B.</div>
+    </div>
+  </article>
+
+  <div class="thread-footer">
+    <strong>12 replies</strong> &nbsp; | &nbsp; Last post: 14 Dec 2004, 22:06
+    <br>
+    You must be a registered member to reply to this topic.
+  </div>
+
+  <div style="margin-top:12px;">
+    <a class="page-button" href="childhood-memories.html">
+      &laquo; Back to Childhood Memories
+    </a>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  SunnySide Research Network &copy; 2004<br>
+  All times are GMT. Powered by the SunnySide Forum.
+</footer>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const isOldMuseum = window.location.search === "?=Old-Museum";
+
+const boardView = document.getElementById("board-view");
+const threadView = document.getElementById("thread-view");
+
+if (isOldMuseum) {
+  boardView.classList.add("hidden");
+  threadView.classList.remove("hidden");
+
+  document.title = "Old Museum For a Animated Show - SunnySide Research Network";
+} else {
+  boardView.classList.remove("hidden");
+  threadView.classList.add("hidden");
+
+  document.title = "Childhood Memories - SunnySide Research Network";
+}
+</script>
+
+</body>
+</html>
