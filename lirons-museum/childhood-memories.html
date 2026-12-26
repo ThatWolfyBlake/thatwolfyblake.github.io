@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,6 +84,17 @@ a:hover {
 }
 
 .content { padding: 12px; }
+
+/* VIEW SWITCHING */
+.page-view {
+  display: none !important;
+}
+.page-view.active {
+  display: block !important;
+}
+.page-view[hidden] {
+  display: none !important;
+}
 
 .breadcrumb {
   margin-bottom: 10px;
@@ -306,7 +318,6 @@ a:hover {
 }
 
 /* PROFILE */
-
 .profile-box {
   display: grid;
   grid-template-columns: 115px minmax(0,1fr);
@@ -369,7 +380,6 @@ a:hover {
 }
 
 /* ERROR PAGE */
-
 .error-box {
   margin: 35px auto;
   max-width: 540px;
@@ -405,7 +415,6 @@ a:hover {
 }
 
 /* FOOTER */
-
 .footer {
   padding: 10px;
   background: #eee;
@@ -414,11 +423,6 @@ a:hover {
   text-align: center;
   font-size: 10px;
   line-height: 1.6;
-}
-
-/* IMPORTANT: Only the active page is displayed. */
-.page-view[hidden] {
-  display: none !important;
 }
 
 @media(max-width:650px) {
@@ -499,8 +503,7 @@ a:hover {
 <main class="content">
 
 <!-- BOARD VIEW -->
-
-<section id="board-view" class="page-view">
+<section id="board-view" class="page-view" hidden>
 
 <div class="breadcrumb">
   <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
@@ -647,7 +650,6 @@ are handled by the research group moderators.
 </section>
 
 <!-- THREAD VIEW -->
-
 <section id="thread-view" class="page-view" hidden>
 
 <div class="breadcrumb">
@@ -869,7 +871,6 @@ recognize the museum entrance I remember.
 </article>
 
 <!-- NOAH'S FIRST POST -->
-
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#426d9b">N</div>
@@ -907,7 +908,6 @@ alt="Bluy from Liron's Friends">
 </section>
 
 <!-- NOAH K. PROFILE -->
-
 <section id="profile-view" class="page-view" hidden>
 
 <div class="breadcrumb">
@@ -978,7 +978,6 @@ Noah K. was formerly Bluy's Toon Handler before the Museum's shutdown.
 </section>
 
 <!-- FAKE ERROR VIEW -->
-
 <section id="error-view" class="page-view" hidden>
 
 <div class="breadcrumb">
@@ -1019,7 +1018,6 @@ All times are GMT. Powered by the SunnySide Forum.
 </div>
 
 <script>
-
 const additionalPosts = [
 ["Peter W.","P","#648b65","Jun 2004","15 Dec 2004, 11:02","Liron's Friends? That name sounds vaguely familiar. I may have seen an advert for it years ago."],
 ["Elaine R.","E","#a16c80","Aug 2004","15 Dec 2004, 11:26","I have never heard of that one. Is it a programme that was shown locally?"],
@@ -1055,8 +1053,8 @@ const additionalPosts = [
 
 const container = document.getElementById("additional-posts");
 
-additionalPosts.forEach((post,index) => {
-  const [user,initial,color,joined,date,message] = post;
+additionalPosts.forEach((post, index) => {
+  const [user, initial, color, joined, date, message] = post;
   const number = index + 14;
 
   const article = document.createElement("article");
@@ -1088,8 +1086,8 @@ additionalPosts.forEach((post,index) => {
 });
 
 /*
-  Every view is mutually exclusive.
-  No overlays, no stacked pages, and no click-blocking hidden sections.
+  Exactly one page view is active at a time.
+  Inactive sections are hidden both by CSS and the hidden attribute.
 */
 
 function renderPage() {
@@ -1102,38 +1100,45 @@ function renderPage() {
     error: document.getElementById("error-view")
   };
 
-  // Hide ALL views first.
+  // First, deactivate every single view.
   Object.values(views).forEach(view => {
+    view.classList.remove("active");
     view.hidden = true;
   });
 
-  // Then reveal exactly ONE view.
+  let activeView;
+  let pageTitle;
+
   if (query === "?=Old-Museum") {
-    views.thread.hidden = false;
-    document.title = "Old Museum For a Animated Show - SunnySide Research Network";
+    activeView = views.thread;
+    pageTitle = "Old Museum For a Animated Show - SunnySide Research Network";
   }
   else if (query === "?=Noah-K") {
-    views.profile.hidden = false;
-    document.title = "Noah K. - SunnySide Research Network";
+    activeView = views.profile;
+    pageTitle = "Noah K. - SunnySide Research Network";
   }
   else if (query === "" || query === "?") {
-    views.board.hidden = false;
-    document.title = "Childhood Memories - SunnySide Research Network";
+    activeView = views.board;
+    pageTitle = "Childhood Memories - SunnySide Research Network";
   }
   else {
-    views.error.hidden = false;
-    document.title = "URL Broken - SunnySide Research Network";
+    activeView = views.error;
+    pageTitle = "URL Broken - SunnySide Research Network";
   }
 
+  // Only the selected view is activated.
+  activeView.hidden = false;
+  activeView.classList.add("active");
+
+  document.title = pageTitle;
   window.scrollTo(0, 0);
 }
 
-// Browser back/forward buttons work too.
+// Browser back and forward buttons.
 window.addEventListener("popstate", renderPage);
 
 // Initial page selection.
 renderPage();
-
 </script>
 
 </body>
