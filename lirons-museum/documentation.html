@@ -3,1420 +3,592 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#245edb">
-<meta name="application-version" content="1.4.0">
-<title>Desktop- V1.4.0</title>
+<meta name="theme-color" content="#e5e5e5">
+<title>SunnySide Research Network — Forum</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;overflow:hidden;font-family:Tahoma,Arial,sans-serif;user-select:none;background:#000}
-#desktop{width:100vw;height:100dvh;position:relative;overflow:hidden;background:url("https://r4.wallpaperflare.com/wallpaper/33/394/438/windows-xp-bliss-wallpaper-a2c182d00dc64e8bcae832b55078b942.jpg") center/cover no-repeat}
-.desktop-icons{position:absolute;top:15px;left:12px;display:flex;flex-direction:column;gap:12px;max-height:calc(100% - 55px);flex-wrap:wrap}
-.desktop-icon{width:85px;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:white;font-size:12px;text-align:center;text-shadow:1px 1px 3px black;cursor:pointer;border:1px solid transparent;padding:5px}
-.desktop-icon:hover{background:rgba(30,110,210,.35);border:1px dotted white}
-.desktop-icon img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(1px 2px 2px #333)}
-.desktop-emoji{font-size:37px;height:42px;display:grid;place-items:center}
-#taskbar{height:36px;position:absolute;bottom:0;left:0;right:0;z-index:9999;background:linear-gradient(#3989e7,#1764c5 45%,#1455b4);border-top:1px solid #70baff;display:flex;align-items:center;box-shadow:0 -2px 5px #0003}
-#start{height:36px;width:110px;border:0;border-radius:0 15px 15px 0;background:linear-gradient(#62c44b,#278c20);color:white;font-size:17px;font-weight:bold;font-style:italic;text-shadow:1px 2px 2px #174c12;box-shadow:inset 0 1px 3px #a8f58c;cursor:pointer}
-#start:hover{filter:brightness(1.15)}
-.task-buttons{display:flex;gap:4px;padding-left:8px;flex:1;overflow:hidden}
-.task-button{min-width:80px;max-width:180px;height:27px;border:1px solid #1552a1;border-radius:3px;color:white;background:linear-gradient(#4389d7,#2463b4);text-align:left;padding:3px 9px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.task-button.active{background:linear-gradient(#174a9b,#2867b9);box-shadow:inset 1px 1px 3px #103b78}
-.tray{min-height:36px;min-width:112px;padding:3px 10px;background:linear-gradient(#1889e9,#0962bd);border-left:1px solid #5bb6ff;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:14px}
-#clock{font-weight:bold}#clockDate{font-size:10px;opacity:.95}
-.window{position:absolute;top:75px;left:130px;width:min(680px,calc(100vw - 30px));height:min(490px,calc(100dvh - 65px));min-width:280px;min-height:200px;display:flex;flex-direction:column;background:#ece9d8;border:1px solid #003c9d;border-radius:8px 8px 3px 3px;box-shadow:3px 5px 15px #0006;overflow:hidden}
-.window.hidden{display:none}
-.titlebar{height:30px;min-height:30px;padding:3px 5px 3px 9px;display:flex;align-items:center;justify-content:space-between;color:white;font-size:13px;font-weight:bold;background:linear-gradient(90deg,#0058e6,#3b91ff,#0055d8);cursor:move}
-.window-title{display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.window-controls{display:flex;gap:3px;flex-shrink:0}
-.window-controls button{width:22px;height:21px;border:1px solid white;border-radius:3px;color:white;font-weight:bold;cursor:pointer;background:linear-gradient(#78baff,#1260d5)}
-.window-controls button.close{background:linear-gradient(#ff9a86,#d42b16)}
-.window-body{flex:1;min-height:0;overflow:auto;background:white;color:#222}
-.explorer-menu{height:26px;padding:5px 9px;font-size:12px;background:#f3f0e5;border-bottom:1px solid #ddd}
-.explorer-toolbar{display:flex;align-items:center;gap:8px;min-height:39px;padding:5px 10px;background:#f7f6ef;border-bottom:1px solid #ddd;flex-wrap:wrap}
-.explorer-toolbar button,.app-toolbar button{border:1px solid #c8c8c8;background:linear-gradient(#fff,#eee);padding:5px 10px;cursor:pointer;font-family:Tahoma}
-.explorer-toolbar button:disabled{opacity:.45;cursor:default}
-.address-bar{padding:7px 10px;background:#f3f0e5;border-bottom:1px solid #ddd;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.file-area{padding:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:12px;align-content:start}
-.file-item{min-height:85px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;text-align:center;cursor:pointer;border:1px solid transparent;padding:5px;overflow-wrap:anywhere}
-.file-item:hover{background:#e7f2ff;border:1px solid #9cc8f4}
-.file-emoji{font-size:32px}
-.explorer-status{min-height:23px;padding:4px 10px;background:#f3f0e5;border-top:1px solid #ddd;font-size:11px}
-#textWindow{width:min(680px,calc(100vw - 30px));height:min(520px,calc(100dvh - 65px))}
-.notepad-menu{height:27px;padding:6px 9px;background:#f5f3eb;border-bottom:1px solid #ccc;font-size:12px;flex-shrink:0}
-.notepad-content{flex:1;min-height:0;background:white;padding:12px}
-.notepad-content textarea{width:100%;height:100%;resize:none;border:none;outline:none;background:white;color:#222;font-family:"Courier New",monospace;font-size:14px;line-height:1.5;user-select:text;white-space:pre-wrap}
-.notepad-status{height:22px;padding:4px 8px;background:#f3f0e5;border-top:1px solid #ccc;font-size:11px;flex-shrink:0}
-#terminalWindow .window-body{background:#090909;color:#35ff35;font-family:Consolas,monospace;font-size:13px;padding:12px;display:flex;flex-direction:column}
-#terminalOutput{flex:1;overflow-y:auto;white-space:pre-wrap;line-height:1.5;user-select:text}
-.terminal-input-line{display:flex;align-items:center;gap:6px;margin-top:8px}
-#terminalPrompt{white-space:nowrap}
-#terminalInput{flex:1;min-width:0;color:#35ff35;background:transparent;border:0;outline:0;font:inherit}
-#startMenu{display:none;position:absolute;bottom:36px;left:0;width:290px;background:#e8e8e8;border:2px solid #1762b8;border-radius:7px 7px 0 0;box-shadow:3px -3px 10px #0005;z-index:10000;overflow:hidden}
-.start-header{background:linear-gradient(#4d9be9,#1759b6);color:white;padding:14px;font-weight:bold;font-size:16px}
-.start-content{padding:10px}
-.start-item{padding:10px;cursor:pointer;font-size:13px}
-.start-item:hover{background:#cce5ff}
-.start-footer{background:linear-gradient(#438fe1,#1455ad);padding:10px;text-align:right;color:white;font-size:12px}
-#dialogOverlay{display:none;position:absolute;inset:0;z-index:20000;background:#0007;align-items:center;justify-content:center;padding:15px}
-#dialogBox{width:min(390px,100%);background:#ece9d8;border:1px solid #003c9d;border-radius:7px;box-shadow:3px 5px 18px #0008;overflow:hidden;color:#222}
-#dialogTitle{padding:8px 10px;color:white;font-weight:bold;font-size:13px;background:linear-gradient(90deg,#0058e6,#3b91ff,#0055d8)}
-#dialogMessage{padding:18px 15px;font-size:13px;line-height:1.5;user-select:text;white-space:pre-wrap}
-#dialogInput{display:none;width:calc(100% - 30px);margin:0 15px 12px;padding:7px;border:1px solid #888;font-family:Tahoma}
-.dialog-buttons{display:flex;justify-content:flex-end;gap:8px;padding:10px 15px 15px}
-.dialog-buttons button{min-width:75px;padding:6px 13px;background:linear-gradient(#fff,#e4e4e4);border:1px solid #999;border-radius:2px;cursor:pointer;font-family:Tahoma}
-.app-toolbar{display:flex;gap:7px;flex-wrap:wrap;padding:8px;background:#f3f0e5;border-bottom:1px solid #ccc}
-.app-content{padding:12px;overflow:auto;flex:1;min-height:0}
-.app-button{padding:7px 12px;border:1px solid #888;border-radius:3px;background:linear-gradient(white,#ddd);cursor:pointer;font-family:Tahoma;font-size:12px}
-.app-button:hover{background:#e1efff}
-.user-file-list{display:flex;flex-direction:column;gap:5px}
-.user-file-row{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #ddd;background:#fafafa;cursor:pointer}
-.user-file-row:hover{background:#e7f2ff}
-.user-file-row span:nth-child(2){flex:1;overflow-wrap:anywhere}
-.editor-input{width:100%;padding:8px;border:1px solid #999;font:13px Tahoma;margin-bottom:8px}
-#userFileEditor{width:100%;height:calc(100% - 90px);min-height:150px;resize:none;border:1px solid #999;padding:10px;font:14px "Courier New";user-select:text}
+* {
+  box-sizing: border-box;
+}
 
-/* PAINT */
-#paintCanvas{display:block;width:100%;height:100%;min-height:230px;flex:1;background:white;touch-action:none;cursor:crosshair}
-.paint-layout{height:100%;display:flex;flex-direction:column;overflow:hidden}
-.paint-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px;background:#eee;flex-shrink:0}
-.paint-tools input[type=color]{width:35px;height:30px;padding:0;border:0}
+body {
+  margin: 0;
+  background: #e5e5e5;
+  color: #333;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 11px;
+}
 
-/* MINESWEEPER */
-#mineGrid{display:grid;gap:3px;justify-content:center;margin:15px auto}
-.mine-cell{width:30px;height:30px;border:2px outset #eee;background:#c0c0c0;font-weight:bold;font-size:14px;cursor:pointer;padding:0}
-.mine-cell.revealed{border:1px solid #aaa;background:#e5e5e5;cursor:default}
-.mine-cell.flagged{color:red}
-.mine-info{text-align:center;padding:10px;font-weight:bold}
-.mine-controls{text-align:center;padding:10px}
-.changelog-entry{border-bottom:1px solid #ddd;padding:10px 4px;font-size:13px;line-height:1.5}
-.changelog-entry strong{color:#174f9a}
+a {
+  color: #105289;
+  text-decoration: none;
+}
 
-/* TOONCHAT */
-#toonChatWindow{width:min(900px,calc(100vw - 25px));height:min(620px,calc(100dvh - 65px));background:#202127;border-color:#111}
-#toonChatWindow .titlebar{background:linear-gradient(90deg,#33343d,#50515d,#33343d)}
-#toonChatWindow .window-body{background:#24252b;color:#eee;display:flex;min-height:0;overflow:hidden}
-.chat-sidebar{width:225px;min-width:155px;background:#1c1d22;border-right:1px solid #111;display:flex;flex-direction:column}
-.chat-sidebar-heading{padding:15px 13px;font-weight:bold;font-size:15px;border-bottom:1px solid #111;display:flex;justify-content:space-between;align-items:center}
-.chat-section-label{padding:15px 12px 7px;font-size:10px;color:#999;font-weight:bold;letter-spacing:1px}
-.chat-sidebar-tools{display:flex;gap:5px;padding:9px 9px 3px}
-.chat-small-button{border:0;background:#353741;color:#ddd;border-radius:4px;padding:7px 9px;cursor:pointer;font-size:11px}
-.chat-small-button:hover{background:#4a4d59}
-.chat-contact{padding:9px 10px;display:flex;align-items:center;gap:9px;cursor:pointer;color:#ccc;font-size:12px}
-.chat-contact:hover,.chat-contact.selected{background:#353741;color:white}
-.chat-contact-info{min-width:0;flex:1}
-.chat-contact-name{font-weight:bold;overflow:hidden;text-overflow:ellipsis}
-.chat-contact-status{font-size:10px;color:#999;margin-top:4px}
-.chat-avatar{width:36px;height:36px;min-width:36px;border-radius:50%;background:#444957;display:grid;place-items:center;color:white;font-size:12px;font-weight:bold;position:relative}
-.chat-avatar.investigator{background:#000;border:1px solid #555}
-.status-dot{width:11px;height:11px;border-radius:50%;background:#777;border:2px solid #1c1d22;position:absolute;right:-1px;bottom:-1px}
-.chat-account{border-top:1px solid #111;background:#17181d;padding:10px;display:flex;align-items:center;gap:9px}
-.chat-account-name{font-size:12px;font-weight:bold}
-.chat-account-status{font-size:10px;color:#3ba55d;margin-top:3px}
-.chat-main{flex:1;min-width:0;display:flex;flex-direction:column;background:#292a31;position:relative}
-.chat-topbar{height:60px;min-height:60px;border-bottom:1px solid #17181d;display:flex;align-items:center;gap:10px;padding:0 14px}
-.chat-header-info{flex:1;min-width:0}
-.chat-header-name{font-size:14px;font-weight:bold;cursor:pointer;color:#fff;border:0;background:none;padding:0;font-family:Tahoma}
-.chat-header-name:hover{text-decoration:underline}
-.chat-header-status{font-size:10px;color:#999;margin-top:4px}
-.chat-header-actions{display:flex;gap:7px}
-.chat-action{height:33px;min-width:35px;border:0;border-radius:5px;background:#383a43;color:#ddd;font-size:16px;cursor:pointer}
-.chat-action:hover{background:#454853}
-.chat-action.call{opacity:.35;cursor:not-allowed}
-.chat-messages{flex:1;min-height:0;overflow-y:auto;padding:17px 14px;display:flex;flex-direction:column;gap:16px}
-.chat-message{display:flex;gap:10px;align-items:flex-start}
-.chat-message-content{min-width:0;flex:1}
-.chat-message-name{font-size:12px;font-weight:bold;color:#fff;margin-bottom:5px}
-.chat-message-name small{font-weight:normal;color:#999;margin-left:7px;font-size:10px}
-.chat-message-text{font-size:13px;color:#ddd;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.chat-message-image{display:block;max-width:min(320px,100%);max-height:260px;object-fit:contain;border-radius:7px;margin-top:7px;border:1px solid #444}
-.chat-deleted{font-size:11px;color:#888;font-style:italic;border-left:3px solid #555;padding:5px 9px;margin-bottom:4px}
-.chat-composer-wrap{padding:9px 13px 12px;background:#292a31}
-.chat-composer{display:flex;align-items:flex-end;gap:7px;background:#383a43;border-radius:8px;padding:7px}
-.chat-composer textarea{flex:1;min-width:0;max-height:100px;min-height:36px;resize:none;border:0;outline:0;background:transparent;color:#eee;font:13px Tahoma;padding:10px 7px;user-select:text}
-.chat-composer textarea::placeholder{color:#999}
-.chat-send{height:34px;min-width:55px;border:0;border-radius:5px;background:#5865f2;color:white;font-weight:bold;cursor:pointer}
-.chat-send:hover{background:#4752c4}
-.chat-attach{height:34px;width:35px;border:0;border-radius:5px;background:#454853;color:white;font-size:18px;cursor:pointer}
-.chat-delivery-error{font-size:10px;color:#ed5555;margin-top:5px;font-weight:bold}
-.chat-profile,.chat-settings,.chat-search-view{flex:1;min-height:0;overflow-y:auto;display:none;background:#292a31}
-.chat-profile-banner{height:115px;background:linear-gradient(135deg,#454b63,#252733)}
-.chat-profile-card{padding:0 22px 22px}
-.chat-profile-avatar{width:90px;height:90px;border-radius:50%;border:7px solid #292a31;background:#444957;color:white;display:grid;place-items:center;font-size:30px;font-weight:bold;margin-top:-45px;position:relative}
-.chat-profile-avatar .status-dot{width:19px;height:19px;border:4px solid #292a31}
-.chat-profile-name{font-size:20px;font-weight:bold;margin-top:10px;color:white;overflow-wrap:anywhere}
-.chat-profile-handle{font-size:12px;color:#aaa;margin-top:4px}
-.chat-profile-status{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#aaa;margin-top:13px;background:#202127;padding:7px 10px;border-radius:5px}
-.chat-profile-section{margin-top:20px;padding:15px;background:#202127;border-radius:7px}
-.chat-profile-section h3{font-size:10px;letter-spacing:1px;color:#aaa;margin:0 0 12px}
-.chat-profile-section p{font-size:12px;color:#ddd;margin:0;line-height:1.6}
-.chat-profile-back{margin:15px 0 0;padding:7px 12px;border:0;border-radius:4px;background:#444957;color:white;cursor:pointer;font-family:Tahoma;font-size:12px}
-.chat-profile-back:hover{background:#555d70}
-.chat-profile-meta{font-size:11px;color:#888;margin-top:17px}
-.chat-view-heading{padding:20px 20px 10px;font-size:19px;font-weight:bold}
-.chat-view-subtitle{padding:0 20px 15px;color:#999;font-size:12px}
-.chat-settings-section{margin:12px 18px;padding:15px;background:#202127;border-radius:7px}
-.chat-settings-section h3{margin:0 0 12px;color:#aaa;font-size:11px;letter-spacing:1px}
-.chat-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #34353d;font-size:12px}
-.chat-setting-row:last-child{border-bottom:0}
-.chat-setting-row select{max-width:140px;background:#383a43;color:#eee;border:1px solid #555;padding:6px;border-radius:4px}
-.chat-setting-row input{accent-color:#5865f2}
-.chat-setting-description{font-size:10px;color:#999;margin-top:4px}
-.chat-search-input{margin:0 20px 15px;width:calc(100% - 40px);padding:10px;border:1px solid #4a4d59;background:#202127;color:white;border-radius:5px;font:12px Tahoma}
-.chat-search-result{padding:12px 20px;border-bottom:1px solid #3a3b43;font-size:12px;cursor:pointer}
-.chat-search-result:hover{background:#383a43}
-.chat-empty{margin:auto;text-align:center;color:#999;font-size:13px;padding:20px}
-.chat-view-back{margin:15px 20px;padding:7px 12px;border:0;border-radius:4px;background:#444957;color:white;cursor:pointer;font-family:Tahoma;font-size:12px}
-.chat-view-back:hover{background:#555d70}
-.chat-contact-remove{border:0;background:transparent;color:#999;cursor:pointer;font-size:14px;padding:3px}
-.chat-contact-remove:hover{color:#f66}
-.chat-contact-search{margin:9px 9px 2px;padding:8px 9px;border:1px solid #41434d;border-radius:5px;background:#292a31;color:#eee;font:11px Tahoma;outline:none}
-.chat-contact-search::placeholder{color:#999}
-.chat-local-note{padding:4px 11px 2px;color:#777;font-size:9px}
-.chat-compact .chat-messages{gap:8px;padding-top:10px;padding-bottom:10px}
-.chat-compact .chat-message-text{line-height:1.35}
-.chat-compact .chat-contact{padding-top:6px;padding-bottom:6px}
-.chat-midnight-theme .chat-sidebar{background:#111827}
-.chat-midnight-theme .chat-sidebar-heading,.chat-midnight-theme .chat-account{background:#0c1422}
-.chat-midnight-theme .chat-main,.chat-midnight-theme .chat-messages,.chat-midnight-theme .chat-profile,.chat-midnight-theme .chat-settings,.chat-midnight-theme .chat-search-view{background:#172235}
-.chat-midnight-theme .chat-topbar{border-color:#0d1728}
-.chat-midnight-theme .chat-composer-wrap{background:#172235}
-.chat-midnight-theme .chat-composer{background:#24344d}
-.chat-midnight-theme .chat-profile-section,.chat-midnight-theme .chat-settings-section{background:#101a2b}
-.chat-midnight-theme .chat-contact-search{background:#172235}
-.chat-light-theme #toonChatWindow .window-body{background:#e8e9ef;color:#222}
-.chat-light-theme .chat-sidebar{background:#d8d9e0;border-color:#bbb}
-.chat-light-theme .chat-sidebar-heading,.chat-light-theme .chat-account{background:#c9cbd4;color:#222}
-.chat-light-theme .chat-contact{color:#333}
-.chat-light-theme .chat-contact:hover,.chat-light-theme .chat-contact.selected{background:#b7c8e8;color:#111}
-.chat-light-theme .chat-main,.chat-light-theme .chat-messages,.chat-light-theme .chat-profile,.chat-light-theme .chat-settings,.chat-light-theme .chat-search-view{background:#eceef4;color:#222}
-.chat-light-theme .chat-topbar{border-color:#ccc}
-.chat-light-theme .chat-header-name,.chat-light-theme .chat-message-name{color:#222}
-.chat-light-theme .chat-message-text{color:#333}
-.chat-light-theme .chat-composer-wrap{background:#eceef4}
-.chat-light-theme .chat-composer{background:#d9dbe3}
-.chat-light-theme .chat-composer textarea{color:#222}
-.chat-light-theme .chat-profile-section,.chat-light-theme .chat-settings-section{background:#d9dbe3}
-.chat-light-theme .chat-profile-name,.chat-light-theme .chat-profile-section p{color:#222}
-.chat-light-theme .chat-profile-avatar{border-color:#eceef4}
-.chat-light-theme .chat-profile-status{background:#d9dbe3}
-.chat-light-theme .chat-setting-row select{background:#fff;color:#222}
-.chat-light-theme .chat-search-input{background:white;color:#222}
-.chat-light-theme .chat-search-result:hover{background:#ddd}
+a:hover {
+  color: #d31141;
+  text-decoration: underline;
+}
 
-/* SOFTGLOBE BROWSER */
-#softGlobeWindow{width:min(1000px,calc(100vw - 25px));height:min(680px,calc(100dvh - 65px))}
-.browser-toolbar{display:flex;align-items:center;gap:6px;padding:8px;background:linear-gradient(#f7fbff,#dceaf4);border-bottom:1px solid #9bb7c9;flex-wrap:wrap}
-.browser-toolbar button{border:1px solid #9bb5c7;background:linear-gradient(#fff,#dceaf0);border-radius:5px;padding:7px 10px;cursor:pointer}
-.browser-address{display:flex;gap:6px;flex:1;min-width:170px}
-.browser-address input{width:100%;min-width:0;padding:8px 10px;border:1px solid #91adbf;border-radius:14px;font:13px Tahoma;user-select:text}
-.browser-view{width:100%;height:100%;border:0;background:#fff}
-.browser-start{height:100%;min-height:250px;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle at 50% 25%,#fff 0,#e9f6ff 45%,#d4e9f6 100%);color:#24465e}
-.browser-start h2{font-size:30px;margin:0 0 8px;color:#2775a5}
-.browser-start p{font-size:13px;line-height:1.6;max-width:430px}
-.browser-start button{border:1px solid #8ab4ca;background:linear-gradient(#fff,#cde7f4);border-radius:18px;padding:10px 18px;color:#24536e;cursor:pointer}
-.browser-status{font-size:10px;padding:5px 9px;background:#eaf1f5;border-top:1px solid #c7d7e0;color:#536b79}
-@media(max-width:550px){
- .window{left:10px!important;top:42px!important;width:calc(100vw - 20px);height:calc(100dvh - 95px)}
- .desktop-icons{gap:8px}
- .tray{min-width:90px;padding-left:4px;padding-right:4px}
- #textWindow{width:calc(100vw - 20px)}
- .mine-cell{width:27px;height:27px}
- .chat-sidebar{width:125px;min-width:115px}
- .chat-contact{padding:9px 6px;gap:6px;font-size:11px}
- .chat-avatar{width:29px;height:29px;min-width:29px}
- .chat-messages{padding:10px 7px}
- .chat-topbar{padding:0 8px;gap:7px}
- .chat-action{min-width:30px}
- .chat-profile-card{padding-left:13px;padding-right:13px}
- .chat-sidebar-tools{flex-direction:column}
- .chat-small-button{padding:6px 4px}
+.announcement {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #dce5ee;
+  border-bottom: 1px solid #9aafc4;
+  padding: 7px 0;
+  color: #105289;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.announcement span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll-text 20s linear infinite;
+}
+
+@keyframes scroll-text {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.wrapper {
+  width: 94%;
+  max-width: 1050px;
+  margin: 20px auto;
+  background: white;
+  border: 1px solid #c7c7c7;
+  padding: 10px;
+}
+
+.header {
+  padding: 15px 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 25px;
+  color: #105289;
+  font-family: Arial, sans-serif;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: #777;
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 10px 0;
+  padding: 5px;
+  background: #dce5ee;
+  border: 1px solid #9aafc4;
+}
+
+.navbar a {
+  padding: 7px 12px;
+  background: linear-gradient(#fff, #d9e2ec);
+  border: 1px solid #9aafc4;
+  color: #105289;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  background: white;
+  text-decoration: none;
+}
+
+.breadcrumb {
+  margin: 10px 0;
+  color: #777;
+  font-size: 10px;
+}
+
+.welcome {
+  padding: 12px;
+  background: #f5f7fa;
+  border: 1px solid #d2dce5;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.welcome strong {
+  color: #105289;
+}
+
+.forum-section {
+  margin-top: 14px;
+  border: 1px solid #999;
+}
+
+.forum-title {
+  margin: 0;
+  padding: 7px 10px;
+  background: linear-gradient(#dce5ee, #b8c8d8);
+  border-bottom: 1px solid #9aafc4;
+  color: #283b50;
+  font-size: 12px;
+}
+
+.forum-description {
+  margin: 0;
+  padding: 8px 10px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+  color: #666;
+}
+
+.column-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 150px;
+  padding: 7px 10px;
+  background: #e9eef3;
+  border-bottom: 1px solid #c5cbd1;
+  font-weight: bold;
+  color: #444;
+  font-size: 10px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 150px;
+  gap: 5px;
+  align-items: center;
+  padding: 11px 10px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.board:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.board:last-child {
+  border-bottom: none;
+}
+
+.board:hover {
+  background: #eef4f9;
+}
+
+.board-info {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+
+.board-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #edf0f3;
+  border: 1px solid #c5cbd1;
+  font-size: 17px;
+}
+
+.board-name {
+  display: block;
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.board-description {
+  color: #777;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.board-stats {
+  text-align: center;
+  color: #777;
+  font-size: 10px;
+}
+
+.board-stats strong {
+  display: block;
+  color: #333;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.last-post {
+  color: #777;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.last-post strong {
+  color: #105289;
+}
+
+.locked .board-name {
+  color: #777;
+  cursor: not-allowed;
+}
+
+.locked .board-icon {
+  color: #777;
+  background: #eee;
+}
+
+.locked .board-description {
+  color: #999;
+}
+
+.open-board {
+  background: #fff;
+}
+
+.open-board .board-icon {
+  background: #e1edf7;
+  border-color: #9ab8d1;
+}
+
+.open-board:hover {
+  background: #eef6fc;
+}
+
+.stats-panel {
+  margin-top: 15px;
+  border: 1px solid #999;
+}
+
+.stats-title {
+  padding: 7px 10px;
+  background: linear-gradient(#dce5ee, #b8c8d8);
+  border-bottom: 1px solid #9aafc4;
+  color: #283b50;
+  font-weight: bold;
+}
+
+.stats-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 12px;
+  background: #fff;
+}
+
+.stat {
+  color: #777;
+  font-size: 10px;
+}
+
+.stat strong {
+  color: #333;
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 15px;
+  padding: 12px;
+  text-align: center;
+  background: #f1f1f1;
+  border: 1px solid #ccc;
+  color: #777;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .wrapper {
+    width: 98%;
+    margin: 8px auto;
+    padding: 7px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+
+  .column-head,
+  .board {
+    grid-template-columns: minmax(0, 1fr) 55px;
+  }
+
+  .column-head span:last-child,
+  .last-post {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement span {
+    animation: none;
+    padding-left: 0;
+  }
 }
 </style>
 </head>
 
 <body>
-<div id="desktop">
 
-<div class="desktop-icons" id="desktopIcons">
- <div class="desktop-icon" onclick="openWindow('documentsWindow')"><img src="https://thatwolfyblake.github.io/lirons-museum/assets/desktop/files-icon.png" alt=""><span>Documents</span></div>
- <div class="desktop-icon" onclick="openWindow('userFilesWindow')"><img src="https://thatwolfyblake.github.io/lirons-museum/assets/desktop/files-icon.png" alt=""><span>User files</span></div>
- <div class="desktop-icon" onclick="openWindow('terminalWindow')"><img src="https://thatwolfyblake.github.io/lirons-museum/assets/desktop/terminal-icon.png" alt=""><span>Terminal</span></div>
- <div class="desktop-icon" onclick="openWindow('minesWindow')"><span class="desktop-emoji" style="background:#050505;width:42px;color:white">💣</span><span>Minesweeper</span></div>
- <div class="desktop-icon" onclick="openWindow('paintWindow')"><span class="desktop-emoji">🎨</span><span>Paint</span></div>
- <div class="desktop-icon" onclick="openWindow('changelogWindow')"><span class="desktop-emoji">📋</span><span>Changelog</span></div>
-<div class="desktop-icon" onclick="openWindow('softGlobeWindow')"><span class="desktop-emoji">🌐</span><span>SoftGlobe</span></div>
+<div class="announcement">
+  <span>Welcome to SunnySide's little group of researchers!</span>
 </div>
 
-<!-- DOCUMENTS -->
-<div class="window hidden" id="documentsWindow">
- <div class="titlebar"><div class="window-title">📁 Documents</div><div class="window-controls"><button onclick="minimizeWindow('documentsWindow')">_</button><button onclick="maximizeWindow('documentsWindow')">□</button><button class="close" onclick="closeWindow('documentsWindow')">X</button></div></div>
- <div class="window-body" style="display:flex;flex-direction:column">
-  <div class="explorer-menu">File &nbsp;&nbsp; Edit &nbsp;&nbsp; View &nbsp;&nbsp; Favorites &nbsp;&nbsp; Tools &nbsp;&nbsp; Help</div>
-  <div class="explorer-toolbar"><button id="backButton" onclick="historyBack()">← Back</button><button onclick="goUp()">↑ Up</button><button onclick="showDocuments()">Folders</button></div>
-  <div class="address-bar">Address: <span id="currentPath"></span></div>
-  <div class="file-area" id="fileArea" style="flex:1;overflow:auto"></div>
-  <div class="explorer-status" id="explorerStatus">2 folders</div>
- </div>
-</div>
+<div class="wrapper">
 
-<!-- USER FILES -->
-<div class="window hidden" id="userFilesWindow">
- <div class="titlebar"><div class="window-title">📁 User files</div><div class="window-controls"><button onclick="minimizeWindow('userFilesWindow')">_</button><button onclick="maximizeWindow('userFilesWindow')">□</button><button class="close" onclick="closeWindow('userFilesWindow')">X</button></div></div>
- <div class="window-body" style="display:flex;flex-direction:column">
-  <div class="explorer-menu">File &nbsp;&nbsp; Edit &nbsp;&nbsp; View &nbsp;&nbsp; Help</div>
-  <div class="explorer-toolbar"><button onclick="newUserFile()">＋ New text file</button><button onclick="refreshUserFiles()">↻ Refresh</button></div>
-  <div class="address-bar">Address: C:\Investigator\User files</div>
-  <div class="app-content" id="userFilesList"></div>
-  <div class="explorer-status" id="userFilesStatus">Your files are saved in this browser.</div>
- </div>
-</div>
+  <header class="header">
+    <h1>SunnySide Research Network</h1>
+    <p>A small community for local researchers and curious minds.</p>
+  </header>
 
-<!-- NOTEPAD -->
-<div class="window hidden" id="textWindow">
- <div class="titlebar"><div class="window-title" id="notepadTitle">📄 Notepad</div><div class="window-controls"><button onclick="minimizeWindow('textWindow')">_</button><button onclick="maximizeWindow('textWindow')">□</button><button class="close" onclick="closeWindow('textWindow')">X</button></div></div>
- <div class="window-body" style="display:flex;flex-direction:column">
-  <div class="notepad-menu">File &nbsp;&nbsp; Edit &nbsp;&nbsp; Format &nbsp;&nbsp; View &nbsp;&nbsp; Help</div>
-  <div class="notepad-content"><textarea id="textContent" spellcheck="false" readonly></textarea></div>
-  <div class="notepad-status" id="notepadStatus">Windows Notepad</div>
- </div>
-</div>
+  <nav class="navbar">
+    <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">Forum Index</a>
+    <a href="#boards">Community Boards</a>
+    <a href="#statistics">Statistics</a>
+    <a href="#about">About</a>
+  </nav>
 
-<!-- TERMINAL -->
-<div class="window hidden" id="terminalWindow">
- <div class="titlebar"><div class="window-title">⌨ Terminal</div><div class="window-controls"><button onclick="minimizeWindow('terminalWindow')">_</button><button onclick="maximizeWindow('terminalWindow')">□</button><button class="close" onclick="closeWindow('terminalWindow')">X</button></div></div>
- <div class="window-body"><div id="terminalOutput">Microsoft Windows XP [Version 5.1.2600]
-
-Investigator Terminal
-Copyright (C) Microsoft Corporation.
-
-Type "help" to see available commands.
-
-</div><div class="terminal-input-line"><span id="terminalPrompt">C:\Investigator&gt;</span><input id="terminalInput" autocomplete="off" spellcheck="false"></div></div>
-</div>
-
-<!-- MINESWEEPER -->
-<div class="window hidden" id="minesWindow" style="width:min(420px,calc(100vw - 25px));height:min(520px,calc(100dvh - 65px))">
- <div class="titlebar"><div class="window-title">💣 Minesweeper</div><div class="window-controls"><button onclick="minimizeWindow('minesWindow')">_</button><button onclick="maximizeWindow('minesWindow')">□</button><button class="close" onclick="closeWindow('minesWindow')">X</button></div></div>
- <div class="window-body" style="background:#c0c0c0;display:flex;flex-direction:column;overflow:auto">
-  <div class="mine-controls"><select id="mineDifficulty" onchange="newMineGame()"><option value="beginner">Beginner (9×9, 10 mines)</option><option value="intermediate">Intermediate (12×12, 25 mines)</option><option value="expert">Expert (16×16, 40 mines)</option></select> <button class="app-button" onclick="newMineGame()">🙂 New Game</button></div>
-  <div class="mine-info" id="mineInfo">Mines: 10 | Good luck!</div>
-  <div id="mineGrid"></div>
- </div>
-</div>
-
-<!-- PAINT -->
-<div class="window hidden" id="paintWindow" style="width:min(720px,calc(100vw - 25px));height:min(540px,calc(100dvh - 65px))">
- <div class="titlebar"><div class="window-title">🎨 Paint</div><div class="window-controls"><button onclick="minimizeWindow('paintWindow')">_</button><button onclick="maximizeWindow('paintWindow')">□</button><button class="close" onclick="closeWindow('paintWindow')">X</button></div></div>
- <div class="window-body paint-layout">
-  <div class="paint-tools"><label>Color <input type="color" id="paintColor" value="#000000"></label><label>Brush <input type="range" id="brushSize" min="1" max="40" value="5"></label><button class="app-button" onclick="setEraser(false)">✏️ Pencil</button><button class="app-button" onclick="setEraser(true)">🧽 Eraser</button><button class="app-button" onclick="clearPaint()">Clear</button><button class="app-button" onclick="downloadPaint()">Save image</button></div>
-  <canvas id="paintCanvas"></canvas>
- </div>
-</div>
-
-<!-- CHANGELOG -->
-<div class="window hidden" id="changelogWindow" style="width:min(600px,calc(100vw - 25px));height:min(520px,calc(100dvh - 65px))">
- <div class="titlebar"><div class="window-title">📋 Investigator Desktop — Changelog</div><div class="window-controls"><button onclick="minimizeWindow('changelogWindow')">_</button><button onclick="maximizeWindow('changelogWindow')">□</button><button class="close" onclick="closeWindow('changelogWindow')">X</button></div></div>
- <div class="window-body">
-  <div class="app-content">
-   <h2 style="margin-top:0">Investigator Desktop</h2>
-   <p><strong>Version 1.4.0</strong> — Desktop improvements</p>
-   <div class="changelog-entry"><strong>Desktop environment</strong><br>Windows XP-inspired desktop, Bliss wallpaper, desktop icons, movable windows, taskbar, Start menu, live clock, and window controls.</div>
-   <div class="changelog-entry"><strong>Documents</strong><br>Added a Documents explorer with Research and Documentation folders. Research files are protected. Added the Not Canon documentation location and its disclaimer before opening.</div>
-   <div class="changelog-entry"><strong>Terminal</strong><br>Investigator Terminal with help, clear, echo, date, time, whoami, dir, cd, ver, exit, and execute commands.</div>
-   <div class="changelog-entry"><strong>User files</strong><br>Create, open, edit, rename, and delete personal text files. Files are stored in this browser using local storage.</div>
-   <div class="changelog-entry"><strong>Minesweeper</strong><br>Beginner, Intermediate, and Expert game modes, mine flags, win/loss detection, and restart.</div>
-   <div class="changelog-entry"><strong>Paint</strong><br>Drawing canvas supports mouse and touch input, adjustable brush size, color selection, erasing, and image export.</div>
-   <div class="changelog-entry"><strong>SoftGlobe</strong><br>Added an in-desktop web browser with an address bar, navigation controls, and an external-open fallback for sites that block embedded browsing.</div>
-    <div class="changelog-entry"><strong>Desktop personalization</strong><br>Application shortcuts can be remembered by this browser and restored when the desktop starts.</div>
-   <p style="font-size:11px;color:#666">The changelog describes public features of this desktop project. It does not disclose protected files or hidden story information.</p>
+  <div class="breadcrumb">
+    <strong>SunnySide Research Network</strong> &raquo; Forum Index
   </div>
- </div>
+
+  <section class="welcome">
+    <strong>Welcome to SunnySide's little group of researchers!</strong>
+    <br><br>
+    This is a small online community for people interested in
+    SunnySide, its history, its residents, and the many things
+    worth discovering around town.
+    <br><br>
+    Feel free to browse our community boards. Some areas are
+    currently restricted to authorized members.
+  </section>
+
+  <section class="forum-section" id="boards">
+    <h2 class="forum-title">Community Boards</h2>
+
+    <p class="forum-description">
+      Browse the different discussion areas of our community.
+    </p>
+
+    <div class="column-head">
+      <span>Forum</span>
+      <span style="text-align:center;">Topics</span>
+      <span style="text-align:center;">Last Post</span>
+    </div>
+
+    <!-- LOCKED BOARDS -->
+
+    <div class="board locked">
+      <div class="board-info">
+        <div class="board-icon">🔒</div>
+        <div>
+          <span class="board-name">General Discussions</span>
+          <div class="board-description">
+            General conversations between community members.
+          </div>
+        </div>
+      </div>
+      <div class="board-stats">
+        <strong>24</strong>
+        Topics
+      </div>
+      <div class="last-post">
+        Restricted area
+      </div>
+    </div>
+
+    <div class="board locked">
+      <div class="board-info">
+        <div class="board-icon">🔒</div>
+        <div>
+          <span class="board-name">Local History</span>
+          <div class="board-description">
+            Documents, records, and stories from SunnySide's past.
+          </div>
+        </div>
+      </div>
+      <div class="board-stats">
+        <strong>18</strong>
+        Topics
+      </div>
+      <div class="last-post">
+        Restricted area
+      </div>
+    </div>
+
+    <div class="board locked">
+      <div class="board-info">
+        <div class="board-icon">🔒</div>
+        <div>
+          <span class="board-name">Photographic Archives</span>
+          <div class="board-description">
+            Photographs and visual records collected by researchers.
+          </div>
+        </div>
+      </div>
+      <div class="board-stats">
+        <strong>43</strong>
+        Topics
+      </div>
+      <div class="last-post">
+        Restricted area
+      </div>
+    </div>
+
+    <div class="board locked">
+      <div class="board-info">
+        <div class="board-icon">🔒</div>
+        <div>
+          <span class="board-name">Unexplained Occurrences</span>
+          <div class="board-description">
+            Reports and discussions about unusual events around town.
+          </div>
+        </div>
+      </div>
+      <div class="board-stats">
+        <strong>12</strong>
+        Topics
+      </div>
+      <div class="last-post">
+        Restricted area
+      </div>
+    </div>
+
+    <div class="board locked">
+      <div class="board-info">
+        <div class="board-icon">🔒</div>
+        <div>
+          <span class="board-name">Research Projects</span>
+          <div class="board-description">
+            Ongoing investigations and collaborative projects.
+          </div>
+        </div>
+      </div>
+      <div class="board-stats">
+        <strong>09</strong>
+        Topics
+      </div>
+      <div class="last-post">
+        Restricted area
+      </div>
+    </div>
+
+    <div class="board locked">
+      <div class="board-info">
+        <div class="board-icon">🔒</div>
+        <div>
+          <span class="board-name">Lost &amp; Found</span>
+          <div class="board-description">
+            Missing objects, documents, and other discoveries.
+          </div>
+        </div>
+      </div>
+      <div class="board-stats">
+        <strong>07</strong>
+        Topics
+      </div>
+      <div class="last-post">
+        Restricted area
+      </div>
+    </div>
+
+    <div class="board locked">
+      <div class="board-info">
+        <div class="board-icon">🔒</div>
+        <div>
+          <span class="board-name">Staff Announcements</span>
+          <div class="board-description">
+            Notices and updates from the forum administrators.
+          </div>
+        </div>
+      </div>
+      <div class="board-stats">
+        <strong>05</strong>
+        Topics
+      </div>
+      <div class="last-post">
+        Restricted area
+      </div>
+    </div>
+
+    <!-- ONLY OPEN BOARD -->
+
+    <div class="board open-board">
+      <div class="board-info">
+        <div class="board-icon">📂</div>
+        <div>
+          <a class="board-name" href="childhood-memories.html">
+            Childhood Memories
+          </a>
+          <div class="board-description">
+            Share your memories of growing up in SunnySide.
+            Old places, familiar faces, school trips, and everything in between.
+          </div>
+        </div>
+      </div>
+      <div class="board-stats">
+        <strong>128</strong>
+        Topics
+      </div>
+      <div class="last-post">
+        <strong>Yesterday</strong>
+        by a member
+      </div>
+    </div>
+
+  </section>
+
+  <section class="stats-panel" id="statistics">
+    <div class="stats-title">Forum Statistics</div>
+
+    <div class="stats-content">
+      <div class="stat">
+        <strong>12</strong><br>
+        Registered Members
+      </div>
+
+      <div class="stat">
+        <strong>10</strong><br>
+        Active Members
+      </div>
+
+      <div class="stat">
+        <strong>246</strong><br>
+        Total Topics
+      </div>
+
+      <div class="stat">
+        <strong>2004</strong><br>
+        Established
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-panel" id="about">
+    <div class="stats-title">About This Community</div>
+    <div class="stats-content">
+      SunnySide Research Network is a small community dedicated
+      to collecting memories, information, and research about
+      the city of SunnySide.
+      <br><br>
+      Membership is limited. Certain boards are available only
+      to authorized members.
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>SunnySide Research Network</strong>
+    <br>
+    A community for curious minds.
+    <br>
+    Established 2004
+    <br><br>
+    All times are displayed in local time.
+    <br>
+    Powered by the SunnySide Community Forum
+  </footer>
+
 </div>
 
-<!-- TOONCHAT -->
-<div class="window hidden" id="toonChatWindow">
- <div class="titlebar"><div class="window-title">💬 ToonChat</div><div class="window-controls"><button onclick="minimizeWindow('toonChatWindow')">_</button><button onclick="maximizeWindow('toonChatWindow')">□</button><button class="close" onclick="closeWindow('toonChatWindow')">X</button></div></div>
- <div class="window-body" id="toonChatBody">
-  <aside class="chat-sidebar">
-   <div class="chat-sidebar-heading"><span>💬 ToonChat</span><span style="font-size:10px;color:#999">1.0</span></div>
-
-   <div class="chat-sidebar-tools">
-    <button class="chat-small-button" onclick="addFriend()">＋ Add Friend</button>
-    <button class="chat-small-button" onclick="openChatSettings()">⚙ Settings</button>
-   </div>
-
-   <div class="chat-section-label">DIRECT MESSAGES</div>
-   <div id="chatContactList">
-    <div class="chat-contact selected" id="contact-lunaris" onclick="showChat('lunaris')">
-     <div class="chat-avatar">L<div class="status-dot"></div></div>
-     <div class="chat-contact-info"><div class="chat-contact-name">LunarisTheTV</div><div class="chat-contact-status">Offline</div></div>
-    </div>
-    <div class="chat-contact" id="contact-bluy" onclick="showChat('bluy')">
-     <div class="chat-avatar">B<div class="status-dot"></div></div>
-     <div class="chat-contact-info"><div class="chat-contact-name">BluyBlerry01</div><div class="chat-contact-status">Offline</div></div>
-    </div>
-   </div>
-
-   <div style="flex:1"></div>
-   <div class="chat-account">
-    <div class="chat-avatar investigator"></div>
-    <div><div class="chat-account-name">Investigator</div><div class="chat-account-status">● Online</div></div>
-    <button class="chat-small-button" title="Settings" onclick="openChatSettings()">⚙</button>
-   </div>
-  </aside>
-
-  <main class="chat-main">
-   <div class="chat-topbar">
-    <div class="chat-avatar" id="chatHeaderAvatar">L<div class="status-dot"></div></div>
-    <div class="chat-header-info">
-     <button class="chat-header-name" id="chatHeaderName" onclick="showChatProfile()">LunarisTheTV</button>
-     <div class="chat-header-status" id="chatHeaderStatus">● Offline</div>
-    </div>
-    <div class="chat-header-actions">
-     <button class="chat-action call" title="Calls unavailable" disabled>☎</button>
-     <button class="chat-action" title="Search messages" onclick="openChatSearch()">⌕</button>
-     <button class="chat-action" title="View profile" onclick="showChatProfile()">ⓘ</button>
-    </div>
-   </div>
-
-   <div class="chat-messages" id="chatMessages"></div>
-
-   <div class="chat-profile" id="chatProfile">
-    <div class="chat-profile-banner"></div>
-    <div class="chat-profile-card">
-     <div class="chat-profile-avatar" id="profileAvatar">L<div class="status-dot"></div></div>
-     <div class="chat-profile-name" id="profileName">LunarisTheTV</div>
-     <div class="chat-profile-handle" id="profileHandle">@LunarisTheTV</div>
-     <div class="chat-profile-status" id="profileStatus">● Offline</div>
-     <div class="chat-profile-section"><h3>ABOUT ME</h3><p id="profileAbout">ToonChat user.</p></div>
-     <div class="chat-profile-section"><h3>ACCOUNT INFORMATION</h3><p id="profileAccount">Username: LunarisTheTV<br>Platform: ToonChat</p></div>
-     <button class="chat-profile-back" onclick="hideChatProfile()">← Back to messages</button>
-     <div class="chat-profile-meta">ToonChat member</div>
-    </div>
-   </div>
-
-   <div class="chat-settings" id="chatSettings">
-    <div class="chat-view-heading">Settings</div>
-    <div class="chat-view-subtitle">Customize your ToonChat experience.</div>
-
-    <div class="chat-settings-section">
-     <h3>APPEARANCE</h3>
-     <div class="chat-setting-row"><div><strong>Theme</strong><div class="chat-setting-description">Change the appearance of ToonChat.</div></div>
-      <select id="chatThemeSelect" onchange="saveChatSettings()"><option value="dark">Dark</option><option value="midnight">Midnight</option><option value="light">Light</option></select>
-     </div>
-     <div class="chat-setting-row"><div><strong>Compact layout</strong><div class="chat-setting-description">Use tighter spacing in conversations.</div></div><input type="checkbox" id="chatCompact" onchange="saveChatSettings()"></div>
-    </div>
-
-    <div class="chat-settings-section">
-     <h3>NOTIFICATIONS</h3>
-     <div class="chat-setting-row"><div><strong>Desktop notifications</strong><div class="chat-setting-description">Allow notification prompts from this app.</div></div><input type="checkbox" id="chatNotifications" onchange="saveChatSettings()"></div>
-     <div class="chat-setting-row"><div><strong>Message sounds</strong><div class="chat-setting-description">Play a sound when a message arrives.</div></div><input type="checkbox" id="chatSounds" onchange="saveChatSettings()"></div>
-    </div>
-
-    <div class="chat-settings-section">
-     <h3>PRIVACY</h3>
-     <div class="chat-setting-row"><div><strong>Show my online status</strong><div class="chat-setting-description">Your account currently appears online.</div></div><input type="checkbox" id="chatShowStatus" checked onchange="saveChatSettings()"></div>
-     <div class="chat-setting-row"><div><strong>Allow friend requests</strong><div class="chat-setting-description">Allow usernames to be added to your local friend list.</div></div><input type="checkbox" id="chatFriendRequests" checked onchange="saveChatSettings()"></div>
-    </div>
-
-    <div class="chat-settings-section">
-     <h3>ACCOUNT</h3>
-     <div class="chat-setting-row"><div><strong>Username</strong><div class="chat-setting-description">Investigator</div></div><span style="color:#999;font-size:11px">LOCAL ACCOUNT</span></div>
-     <div class="chat-setting-row"><div><strong>Storage</strong><div class="chat-setting-description">Your shortcut, friends, settings, and chat history are saved in this browser.</div></div><span style="color:#3ba55d;font-size:11px">Enabled</span></div>
-    </div>
-
-    <button class="chat-view-back" onclick="hideChatSettings()">← Back to messages</button>
-   </div>
-
-   <div class="chat-search-view" id="chatSearchView">
-    <div class="chat-view-heading">Search messages</div>
-    <div class="chat-view-subtitle">Search the current conversation.</div>
-    <input class="chat-search-input" id="chatSearchInput" placeholder="Search this conversation..." oninput="searchChatMessages()">
-    <div id="chatSearchResults"></div>
-    <button class="chat-view-back" onclick="hideChatSearch()">← Back to messages</button>
-   </div>
-
-   <div class="chat-composer-wrap" id="chatComposerWrap">
-    <div class="chat-composer">
-     <button class="chat-attach" title="Attach an image" onclick="document.getElementById('chatImageInput').click()">＋</button>
-     <input type="file" id="chatImageInput" accept="image/*" hidden onchange="attachChatImage(event)">
-     <textarea id="chatMessageInput" rows="1" placeholder="Message..." autocomplete="off"></textarea>
-     <button class="chat-send" onclick="sendChatMessage()">Send</button>
-    </div>
-    <div style="font-size:9px;color:#777;padding:5px 3px 0">Enter to send · Shift + Enter for a new line</div>
-   </div>
-  </main>
- </div>
-</div>
-
-<!-- SOFTGLOBE -->
-<div class="window hidden" id="softGlobeWindow">
- <div class="titlebar"><div class="window-title">🌐 SoftGlobe</div><div class="window-controls"><button onclick="minimizeWindow('softGlobeWindow')">_</button><button onclick="maximizeWindow('softGlobeWindow')">□</button><button class="close" onclick="closeWindow('softGlobeWindow')">X</button></div></div>
- <div class="window-body" style="display:flex;flex-direction:column">
-  <div class="browser-toolbar">
-   <button onclick="browserGoBack()" title="Back">←</button><button onclick="browserGoForward()" title="Forward">→</button><button onclick="browserReload()" title="Reload">↻</button>
-   <div class="browser-address"><input id="softGlobeAddress" type="text" placeholder="Search or enter a web address..." autocomplete="off"><button onclick="softGlobeNavigate()">Go</button></div>
-   <button onclick="softGlobeOpenExternal()">↗ Open</button>
-  </div>
-  <div id="softGlobeStage" style="flex:1;min-height:0;position:relative">
-   <div class="browser-start"><div><div style="font-size:52px">🌐</div><h2>SoftGlobe</h2><p>A little window to the internet. Enter a website address or search for something above.</p><button onclick="softGlobeLoad('https://www.google.com')">Explore the web</button></div></div>
-  </div>
-  <div class="browser-status" id="softGlobeStatus">Ready · Some websites may prevent being displayed inside SoftGlobe. Use ↗ Open if a page does not load.</div>
- </div>
-</div>
-
-<!-- START MENU -->
-<div id="startMenu">
- <div class="start-header">🪟 Investigator</div>
- <div class="start-content">
-  <div class="start-item" onclick="launch('documentsWindow')">📁 Documents</div>
-  <div class="start-item" onclick="launch('userFilesWindow')">📁 User files</div>
-  <div class="start-item" onclick="launch('terminalWindow')">⌨ Terminal</div>
-  <div class="start-item" onclick="launch('minesWindow')">💣 Minesweeper</div>
-  <div class="start-item" onclick="launch('paintWindow')">🎨 Paint</div>
-  <div class="start-item" onclick="launch('changelogWindow')">📋 Changelog</div>
-  <div class="start-item" onclick="launch('softGlobeWindow')">🌐 SoftGlobe</div>
-  <hr>
-  <div class="start-item" onclick="location.href='https://thatwolfyblake.github.io/lirons-museum'">🏠 Return to Home</div>
-  <div class="start-item" onclick="location.reload()">🔄 Restart Desktop</div>
- </div>
- <div class="start-footer">Version 1.4.0</div>
-</div>
-
-<!-- DIALOG -->
-<div id="dialogOverlay">
- <div id="dialogBox">
-  <div id="dialogTitle">System Message</div>
-  <div id="dialogMessage"></div>
-  <input id="dialogInput" type="password" autocomplete="off">
-  <div class="dialog-buttons"><button id="dialogCancel" onclick="closeDialog()">Cancel</button><button id="dialogConfirm" onclick="confirmDialog()">OK</button></div>
- </div>
-</div>
-
-<div id="taskbar">
- <button id="start" onclick="toggleStart()">🪟 start</button>
- <div class="task-buttons" id="taskButtons"></div>
- <div class="tray"><span id="clock">00:00</span><span id="clockDate">10/06/2001</span></div>
-</div>
-</div>
-
-<script>
-let highestZ=10,activeWindow=null,currentFolder="",folderHistory=[],pendingDialogAction=null;
-const SYSTEM_VERSION="1.4.0",SYSTEM_DATE="10/06/2001",TERMINAL_DIRECTORY="C:\\Investigator";
-const DISCLAIMER="Not canon, this is only for viewing purposes.";
-
-const windowNames={
- documentsWindow:"Documents",userFilesWindow:"User files",textWindow:"Notepad",
- terminalWindow:"Terminal",minesWindow:"Minesweeper",paintWindow:"Paint",
- changelogWindow:"Changelog",toonChatWindow:"ToonChat",
- softGlobeWindow:"SoftGlobe"
-};
-
-const fileContents={
-"lirons-museum.txt":`DISCLAIMER:
-${DISCLAIMER}
-
-========================================
-LORE
-
-Liron's Museum is an alternate universe of Dandy's World. My characters are Toons from a location affiliated with Gardenview, known as "LIFEMUSEUM" or, more commonly, "Liron's Museum".
-
-TOON CLASSES
-Class EX: Disposable Toons
-Class A: Common Toons
-Class B: Uncommon Toons
-Class C: Rare Toons
-Class D: Main Toons
-Class E: Holiday Toons
-Sub-Class F: Sector Leads
-Class F: Leads
-Sub-Class H: Primary Lead
-
-HUMAN CLASSES
-Class 0: Visitors
-Class G: Toon Handlers
-Class H: Founders
-
-SECTOR LEADS AND LEADS
-Sector Leads are Toons from classes A, B, C, or D who are assigned to lead a specific area.
-
-========================================
-GENERAL CONTEXT
-
-The game and almost all tapes take place after Liron's Show goes bankrupt.
-The Founders abandoned the Museum, fired the Toon Handlers, and left the Toons alone.
-The Toons cannot leave or communicate with the outside world.
-Only Liron and Class F Toons (Leads) can operate the Train. They do not allow others to leave because they fear the Founders.
-
-TRAIN AND TRACKS
-The Train has class sensors.
-Toons below Class F are blocked from operating the Train to other Museum sections, except for the Leads' offices and locations authorized by access cards.
-The Train only travels between the Lobby and the Leads' offices.
-Attempts to walk along the tracks to escape have been made.
-A Class EX Toon [REDACTED] attempted to escape and died after five days of hunger and exhaustion.
-
-CLASS EX — "DISPOSABLE"
-Toons created by mistake or rejected.
-They are used as assistants or test subjects. Most have disappeared.
-The Laboratory (Floor 10) contains rejected concepts.
-The Reactor (Floor -1000) contains discarded Toons in tubes, never awakened.
-
-========================================
-LOBBY MECHANICS
-
-The Lobby is the Museum's entrance and has two shops in the main area.
-It has five wooden elevators leading underground. See the Game section for elevator mechanics.
-A Train station allows travel to another Museum sector, where Countess Lockie's office and Nixxy's office are located.
-Each Lead has a shop. Sector Leads do not, but they can help event Toons run their shops.
-All Lobby shops use Shards.
-
-SHARDS
-Shards are rare stones that glow with tiny stars.
-
-SHOPS
-
-Liron's Shop (Lobby)
-Players buy Toons and Trinkets for use in the game.
-Quote: "Just buy something already."
-
-Don's Shop (Lobby)
-Players buy skins, cosmetics, and accessories. These are visual items and do not affect gameplay.
-It also offers GUI themes, such as a Night Theme with dark blue buttons.
-Quote: "Hello, dear Toon. Would you mind paying my shop a visit?"
-
-Countess Lockie's Shop (Lobby)
-Players buy items, skin packs costing Robux, and avatar items.
-Quote: "Welcome. How may I help you?"
-
-Nixxy's Shop (Lobby)
-Players buy different modes and earning boosts.
-Examples: Twisted Hell Mode — 3000 Shards; 2x Shard Gain Boost — 2500 Shards (depending on duration).
-Quote: "Hello. Could you spare some of your time to shop at my store?"
-
-========================================
-GAME
-
-ELEVATORS
-Unlike the more technological elevators used elsewhere, these are wooden mining elevators.
-They can travel upward on special occasions, such as going to floors containing the Museum's Mains instead of descending into the mining caves below the Museum.
-
-FLOOR EVENTS
-Flood
-Blackout
-Exposed
-On Flames
-Fallen
-
-TAPES
-After secret missions, players can earn tapes: videos containing snippets of moments between Toons.
-
-Each floor may have a different type of machine or mission.
-The number of missions increases with floor depth. Lower floors have more objectives and are more challenging.
-
-NORMAL
-Connect cables to power panels and redirect power to the elevator.
-
-FLOOD
-Repair five pipes and drain the water.
-
-BLACKOUT
-Turn on four generators and restore power.
-
-ON FLAMES
-Activate six fire alarms and stop the fire.
-
-FALLEN
-No spoilers!
-
-========================================
-EVENT CALENDAR
-
-Liron's Museum events follow their corresponding real-world holidays and have extended durations.
-
-DURATION
-Start: 12 days before the real-world holiday.
-End: 29 days after the real-world holiday.
-Total duration: 42 days.
-
-During this period, the event floor is available, the event shop stays open, and progression is saved between appearances.
-
-CHRISTMAS — WORKSHOP
-Floor: Workshop
-Shop: Fiona Starling
-Currency: Ornaments (tree toppers, baubles, and stockings)
-
-Objective: Build six toys. The quantity increases with floor depth and when more than two players are present.
-
-Henry Gifty 🎁
-300 Ornaments; explore the Workshop floor for the first time.
-
-Frostey Snowy ☃️
-1000 Ornaments; 50% research on Twisted Frostey.
-
-Cappy WinterWhisper 🎩
-1700 Ornaments; build 25 toys; 60% research on Twisted Cappy.
-
-Fiona Starling 🌟
-3500 Ornaments; 2500 Shards; 100% research on Twisted Fiona.
-
-========================================
-HALLOWEEN — GRAVEYARD
-
-Floor: Graveyard
-Shop: Candy SugarTooth
-Currency: Candy / pumpkin-shaped baskets
-
-Objective: Light four pumpkins and help two souls find their gravestones. Requirements increase with floor depth and player count.
-
-Batly DeepEcho 🦇
-300 Candy/Baskets; explore the Graveyard for the first time; experience one Blackout.
-
-Billy Gourdyard 🎃
-1000 Candy/Baskets; 50% research on Twisted Billy; complete Master quests with Chris Gravey.
-
-Harley 厄运 🐈‍⬛
-1700 Candy/Baskets; help 15 souls; 60% research on Twisted Harley; experience good luck by having someone play as Bluy in the match.
-
-Candy SugarTooth 🍬
-3500 Candy/Baskets; 2500 Shards; 100% research on Twisted Candy; find Twisted Harley.
-
-========================================
-EASTER — FOREST
-
-Floor: Forest
-Shop: Choccy Vanilloa
-Currency: Eggs
-
-Objective: Find six eggs and deposit them in the basket near the elevator. Requirements increase with floor depth and player count.
-
-Eggsley Vanilloa 🥚
-300 Eggs; explore the Forest for the first time; collect four hidden eggs.
-
-Carrol Farmey 🥕
-1000 Eggs; 50% research on Twisted Carrol; experience good luck by having someone play as Bluy in the same match.
-
-Basley Egginton 🧺
-1700 Eggs; collect 30 eggs; 60% research on Twisted Basley; find Twisted Eggsley.
-
-Choccy (Chocolate) Vanilloa 🐇
-3500 Eggs; 2500 Shards; 100% research on Twisted Choccy; find Twisted Basley.
-
-========================================
-SPECIAL FLOORS
-
-FIXED FLOORS
-Laboratory: A large laboratory that always appears on Floor 10.
-Theater: A large theater that always appears on Floor 20.
-Storage: A large storage area that always appears on Floor 30.
-
-REACTOR FLOOR
-The main laboratory. Players can access it by noticing small details in the Theater.
-It contains 10 generators, or 15 on special occasions.
-
-DESTROYED FLOOR
-Floor -1001, a destroyed floor with no Twisteds and four generators.
-
-INCINERATOR FLOOR
-A large incinerator and the Museum's dump, where unwanted things are thrown away. The place where mistakes go.
-And never come back...?
-`
-};
-
-const researchFiles=[
-{name:"image-001.jpg",icon:"🖼️"},{name:"image-002.png",icon:"🖼️"},{name:"image-003.jpg",icon:"🖼️"},
-{name:"research-log.txt",icon:"📄"},{name:"incident-report.txt",icon:"📄"},{name:"subject-notes.txt",icon:"📄"}
-];
-
-/* DESKTOP AND WINDOWS */
-const TOONCHAT_ICON_KEY="investigator_toonchat_icon_v1";
-function readToonChatShortcut(){
- try{if(localStorage.getItem(TOONCHAT_ICON_KEY)==="true")return true}catch(e){}
- return document.cookie.split(";").some(item=>item.trim()===TOONCHAT_ICON_KEY+"=true");
-}
-function saveToonChatShortcut(){
- let saved=false;
- try{localStorage.setItem(TOONCHAT_ICON_KEY,"true");saved=localStorage.getItem(TOONCHAT_ICON_KEY)==="true"}catch(e){}
- try{document.cookie=TOONCHAT_ICON_KEY+"=true; path=/; max-age=31536000; SameSite=Lax";if(document.cookie.includes(TOONCHAT_ICON_KEY+"=true"))saved=true}catch(e){}
- return saved;
-}
-function createToonChatDesktopIcon(){saveToonChatShortcut();renderToonChatDesktopIcon(true)}
-function renderToonChatDesktopIcon(force=false){
- if(!force&&!readToonChatShortcut())return;
- if(document.getElementById("toonChatDesktopIcon"))return;
- const icon=document.createElement("div");icon.className="desktop-icon";icon.id="toonChatDesktopIcon";
- icon.innerHTML='<span class="desktop-emoji">💬</span><span>ToonChat</span>';
- icon.onclick=()=>openWindow("toonChatWindow");document.getElementById("desktopIcons").appendChild(icon);
-}
-function openWindow(id){
- const win=document.getElementById(id);if(!win)return;
- win.classList.remove("hidden");win.style.zIndex=++highestZ;activeWindow=id;updateTaskbar();
- if(id==="terminalWindow")setTimeout(()=>terminalInput.focus(),50);
- if(id==="userFilesWindow")refreshUserFiles();
- if(id==="minesWindow"&&!mineStarted)newMineGame();
- if(id==="paintWindow")requestAnimationFrame(()=>resizeCanvas());
- if(id==="toonChatWindow"){
-  createToonChatDesktopIcon();
-  applyChatTheme();
-  showChat(activeChat||"lunaris");
- }
-}
-function closeWindow(id){document.getElementById(id).classList.add("hidden");if(activeWindow===id)activeWindow=null;updateTaskbar()}
-function minimizeWindow(id){closeWindow(id)}
-function maximizeWindow(id){
- const win=document.getElementById(id);
- if(win.dataset.maximized==="true"){
-  win.style.top=win.dataset.oldTop;win.style.left=win.dataset.oldLeft;win.style.width=win.dataset.oldWidth;win.style.height=win.dataset.oldHeight;win.dataset.maximized="false";
- }else{
-  win.dataset.oldTop=win.style.top||win.offsetTop+"px";win.dataset.oldLeft=win.style.left||win.offsetLeft+"px";
-  win.dataset.oldWidth=win.style.width||win.offsetWidth+"px";win.dataset.oldHeight=win.style.height||win.offsetHeight+"px";
-  win.style.top="0";win.style.left="0";win.style.width="100vw";win.style.height="calc(100dvh - 36px)";win.dataset.maximized="true";
- }
- win.style.zIndex=++highestZ;
- if(win.id==="paintWindow")requestAnimationFrame(resizeCanvas);
-}
-function updateTaskbar(){
- const container=document.getElementById("taskButtons");container.innerHTML="";
- Object.keys(windowNames).forEach(id=>{
-  const win=document.getElementById(id);
-  if(win&&!win.classList.contains("hidden")){
-   const btn=document.createElement("button");btn.className="task-button"+(activeWindow===id?" active":"");btn.textContent=windowNames[id];
-   btn.onclick=()=>activeWindow===id?minimizeWindow(id):openWindow(id);container.appendChild(btn);
-  }
- });
-}
-document.querySelectorAll(".titlebar").forEach(bar=>{
- bar.addEventListener("pointerdown",e=>{
-  if(e.target.tagName==="BUTTON")return;
-  const win=bar.parentElement;if(win.dataset.maximized==="true")return;
-  win.style.zIndex=++highestZ;activeWindow=win.id;updateTaskbar();
-  const sx=e.clientX,sy=e.clientY,sl=win.offsetLeft,st=win.offsetTop;
-  function move(ev){win.style.left=sl+ev.clientX-sx+"px";win.style.top=st+ev.clientY-sy+"px"}
-  function stop(){document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",stop)}
-  document.addEventListener("pointermove",move);document.addEventListener("pointerup",stop);
- });
-});
-function toggleStart(){const m=document.getElementById("startMenu");m.style.display=m.style.display==="block"?"none":"block"}
-function launch(id){toggleStart();openWindow(id)}
-
-/* SOFTGLOBE */
-let softGlobeHistory=[],softGlobeHistoryIndex=-1,softGlobeCurrentUrl="";
-function normalizeBrowserAddress(raw){
- const value=String(raw||"").trim();if(!value)return "";
- if(/^https?:\/\//i.test(value))return value;
- if(/^(localhost|[\w-]+(\.[\w-]+)+)(:\d+)?(\/.*)?$/i.test(value))return "https://"+value;
- return "https://www.google.com/search?q="+encodeURIComponent(value);
-}
-function softGlobeLoad(url,addHistory=true){
- const safe=normalizeBrowserAddress(url);if(!safe)return;
- const iframe=document.createElement("iframe");iframe.className="browser-view";iframe.title="SoftGlobe web page";iframe.src=safe;iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="fullscreen";
- document.getElementById("softGlobeStage").replaceChildren(iframe);
- softGlobeCurrentUrl=safe;document.getElementById("softGlobeAddress").value=safe;
- document.getElementById("softGlobeStatus").textContent="Loading "+safe+" · If this site blocks embedding, choose ↗ Open.";
- if(addHistory){softGlobeHistory=softGlobeHistory.slice(0,softGlobeHistoryIndex+1);softGlobeHistory.push(safe);softGlobeHistoryIndex=softGlobeHistory.length-1}
-}
-function softGlobeNavigate(){softGlobeLoad(document.getElementById("softGlobeAddress").value)}
-function softGlobeOpenExternal(){if(softGlobeCurrentUrl)window.open(softGlobeCurrentUrl,"_blank","noopener")}
-function browserGoBack(){if(softGlobeHistoryIndex>0){softGlobeHistoryIndex--;softGlobeLoad(softGlobeHistory[softGlobeHistoryIndex],false)}}
-function browserGoForward(){if(softGlobeHistoryIndex<softGlobeHistory.length-1){softGlobeHistoryIndex++;softGlobeLoad(softGlobeHistory[softGlobeHistoryIndex],false)}}
-function browserReload(){if(softGlobeCurrentUrl)softGlobeLoad(softGlobeCurrentUrl,false)}
-document.getElementById("softGlobeAddress").addEventListener("keydown",e=>{if(e.key==="Enter")softGlobeNavigate()});
-
-
-/* DOCUMENTS */
-function showDocuments(){currentFolder="";folderHistory=[];renderFolder()}
-function openFolder(name){folderHistory.push(currentFolder);currentFolder=name;renderFolder()}
-function historyBack(){if(folderHistory.length){currentFolder=folderHistory.pop();renderFolder()}}
-function goUp(){historyBack()}
-function renderFolder(){
- const area=document.getElementById("fileArea"),path=document.getElementById("currentPath"),status=document.getElementById("explorerStatus");
- document.getElementById("backButton").disabled=!folderHistory.length;
- if(currentFolder===""){
-  path.textContent=TERMINAL_DIRECTORY+"\\Documents";
-  area.innerHTML=`<div class="file-item" onclick="openFolder('Research')"><span class="file-emoji">📁</span>Research</div><div class="file-item" onclick="openFolder('Documentation')"><span class="file-emoji">📁</span>Documentation</div>`;
-  status.textContent="2 folders";return;
- }
- if(currentFolder==="Research"){
-  path.textContent=TERMINAL_DIRECTORY+"\\Documents\\Research";
-  area.innerHTML=researchFiles.map((f,i)=>`<div class="file-item" onclick="requestPassword(${i})"><span class="file-emoji">${f.icon}</span>${f.name}<span style="font-size:10px;color:#777">🔒 Protected</span></div>`).join("");
-  status.textContent=researchFiles.length+" protected objects";return;
- }
- if(currentFolder==="Documentation"){
-  path.textContent=TERMINAL_DIRECTORY+"\\Documents\\Documentation";
-  area.innerHTML=`<div class="file-item" onclick="openFolder('Not Canon')"><span class="file-emoji">📁</span>Not Canon</div>`;
-  status.textContent="1 folder";return;
- }
- if(currentFolder==="Not Canon"){
-  path.textContent=TERMINAL_DIRECTORY+"\\Documents\\Documentation\\Not Canon";
-  area.innerHTML=`<div class="file-item" onclick="openFile('lirons-museum.txt')"><span class="file-emoji">📄</span>lirons-museum.txt</div>`;
-  status.textContent="1 text document";
- }
-}
-
-/* DIALOGS */
-function showDialog(title,message,inputMode,action){
- document.getElementById("dialogTitle").textContent=title;document.getElementById("dialogMessage").textContent=message;
- const input=document.getElementById("dialogInput");input.style.display=inputMode?"block":"none";input.value="";
- document.getElementById("dialogCancel").style.display=inputMode?"inline-block":"none";
- pendingDialogAction=action;document.getElementById("dialogOverlay").style.display="flex";
- if(inputMode)setTimeout(()=>input.focus(),50);
-}
-function closeDialog(){document.getElementById("dialogOverlay").style.display="none";pendingDialogAction=null}
-function confirmDialog(){const action=pendingDialogAction;closeDialog();if(action)action()}
-function requestPassword(index){
- const f=researchFiles[index];
- showDialog("Password Required",'The file "'+f.name+'" is protected. Enter the password to access this file:',true,()=>{
-  showDialog("Access Denied","The password is incorrect. Access to this file is restricted.",false,()=>{});
- });
-}
-function openFile(name){
- if(!fileContents[name])return;
- showDialog("Disclaimer",DISCLAIMER,false,()=>{
-  document.getElementById("textContent").value=fileContents[name];
-  document.getElementById("notepadTitle").textContent="📄 "+name+" - Notepad";
-  document.getElementById("notepadStatus").textContent=name+" | Windows Notepad";
-  windowNames.textWindow=name+" - Notepad";openWindow("textWindow");
- });
-}
-
-/* USER FILES */
-const USER_FILES_KEY="investigator_user_text_files_v1";
-let editingUserFile=null;
-function getUserFiles(){try{return JSON.parse(localStorage.getItem(USER_FILES_KEY)||"{}")}catch(e){return {}}}
-function saveUserFiles(files){localStorage.setItem(USER_FILES_KEY,JSON.stringify(files))}
-function refreshUserFiles(){
- const files=getUserFiles(),list=document.getElementById("userFilesList");list.innerHTML="";
- const names=Object.keys(files).sort((a,b)=>a.localeCompare(b));
- if(!names.length){list.innerHTML='<p style="color:#666;font-size:13px">This folder is empty. Create a text file to get started.</p>'}
- names.forEach(name=>{
-  const row=document.createElement("div");row.className="user-file-row";
-  const icon=document.createElement("span");icon.textContent="📄";
-  const label=document.createElement("span");label.textContent=name;
-  const edit=document.createElement("button");edit.className="app-button";edit.textContent="Open";edit.onclick=()=>editUserFile(name);
-  const del=document.createElement("button");del.className="app-button";del.textContent="Delete";del.onclick=()=>deleteUserFile(name);
-  row.append(icon,label,edit,del);row.ondblclick=()=>editUserFile(name);list.appendChild(row);
- });
- document.getElementById("userFilesStatus").textContent=names.length+" text file(s) · Saved in this browser";
-}
-function safeTxtName(name){name=name.trim().replace(/[\\/:*?"<>|]/g,"-");if(!name)return "";if(!/\.txt$/i.test(name))name+=".txt";return name}
-function newUserFile(){
- const name=prompt("Name your new text file:","New document.txt");if(name===null)return;
- const filename=safeTxtName(name);if(!filename){alert("Please enter a file name.");return}
- const files=getUserFiles();if(files[filename]!==undefined){alert("A file with that name already exists.");return}
- files[filename]="";saveUserFiles(files);editUserFile(filename);
-}
-function editUserFile(name){
- const files=getUserFiles();if(files[name]===undefined)return;
- editingUserFile=name;
- const list=document.getElementById("userFilesList");list.innerHTML="";
- const heading=document.createElement("h3");heading.textContent="Editing: "+name;
- const rename=document.createElement("input");rename.className="editor-input";rename.id="renameUserFile";rename.value=name;rename.placeholder="File name";
- const editor=document.createElement("textarea");editor.id="userFileEditor";editor.value=files[name];editor.spellcheck=false;
- const toolbar=document.createElement("div");toolbar.className="app-toolbar";
- const save=document.createElement("button");save.className="app-button";save.textContent="💾 Save";save.onclick=saveUserFile;
- const back=document.createElement("button");back.className="app-button";back.textContent="← Back to files";back.onclick=refreshUserFiles;
- const remove=document.createElement("button");remove.className="app-button";remove.textContent="Delete";remove.onclick=()=>deleteUserFile(name);
- toolbar.append(save,back,remove);list.append(heading,rename,editor,toolbar);
-}
-function saveUserFile(){
- if(!editingUserFile)return;
- const files=getUserFiles(),newName=safeTxtName(document.getElementById("renameUserFile").value);
- if(!newName){alert("Please enter a valid file name.");return}
- if(newName!==editingUserFile&&files[newName]!==undefined){alert("That file name is already in use.");return}
- const content=document.getElementById("userFileEditor").value;
- delete files[editingUserFile];files[newName]=content;saveUserFiles(files);editingUserFile=newName;
- alert("File saved in this browser.");editUserFile(newName);
-}
-function deleteUserFile(name){
- if(!confirm('Delete "'+name+'"? This cannot be undone.'))return;
- const files=getUserFiles();delete files[name];saveUserFiles(files);editingUserFile=null;refreshUserFiles();
-}
-
-/* TERMINAL */
-const terminalOutput=document.getElementById("terminalOutput"),terminalInput=document.getElementById("terminalInput");
-function printTerminal(text){terminalOutput.textContent+=text+"\n";terminalOutput.scrollTop=terminalOutput.scrollHeight}
-function printPrompt(command=""){printTerminal(TERMINAL_DIRECTORY+"> "+command)}
-terminalInput.addEventListener("keydown",e=>{
- if(e.key!=="Enter")return;
- const command=terminalInput.value.trim();terminalInput.value="";printPrompt(command);
- const parts=command.split(" "),cmd=(parts[0]||"").toLowerCase(),arg=parts.slice(1).join(" ");
- switch(cmd){
- case "help":printTerminal(`Available commands:
-help       - Show available commands
-clear      - Clear terminal
-echo       - Display a message
-date       - Show system date
-time       - Show current time
-whoami     - Show current user
-dir        - List directory contents
-cd         - Show current directory
-ver        - Show system version
-execute    - Launch an installed application
-exit       - Close terminal
-
-Examples: execute toonchat\n          execute softglobe\n`);break;
- case "clear":terminalOutput.textContent="";break;
- case "echo":printTerminal(arg);break;
- case "date":printTerminal(SYSTEM_DATE);break;
- case "time":printTerminal(new Date().toLocaleTimeString());break;
- case "whoami":printTerminal("Investigator");break;
- case "dir":printTerminal(`Directory of ${TERMINAL_DIRECTORY}
-
-<DIR> Documents
-<DIR> User files
-       Terminal
-       Minesweeper
-       Paint
-       Changelog
-       desktop.html`);break;
- case "cd":printTerminal(TERMINAL_DIRECTORY);break;
- case "ver":printTerminal(`Microsoft Windows XP [Version 5.1.2600]
-Investigator Desktop [Version ${SYSTEM_VERSION}]`);break;
- case "execute":{
-  const app=arg.toLowerCase().trim().replace(/\.exe$/,"").replace(/[™]/g,"").trim();
-  const appWindows={toonchat:"toonChatWindow",softglobe:"softGlobeWindow"};
-  if(appWindows[app]){
-   printTerminal("Launching "+app+"...");
-   openWindow(appWindows[app]);
-  }else if(arg===""){printTerminal("Usage: execute (appname)")}
-  else{printTerminal("Application not found: "+arg)}
-  break;
- }
- case "exit":closeWindow("terminalWindow");break;
- case "":break;
- default:printTerminal("'"+cmd+"' is not recognized as an internal or external command.");
- }
-});
-
-/* TOONCHAT DATA */
-let activeChat="lunaris";
-const chatData={
- lunaris:{
-  name:"LunarisTheTV",avatar:"L",about:"ToonChat user.",online:false,
-  messages:[
-   {sender:"LunarisTheTV",initial:"L",text:"Who is this?",time:"10:41 AM"},
-   {sender:"Investigator",initial:"",text:"You know.",time:"10:42 AM"},
-   {sender:"LunarisTheTV",initial:"L",text:"Oh, its you!",time:"10:42 AM"},
-   {sender:"Investigator",initial:"",text:"Yes. Did you get the materials i asked for?",time:"10:43 AM"},
-   {sender:"LunarisTheTV",initial:"L",text:"Yep, where do I do meet you to deliver them?",time:"10:44 AM"},
-   {sender:"Investigator",initial:"",text:"In the art studio in 1 hour, don't let Randy see me.",time:"10:45 AM"},
-   {sender:"LunarisTheTV",initial:"L",text:"Okay.",time:"10:46 AM"}
-  ]
- },
- bluy:{
-  name:"BluyBlerry01",avatar:"B",about:"ToonChat user.",online:false,deleted:true,
-  messages:[
-   {sender:"BluyBlerry01",initial:"B",text:"alright, what is it?",time:"9:12 AM"},
-   {sender:"Investigator",initial:"",text:"Blyenn, got the files i asked for?",time:"9:13 AM"},
-   {sender:"BluyBlerry01",initial:"B",text:"yeah i did.",time:"9:13 AM"},
-   {sender:"Investigator",initial:"",text:"Where are you?",time:"9:14 AM"},
-   {sender:"BluyBlerry01",initial:"B",text:"im at my café, i left the files under the box in the lobby, like you asked.",time:"9:15 AM"},
-   {sender:"Investigator",initial:"",text:"Thank your for your contribuition, Blyenn.",time:"9:16 AM"},
-   {sender:"BluyBlerry01",initial:"B",text:"no problem",time:"9:17 AM"}
-  ]
- }
-};
-
-const CHAT_SETTINGS_KEY="investigator_toonchat_settings_v1";
-const CHAT_FRIENDS_KEY="investigator_toonchat_friends_v1";
-const CHAT_MESSAGES_KEY="investigator_toonchat_messages_v1";
-let chatSettings={theme:"dark",notifications:false,sounds:false,showStatus:true,friendRequests:true,compact:false};
-
-function loadChatSettings(){
- try{chatSettings={...chatSettings,...JSON.parse(localStorage.getItem(CHAT_SETTINGS_KEY)||"{}")}}catch(e){}
-}
-function loadChatHistory(){
- try{
-  const saved=JSON.parse(localStorage.getItem(CHAT_MESSAGES_KEY)||"{}");
-  Object.keys(saved).forEach(id=>{
-   if(chatData[id]&&Array.isArray(saved[id]))chatData[id].messages=saved[id];
-  });
- }catch(e){}
-}
-function saveChatHistory(){
- const snapshot={};
- Object.keys(chatData).forEach(id=>{snapshot[id]=chatData[id].messages});
- try{localStorage.setItem(CHAT_MESSAGES_KEY,JSON.stringify(snapshot))}
- catch(e){console.warn("ToonChat history could not be saved. Browser storage may be full.",e)}
-}
-function saveChatSettings(){
- chatSettings={
-  theme:document.getElementById("chatThemeSelect").value,
-  notifications:document.getElementById("chatNotifications").checked,
-  sounds:document.getElementById("chatSounds").checked,
-  showStatus:document.getElementById("chatShowStatus").checked,
-  friendRequests:document.getElementById("chatFriendRequests").checked,
-  compact:document.getElementById("chatCompact").checked
- };
- try{localStorage.setItem(CHAT_SETTINGS_KEY,JSON.stringify(chatSettings))}catch(e){}
- applyChatTheme();
-}
-function applyChatTheme(){
- const body=document.getElementById("toonChatBody");
- if(!body)return;
- body.classList.toggle("chat-light-theme",chatSettings.theme==="light");
- body.classList.toggle("chat-midnight-theme",chatSettings.theme==="midnight");
- body.classList.toggle("chat-compact",!!chatSettings.compact);
- const accountStatus=document.querySelector(".chat-account-status");
- if(accountStatus)accountStatus.textContent=chatSettings.showStatus===false?"● Status hidden":"● Online";
-}
-function populateChatSettings(){
- document.getElementById("chatThemeSelect").value=chatSettings.theme||"dark";
- document.getElementById("chatNotifications").checked=!!chatSettings.notifications;
- document.getElementById("chatSounds").checked=!!chatSettings.sounds;
- document.getElementById("chatShowStatus").checked=chatSettings.showStatus!==false;
- document.getElementById("chatFriendRequests").checked=chatSettings.friendRequests!==false;
- document.getElementById("chatCompact").checked=!!chatSettings.compact;
-}
-loadChatSettings();
-
-function makeChatMessage(message){
- const row=document.createElement("div");row.className="chat-message";
- const avatar=document.createElement("div");
- avatar.className="chat-avatar"+(message.sender==="Investigator"?" investigator":"");
- avatar.textContent=message.initial||"";
- if(message.sender!=="Investigator"){
-  const dot=document.createElement("div");dot.className="status-dot";avatar.appendChild(dot);
- }
- const content=document.createElement("div");content.className="chat-message-content";
- const name=document.createElement("div");name.className="chat-message-name";
- name.textContent=message.sender;
- const time=document.createElement("small");time.textContent=message.time||"Just now";
- name.appendChild(time);
- content.appendChild(name);
-
- if(message.text){
-  const text=document.createElement("div");text.className="chat-message-text";text.textContent=message.text;
-  content.appendChild(text);
- }
- if(message.image){
-  const img=document.createElement("img");img.className="chat-message-image";img.src=message.image;img.alt=message.imageName||"Attached image";
-  img.onclick=()=>window.open(message.image,"_blank");
-  content.appendChild(img);
- }
- if(message.failed){
-  const error=document.createElement("div");error.className="chat-delivery-error";
-  error.textContent="could not be delivered!";
-  content.appendChild(error);
- }
- row.append(avatar,content);
- return row;
-}
-
-function showChat(id){
- if(!chatData[id])return;
- activeChat=id;
- const chat=chatData[id];
- document.getElementById("chatHeaderName").textContent=chat.name;
- document.getElementById("chatHeaderAvatar").innerHTML=chat.avatar+'<div class="status-dot"></div>';
- document.getElementById("chatHeaderStatus").textContent="● Offline";
- document.getElementById("chatHeaderStatus").style.color="#999";
-
- document.querySelectorAll(".chat-contact").forEach(el=>el.classList.remove("selected"));
- const contact=document.getElementById("contact-"+id);
- if(contact)contact.classList.add("selected");
-
- document.getElementById("chatMessages").style.display="flex";
- document.getElementById("chatComposerWrap").style.display="block";
- document.getElementById("chatProfile").style.display="none";
- document.getElementById("chatSettings").style.display="none";
- document.getElementById("chatSearchView").style.display="none";
-
- const messages=document.getElementById("chatMessages");
- messages.innerHTML="";
- if(chat.deleted){
-  const deleted=document.createElement("div");deleted.className="chat-deleted";
-  deleted.textContent="[History deleted]";messages.appendChild(deleted);
- }
- chat.messages.forEach(message=>messages.appendChild(makeChatMessage(message)));
- messages.scrollTop=messages.scrollHeight;
- document.getElementById("chatMessageInput").placeholder="Message "+chat.name;
-}
-
-function showChatProfile(){
- const chat=chatData[activeChat];if(!chat)return;
- document.getElementById("chatMessages").style.display="none";
- document.getElementById("chatComposerWrap").style.display="none";
- document.getElementById("chatSettings").style.display="none";
- document.getElementById("chatSearchView").style.display="none";
- document.getElementById("chatProfile").style.display="block";
- document.getElementById("profileAvatar").innerHTML=chat.avatar+'<div class="status-dot"></div>';
- document.getElementById("profileName").textContent=chat.name;
- document.getElementById("profileHandle").textContent="@"+chat.name;
- document.getElementById("profileStatus").textContent="● Offline";
- document.getElementById("profileAbout").textContent=chat.about||"ToonChat user.";
- document.getElementById("profileAccount").innerHTML="Username: "+escapeChatText(chat.name)+"<br>Platform: ToonChat";
-}
-function hideChatProfile(){showChat(activeChat)}
-
-function escapeChatText(value){
- return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-
-function sendChatMessage(){
- const input=document.getElementById("chatMessageInput");
- const value=input.value.trim();if(!value)return;
- const chat=chatData[activeChat];if(!chat)return;
- const timestamp=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
- const message={sender:"Investigator",initial:"",text:value,time:timestamp,failed:true};
- chat.messages.push(message);
- saveChatHistory();
- document.getElementById("chatMessages").appendChild(makeChatMessage(message));
- input.value="";input.style.height="36px";
- const messages=document.getElementById("chatMessages");messages.scrollTop=messages.scrollHeight;
-}
-
-document.getElementById("chatMessageInput").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChatMessage()}
-});
-document.getElementById("chatMessageInput").addEventListener("input",function(){
- this.style.height="36px";this.style.height=Math.min(this.scrollHeight,100)+"px";
-});
-
-/* IMAGE ATTACHMENTS */
-function attachChatImage(event){
- const file=event.target.files&&event.target.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){alert("Please select an image file.");event.target.value="";return}
- if(file.size>2*1024*1024){alert("That image is too large. Please choose an image smaller than 2 MB.");event.target.value="";return}
- const reader=new FileReader();
- reader.onload=()=>{
-  const chat=chatData[activeChat];if(!chat)return;
-  const timestamp=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-  const message={
-   sender:"Investigator",initial:"",text:"",image:reader.result,
-   imageName:file.name,time:timestamp,failed:true
-  };
-  chat.messages.push(message);
-  saveChatHistory();
-  const messages=document.getElementById("chatMessages");
-  messages.appendChild(makeChatMessage(message));
-  messages.scrollTop=messages.scrollHeight;
-  event.target.value="";
- };
- reader.onerror=()=>{alert("The image could not be opened.");event.target.value=""};
- reader.readAsDataURL(file);
-}
-
-/* FRIENDS */
-function loadExtraFriends(){
- try{
-  const saved=JSON.parse(localStorage.getItem(CHAT_FRIENDS_KEY)||"[]");
-  saved.forEach(friend=>{
-   if(!friend||!friend.id||chatData[friend.id])return;
-   chatData[friend.id]={
-    name:friend.name,avatar:(friend.name[0]||"?").toUpperCase(),
-    about:"ToonChat user.",online:false,messages:[]
-   };
-  });
- }catch(e){}
-}
-function saveExtraFriends(){
- const extras=Object.keys(chatData)
-  .filter(id=>!["lunaris","bluy"].includes(id))
-  .map(id=>({id,name:chatData[id].name}));
- try{localStorage.setItem(CHAT_FRIENDS_KEY,JSON.stringify(extras))}catch(e){}
-}
-function renderFriendList(){
- const list=document.getElementById("chatContactList");
- list.querySelectorAll(".chat-contact.extra-friend").forEach(el=>el.remove());
- Object.keys(chatData).filter(id=>!["lunaris","bluy"].includes(id)).forEach(id=>{
-  const friend=chatData[id];
-  const row=document.createElement("div");row.className="chat-contact extra-friend";row.id="contact-"+id;
-  row.onclick=()=>showChat(id);
-  const avatar=document.createElement("div");avatar.className="chat-avatar";avatar.textContent=friend.avatar;
-  const dot=document.createElement("div");dot.className="status-dot";avatar.appendChild(dot);
-  const info=document.createElement("div");info.className="chat-contact-info";
-  const name=document.createElement("div");name.className="chat-contact-name";name.textContent=friend.name;
-  const status=document.createElement("div");status.className="chat-contact-status";status.textContent="Offline";
-  info.append(name,status);
-  const remove=document.createElement("button");remove.className="chat-contact-remove";remove.title="Remove friend";remove.textContent="×";
-  remove.onclick=e=>{e.stopPropagation();removeFriend(id)};
-  row.append(avatar,info,remove);list.appendChild(row);
- });
-}
-function filterChatContacts(){
- const query=(document.getElementById("chatContactSearch").value||"").toLowerCase().trim();
- document.querySelectorAll("#chatContactList .chat-contact").forEach(row=>{
-  row.style.display=row.textContent.toLowerCase().includes(query)?"flex":"none";
- });
-}
-function addFriend(){
- if(chatSettings.friendRequests===false){alert("Friend requests are disabled in your settings.");return}
- const username=prompt("Enter the exact ToonChat username of the person you want to add:");
- if(username===null)return;
- const name=username.trim();
- if(!/^[a-zA-Z0-9_.]{3,24}$/.test(name)){alert("Usernames must be 3–24 characters and can contain letters, numbers, underscores, and periods.");return}
- const exists=Object.keys(chatData).some(id=>chatData[id].name.toLowerCase()===name.toLowerCase());
- if(exists){alert("That user is already in your direct messages.");return}
- const id="friend_"+name.toLowerCase().replace(/[^a-z0-9]/g,"_");
- chatData[id]={name,avatar:name[0].toUpperCase(),about:"ToonChat user.",online:false,messages:[]};
- saveExtraFriends();renderFriendList();showChat(id);
- alert(name+" was added to your local friends list. This is a local demo account; it cannot contact a real person.");
-}
-function removeFriend(id){
- const friend=chatData[id];if(!friend)return;
- if(!confirm("Remove "+friend.name+" from your friends list?"))return;
- delete chatData[id];saveExtraFriends();saveChatHistory();renderFriendList();showChat("lunaris");
-}
-loadExtraFriends();
-loadChatHistory();
-renderFriendList();
-
-/* SETTINGS */
-function openChatSettings(){
- document.getElementById("chatMessages").style.display="none";
- document.getElementById("chatComposerWrap").style.display="none";
- document.getElementById("chatProfile").style.display="none";
- document.getElementById("chatSearchView").style.display="none";
- document.getElementById("chatSettings").style.display="block";
- populateChatSettings();
-}
-function hideChatSettings(){showChat(activeChat)}
-function populateChatSettings(){
- document.getElementById("chatThemeSelect").value=chatSettings.theme||"dark";
- document.getElementById("chatNotifications").checked=!!chatSettings.notifications;
- document.getElementById("chatSounds").checked=!!chatSettings.sounds;
- document.getElementById("chatShowStatus").checked=chatSettings.showStatus!==false;
- document.getElementById("chatFriendRequests").checked=chatSettings.friendRequests!==false;
- document.getElementById("chatCompact").checked=!!chatSettings.compact;
-}
-
-/* MESSAGE SEARCH */
-function openChatSearch(){
- document.getElementById("chatMessages").style.display="none";
- document.getElementById("chatComposerWrap").style.display="none";
- document.getElementById("chatProfile").style.display="none";
- document.getElementById("chatSettings").style.display="none";
- document.getElementById("chatSearchView").style.display="block";
- document.getElementById("chatSearchInput").value="";
- document.getElementById("chatSearchResults").innerHTML="";
- document.getElementById("chatSearchInput").focus();
-}
-function hideChatSearch(){showChat(activeChat)}
-function searchChatMessages(){
- const query=document.getElementById("chatSearchInput").value.toLowerCase().trim();
- const results=document.getElementById("chatSearchResults");results.innerHTML="";
- if(!query)return;
- const messages=chatData[activeChat].messages;
- const matches=messages.filter(m=>(m.text||"").toLowerCase().includes(query));
- if(!matches.length){results.textContent="No messages found.";return}
- matches.forEach(m=>{
-  const item=document.createElement("div");item.className="chat-search-result";
-  const sender=document.createElement("strong");sender.textContent=m.sender+" · "+m.time;
-  const content=document.createElement("div");content.style.marginTop="5px";content.textContent=m.text||"Image attachment";
-  item.append(sender,content);results.appendChild(item);
- });
-}
-
-/* MINESWEEPER */
-let mineStarted=false,mineBoard=[],mineRevealed=0,mineFlags=0,mineOver=false,mineRows=9,mineCols=9,mineCount=10;
-function newMineGame(){
- const mode=document.getElementById("mineDifficulty").value;
- ({beginner:[9,9,10],intermediate:[12,12,25],expert:[16,16,40]})[mode].forEach((v,i)=>{if(i===0)mineRows=v;if(i===1)mineCols=v;if(i===2)mineCount=v});
- mineBoard=Array.from({length:mineRows*mineCols},()=>({mine:false,near:0,open:false,flag:false}));
- let placed=0;while(placed<mineCount){const i=Math.floor(Math.random()*mineBoard.length);if(!mineBoard[i].mine){mineBoard[i].mine=true;placed++}}
- mineBoard.forEach((cell,i)=>{if(cell.mine)return;cell.near=neighbors(i).filter(n=>mineBoard[n].mine).length});
- mineRevealed=0;mineFlags=0;mineOver=false;mineStarted=true;drawMineBoard();updateMineInfo("Good luck!");
-}
-function neighbors(i){
- const r=Math.floor(i/mineCols),c=i%mineCols,out=[];
- for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){if(!x&&!y)continue;const rr=r+y,cc=c+x;if(rr>=0&&rr<mineRows&&cc>=0&&cc<mineCols)out.push(rr*mineCols+cc)}
- return out;
-}
-function drawMineBoard(){
- const grid=document.getElementById("mineGrid");grid.style.gridTemplateColumns=`repeat(${mineCols},30px)`;grid.innerHTML="";
- mineBoard.forEach((cell,i)=>{
-  const b=document.createElement("button");b.className="mine-cell"+(cell.open?" revealed":"")+(cell.flag?" flagged":"");
-  b.textContent=cell.flag?"🚩":cell.open?(cell.mine?"💣":cell.near||""):"";
-  if(cell.open&&cell.near)b.style.color=["","#1765bd","#16802b","#c22","#7029a1","#9b4c16"][Math.min(cell.near,5)];
-  b.oncontextmenu=e=>{e.preventDefault();toggleMineFlag(i)};
-  b.onclick=()=>revealMine(i);grid.appendChild(b);
- });
- updateMineInfo(mineOver?"Game over!": "Find all the safe squares.");
-}
-function updateMineInfo(message){document.getElementById("mineInfo").textContent=`Mines: ${mineCount} | Flags: ${mineFlags} — ${message}`}
-function toggleMineFlag(i){if(mineOver||mineBoard[i].open)return;mineBoard[i].flag=!mineBoard[i].flag;mineFlags+=mineBoard[i].flag?1:-1;drawMineBoard()}
-function revealMine(i){
- if(mineOver||mineBoard[i].open||mineBoard[i].flag)return;
- const cell=mineBoard[i];cell.open=true;
- if(cell.mine){mineOver=true;mineBoard.forEach(c=>{if(c.mine)c.open=true});drawMineBoard();updateMineInfo("Boom! You lost. Start a new game.");return}
- mineRevealed++;
- if(cell.near===0)neighbors(i).forEach(n=>{if(!mineBoard[n].open)revealMine(n)});
- if(mineRevealed===mineBoard.length-mineCount){mineOver=true;drawMineBoard();updateMineInfo("You won! 🎉");return}
- drawMineBoard();
-}
-
-/* PAINT */
-const canvas=document.getElementById("paintCanvas"),ctx=canvas.getContext("2d");
-let painting=false,eraser=false,lastPoint=null,canvasInitialized=false;
-function resizeCanvas(){
- const rect=canvas.getBoundingClientRect();
- if(rect.width<2||rect.height<2)return;
- const dpr=window.devicePixelRatio||1;
- const old=document.createElement("canvas");
- if(canvas.width>0&&canvas.height>0){
-  old.width=canvas.width;old.height=canvas.height;
-  old.getContext("2d").drawImage(canvas,0,0);
- }
- canvas.width=Math.round(rect.width*dpr);
- canvas.height=Math.round(rect.height*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.fillStyle="#fff";ctx.fillRect(0,0,rect.width,rect.height);
- if(old.width>0&&old.height>0){
-  ctx.drawImage(old,0,0,old.width,old.height,0,0,rect.width,rect.height);
- }
- canvasInitialized=true;
-}
-function paintPoint(e){
- const r=canvas.getBoundingClientRect();
- return{x:e.clientX-r.left,y:e.clientY-r.top};
-}
-function startPaint(e){
- if(!canvasInitialized)resizeCanvas();
- painting=true;lastPoint=paintPoint(e);canvas.setPointerCapture(e.pointerId);
- ctx.beginPath();
- ctx.arc(lastPoint.x,lastPoint.y,Math.max(1,Number(document.getElementById("brushSize").value)/2),0,Math.PI*2);
- ctx.fillStyle=eraser?"#ffffff":document.getElementById("paintColor").value;ctx.fill();
-}
-function drawPaint(e){
- if(!painting)return;
- const p=paintPoint(e);
- ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y);ctx.lineTo(p.x,p.y);
- ctx.lineCap="round";ctx.lineJoin="round";
- ctx.lineWidth=Number(document.getElementById("brushSize").value);
- ctx.strokeStyle=eraser?"#ffffff":document.getElementById("paintColor").value;
- ctx.stroke();lastPoint=p;
-}
-function stopPaint(){painting=false;lastPoint=null}
-canvas.addEventListener("pointerdown",startPaint);
-canvas.addEventListener("pointermove",drawPaint);
-canvas.addEventListener("pointerup",stopPaint);
-canvas.addEventListener("pointercancel",stopPaint);
-canvas.addEventListener("lostpointercapture",stopPaint);
-function setEraser(value){eraser=value}
-function clearPaint(){
- if(confirm("Clear the entire canvas?")){
-  const r=canvas.getBoundingClientRect();ctx.fillStyle="#fff";ctx.fillRect(0,0,r.width,r.height);
- }
-}
-function downloadPaint(){
- const a=document.createElement("a");a.download="my-painting.png";a.href=canvas.toDataURL("image/png");a.click();
-}
-window.addEventListener("resize",()=>{
- if(!document.getElementById("paintWindow").classList.contains("hidden"))requestAnimationFrame(resizeCanvas);
-});
-
-/* CLOCK */
-function updateClock(){
- document.getElementById("clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
- document.getElementById("clockDate").textContent=SYSTEM_DATE;
-}
-updateClock();setInterval(updateClock,1000);
-renderToonChatDesktopIcon();
-applyChatTheme();
-showDocuments();
-document.getElementById("dialogInput").addEventListener("keydown",e=>{if(e.key==="Enter")confirmDialog()});
-</script>
 </body>
 </html>
