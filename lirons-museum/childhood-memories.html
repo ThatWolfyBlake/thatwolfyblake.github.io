@@ -18,6 +18,7 @@ body {
 a {
   color: #174f7b;
   text-decoration: none;
+  cursor: pointer;
 }
 a:hover {
   color: #a05222;
@@ -367,7 +368,7 @@ a:hover {
   border: 1px solid #ddd;
 }
 
-/* FAKE BROKEN PAGE */
+/* ERROR PAGE */
 
 .error-box {
   margin: 35px auto;
@@ -396,1128 +397,11 @@ a:hover {
   margin-top: 18px;
 }
 
-/* FOOTER */
-
-.footer {
-  padding: 10px;
-  background: #eee;
-  border-top: 1px solid #ccc;
-  color: #777;
-  text-align: center;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-.hidden { display: none !important; }
-
-@media(max-width:650px) {
-  .wrapper {
-    width: 98%;
-    margin: 5px auto;
-  }
-
-  .content { padding: 7px; }
-
-  .topic-col { width: 66%; }
-  .replies-col, .views-col { width: 10%; }
-  .last-col { display: none; }
-
-  .thread-table th,
-  .thread-table td { padding: 6px 4px; }
-
-  .post {
-    grid-template-columns: 83px minmax(0,1fr);
-  }
-
-  .post-user { padding: 10px 4px; }
-
-  .avatar {
-    width: 39px;
-    height: 39px;
-    font-size: 17px;
-  }
-
-  .username {
-    font-size: 10px;
-    overflow-wrap: anywhere;
-  }
-
-  .user-rank { font-size: 9px; }
-
-  .post-message {
-    padding: 9px;
-    font-size: 10px;
-  }
-
-  .attachment-image { width: 150px; }
-
-  .profile-box {
-    grid-template-columns: 85px minmax(0,1fr);
-  }
-
-  .profile-avatar {
-    width: 60px;
-    height: 60px;
-  }
-
-  .profile-label { width: 75px; }
-}
-</style>
-</head>
-
-<body>
-
-<div class="announcement">
-  <span>Welcome to SunnySide's little group of researchers!</span>
-</div>
-
-<div class="wrapper">
-
-<header class="header">
-  <h1>SunnySide Research Network</h1>
-  <p>A local community for memories, history and research.</p>
-</header>
-
-<nav class="navbar">
-  <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">Forum Index</a>
-  <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">Community Boards</a>
-  <a href="#" onclick="showError(event)">Search</a>
-  <a href="#" onclick="showError(event)">Members</a>
-</nav>
-
-<main class="content">
-
-<!-- BOARD VIEW -->
-
-<section id="board-view">
-
-<div class="breadcrumb">
-  <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
-  &raquo; Community Boards &raquo; <strong>Childhood Memories</strong>
-</div>
-
-<div class="board-title">Childhood Memories</div>
-
-<div class="board-description">
-  Remembering old places, television programmes, toys, school days,
-  and other things from our childhood.
-  <br>
-  Moderator: <strong>Margaret H.</strong>
-</div>
-
-<div class="board-stats">
-  <span>Topics: 18 | Posts: 94</span>
-  <span>Users browsing this forum: 2 guests, 1 member</span>
-</div>
-
-<div class="section-title">Topics in this forum</div>
-
-<table class="thread-table">
-<colgroup>
-  <col class="topic-col">
-  <col class="replies-col">
-  <col class="views-col">
-  <col class="last-col">
-</colgroup>
-
-<thead>
-<tr>
-  <th>Topic</th>
-  <th style="text-align:center">Replies</th>
-  <th style="text-align:center">Views</th>
-  <th class="last-col">Last Post</th>
-</tr>
-</thead>
-
-<tbody id="topic-list">
-
-<tr>
-<td><div class="topic-cell">
-<div class="topic-icon">▤</div>
-<div>
-<div class="topic-name"><a href="#" onclick="showError(event)">Does anyone remember the old town library?</a></div>
-<div class="topic-info">Started by Margaret H. · 08 Dec 2004</div>
-</div></div></td>
-<td class="number">6</td><td class="number">42</td>
-<td class="last-post"><a href="#" onclick="showError(event)">OldPhotographer</a><br>18 Dec 2004</td>
-</tr>
-
-<tr>
-<td><div class="topic-cell">
-<div class="topic-icon">▤</div>
-<div>
-<div class="topic-name"><a href="#" onclick="showError(event)">School photographs from the early 90s</a></div>
-<div class="topic-info">Started by Peter W. · 09 Dec 2004</div>
-</div></div></td>
-<td class="number">3</td><td class="number">27</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Peter W.</a><br>17 Dec 2004</td>
-</tr>
-
-<tr>
-<td><div class="topic-cell">
-<div class="topic-icon">▤</div>
-<div>
-<div class="topic-name"><a href="#" onclick="showError(event)">A strange building behind the old cinema</a></div>
-<div class="topic-info">Started by Elaine R. · 10 Dec 2004</div>
-</div></div></td>
-<td class="number">8</td><td class="number">91</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Margaret H.</a><br>16 Dec 2004</td>
-</tr>
-
-<tr>
-<td><div class="topic-cell">
-<div class="topic-icon">▤</div>
-<div>
-<div class="topic-name"><a href="#" onclick="showError(event)">Old toys and things we used to collect</a></div>
-<div class="topic-info">Started by David C. · 11 Dec 2004</div>
-</div></div></td>
-<td class="number">4</td><td class="number">36</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Elaine R.</a><br>15 Dec 2004</td>
-</tr>
-
-<tr>
-<td><div class="topic-cell">
-<div class="topic-icon">▤</div>
-<div>
-<div class="topic-name"><a href="?=Old-Museum">Old Museum For a Animated Show</a></div>
-<div class="topic-info">Started by Daniel B. · 12 Dec 2004</div>
-</div></div></td>
-<td class="number">43</td><td class="number">108</td>
-<td class="last-post"><a href="?=Noah-K">Noah K.</a><br>20 Dec 2004</td>
-</tr>
-
-<tr>
-<td><div class="topic-cell">
-<div class="topic-icon">▤</div>
-<div>
-<div class="topic-name"><a href="#" onclick="showError(event)">Old television adverts I still remember</a></div>
-<div class="topic-info">Started by Susan M. · 12 Dec 2004</div>
-</div></div></td>
-<td class="number">5</td><td class="number">53</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Susan M.</a><br>13 Dec 2004</td>
-</tr>
-
-<tr>
-<td><div class="topic-cell">
-<div class="topic-icon">▤</div>
-<div>
-<div class="topic-name"><a href="#" onclick="showError(event)">The playground that was removed</a></div>
-<div class="topic-info">Started by Robert K. · 13 Dec 2004</div>
-</div></div></td>
-<td class="number">7</td><td class="number">64</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Robert K.</a><br>12 Dec 2004</td>
-</tr>
-
-<tr>
-<td><div class="topic-cell">
-<div class="topic-icon">▤</div>
-<div>
-<div class="topic-name"><a href="#" onclick="showError(event)">Does anyone still have old local newspapers?</a></div>
-<div class="topic-info">Started by Helen P. · 14 Dec 2004</div>
-</div></div></td>
-<td class="number">2</td><td class="number">19</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Helen P.</a><br>10 Dec 2004</td>
-</tr>
-
-</tbody>
-</table>
-
-<div class="board-stats">
-<span>Showing topics 1 to 8 of 18</span>
-<span>Page: 1 &nbsp; 2 &nbsp; 3</span>
-</div>
-
-<div class="notice">
-<strong>Board information:</strong>
-This forum is currently open for reading. New topics and replies
-are handled by the research group moderators.
-</div>
-
-</section>
-
-
-<!-- THREAD VIEW -->
-
-<section id="thread-view" class="hidden">
-
-<div class="breadcrumb">
-<a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
-&raquo; <a href="?">Childhood Memories</a>
-&raquo; <strong>Old Museum For a Animated Show</strong>
-</div>
-
-<div class="topic-title">Old Museum For a Animated Show</div>
-
-<div class="topic-subtitle">
-Started by <strong>Daniel B.</strong> on 12 December 2004, 19:43
-<br>43 replies | 108 views
-</div>
-
-<div class="reply-heading">Topic discussion</div>
-
-<div id="posts-container">
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#527d9c">D</div>
-<div class="username"><a href="#" onclick="showError(event)">Daniel B.</a></div>
-<div class="user-rank">Member<br>Joined: Oct 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 12 Dec 2004, 19:43 | Post #1</div>
-<div class="post-message">
-Hello everyone.<br><br>
-Does anybody remember an animated show that had a museum?
-I cannot remember the name of it, but I remember seeing something like
-it when I was younger.<br><br>
-I think the museum had different rooms, and there were characters
-associated with the exhibits. I might be remembering it wrong, though.
-<br><br>Any help would be appreciated.
-</div>
-<div class="post-bottom">Daniel B.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#9b7653">M</div>
-<div class="username"><a href="#" onclick="showError(event)">Margaret H.</a></div>
-<div class="user-rank">Moderator<br>Joined: May 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 12 Dec 2004, 20:01 | Post #2</div>
-<div class="post-message">
-Are you certain it was a television programme? There were a few
-children's cartoons that had physical places dedicated to them.
-<br><br>Do you remember what channel it was on?
-</div>
-<div class="post-bottom">Margaret H.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#648b65">P</div>
-<div class="username"><a href="#" onclick="showError(event)">Peter W.</a></div>
-<div class="user-rank">Member<br>Joined: Jun 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 12 Dec 2004, 20:17 | Post #3</div>
-<div class="post-message">
-I think I know what you mean, Daniel. Was it one of those shows
-where the characters were based on objects?
-<br><br>I have a vague memory of something similar.
-</div>
-<div class="post-bottom">Peter W.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#a16c80">E</div>
-<div class="username"><a href="#" onclick="showError(event)">Elaine R.</a></div>
-<div class="user-rank">Member<br>Joined: Aug 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 12 Dec 2004, 21:05 | Post #4</div>
-<div class="post-message">
-This is interesting. I used to watch quite a lot of cartoons as a
-child, but I do not remember a museum one.
-<br><br>Was it shown on weekends?
-</div>
-<div class="post-bottom">Elaine R.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#7776a5">R</div>
-<div class="username"><a href="#" onclick="showError(event)">Robert K.</a></div>
-<div class="user-rank">Member<br>Joined: Sep 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 13 Dec 2004, 08:32 | Post #5</div>
-<div class="post-message">
-I searched through an old television listing this morning.
-Unfortunately I did not find anything that matched the description.
-<br><br>Do you remember approximately which year you watched it?
-</div>
-<div class="post-bottom">Robert K.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#bd8a48">D</div>
-<div class="username"><a href="#" onclick="showError(event)">Daniel B.</a></div>
-<div class="user-rank">Member<br>Joined: Oct 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 13 Dec 2004, 12:46 | Post #6</div>
-<div class="post-message">
-I believe it was around 1998 or 1999. I was quite young.
-<br><br>I remember the museum being rather large.
-</div>
-<div class="post-bottom">Daniel B.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#568d8c">S</div>
-<div class="username"><a href="#" onclick="showError(event)">Susan M.</a></div>
-<div class="user-rank">Member<br>Joined: Jul 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 13 Dec 2004, 14:20 | Post #7</div>
-<div class="post-message">
-My brother remembers something about a museum cartoon too.
-He says there may have been a character who guided visitors around.
-</div>
-<div class="post-bottom">Susan M.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#8a725f">D</div>
-<div class="username"><a href="#" onclick="showError(event)">David C.</a></div>
-<div class="user-rank">Member<br>Joined: Nov 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 13 Dec 2004, 16:54 | Post #8</div>
-<div class="post-message">
-Could it have been a local production? There were a few small
-animation studios around during that period.
-</div>
-<div class="post-bottom">David C.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#527d9c">D</div>
-<div class="username"><a href="#" onclick="showError(event)">Daniel B.</a></div>
-<div class="user-rank">Member<br>Joined: Oct 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 14 Dec 2004, 09:12 | Post #9</div>
-<div class="post-message">
-Thank you for the replies. I do not remember the channel,
-unfortunately. I am fairly sure it was animated, though.
-</div>
-<div class="post-bottom">Daniel B.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#9b7653">M</div>
-<div class="username"><a href="#" onclick="showError(event)">Margaret H.</a></div>
-<div class="user-rank">Moderator<br>Joined: May 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 14 Dec 2004, 11:30 | Post #10</div>
-<div class="post-message">
-If you find the drawing, you may attach it to a reply here.
-It could help us identify the programme.
-</div>
-<div class="post-bottom">Margaret H.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#648b65">P</div>
-<div class="username"><a href="#" onclick="showError(event)">Peter W.</a></div>
-<div class="user-rank">Member<br>Joined: Jun 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 14 Dec 2004, 18:42 | Post #11</div>
-<div class="post-message">
-I would be interested in seeing that drawing as well.
-It is strange how some programmes seem to disappear completely.
-</div>
-<div class="post-bottom">Peter W.</div>
-</div>
-</article>
-
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#527d9c">D</div>
-<div class="username"><a href="#" onclick="showError(event)">Daniel B.</a></div>
-<div class="user-rank">Member<br>Joined: Oct 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 14 Dec 2004, 22:06 | Post #12</div>
-<div class="post-message">
-I found the drawing. It is not very clear anymore, but I can still
-recognize the museum entrance I remember.
-</div>
-<div class="post-bottom">Daniel B.</div>
-</div>
-</article>
-
-<!-- NOAH'S FIRST POST -->
-<article class="post">
-<div class="post-user">
-<div class="avatar" style="background:#426d9b">N</div>
-<div class="username"><a href="?=Noah-K">Noah K.</a></div>
-<div class="user-rank">Member<br>Joined: Dec 2004</div>
-</div>
-<div class="post-content">
-<div class="post-top">Posted: 15 Dec 2004, 10:24 | Post #13</div>
-<div class="post-message">
-Are you talking about the animated show <strong>Liron's Friends</strong>?
-<br><br>
-The show follows Liron and his friends. The museum is one of the
-locations that appears in certain episodes, rather than the main
-focus of the programme.
-<br><br>
-<img class="attachment-image"
-src="assets/cartoon_bluy-image.png"
-alt="Bluy from Liron's Friends">
-</div>
-<div class="post-bottom">Noah K.</div>
-</div>
-</article>
-
-<div id="additional-posts"></div>
-
-</div>
-
-<div class="thread-footer">
-<strong>43 replies</strong> | Last post: 20 Dec 2004, 18:42
-<br>You must be a registered member to reply to this topic.
-</div>
-
-<p><a class="page-button" href="?">« Back to Childhood Memories</a></p>
-
-</section>
-
-
-<!-- NOAH K. PROFILE -->
-
-<section id="profile-view" class="hidden">
-
-<div class="breadcrumb">
-<a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
-&raquo; <a href="?">Members</a>
-&raquo; <strong>Noah K.</strong>
-</div>
-
-<div class="board-title">Member Profile</div>
-
-<div class="board-description">
-Viewing member information.
-</div>
-
-<div class="profile-box">
-
-<div class="profile-sidebar">
-<div class="profile-avatar">
-<img src="assets/cartoon_bluy-image.png" alt="Bluy">
-</div>
-<div class="username">Noah K.</div>
-<div class="user-rank">Member</div>
-</div>
-
-<div class="profile-details">
-<h2>Noah K.</h2>
-
-<div class="profile-row">
-<span class="profile-label">User's name:</span>
-<strong>Noah K.</strong>
-</div>
-
-<div class="profile-row">
-<span class="profile-label">Joined:</span>
-December 2004
-</div>
-
-<div class="profile-row">
-<span class="profile-label">Occupation:</span>
-Former Toon Handler
-</div>
-
-<div class="profile-row">
-<span class="profile-label">Biography:</span>
-Ex worker of a local Museum that existed because of a Animated Show.
-</div>
-
-<div class="profile-links">
-<strong>Links</strong>
-<br><br>
-<a href="https://thatwolfyblake.github.io/lirons-museum/Noah/index.html" target="_blank">
-My site
-</a>
-</div>
-
-</div>
-</div>
-
-<div class="notice">
-<strong>Additional information:</strong>
-Noah K. was formerly Bluy's Toon Handler before the Museum's shutdown.
-</div>
-
-<p style="margin-top:12px">
-<a class="page-button" href="?=Old-Museum">« Back to discussion</a>
-</p>
-
-</section>
-
-
-<!-- FAKE ERROR VIEW -->
-
-<section id="error-view" class="hidden">
-
-<div class="breadcrumb">
-<a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
-&raquo; Error
-</div>
-
-<div class="error-box">
-<h2>This URL is broken or deprecated!</h2>
-
-<p>
-The page you are trying to access may have been moved,
-removed, or is no longer available.
-</p>
-
-<p>
-Please check the address and try again later.
-</p>
-
-<div class="error-code">
-Error 404 - Page Not Found
-</div>
-
-</div>
-
-<p>
-<a class="page-button" href="?">« Return to Childhood Memories</a>
-</p>
-
-</section>
-
-</main>
-
-<footer class="footer">
-SunnySide Research Network &copy; 2004<br>
-All times are GMT. Powered by the SunnySide Forum.
-</footer>
-
-</div>
-
-<script>
-
-const additionalPosts = [
-["Peter W.","P","#648b65","Jun 2004","15 Dec 2004, 11:02","Liron's Friends? That name sounds vaguely familiar. I may have seen an advert for it years ago."],
-["Elaine R.","E","#a16c80","Aug 2004","15 Dec 2004, 11:26","I have never heard of that one. Is it a programme that was shown locally?"],
-["Daniel B.","D","#527d9c","Oct 2004","15 Dec 2004, 12:10","That might actually be it. The name sounds familiar, but I would like to see something from the programme."],
-["Noah K.","N","#426d9b","Dec 2004","15 Dec 2004, 13:04","Yes, that is the one I meant. I came across the picture while looking through some old files."],
-["Susan M.","S","#568d8c","Jul 2004","15 Dec 2004, 14:38","The character in the picture looks familiar. Does anyone know what the character's name is?"],
-["Robert K.","R","#7776a5","Sep 2004","15 Dec 2004, 16:15","I tried searching through a few old television guides. I did not find a listing under that exact title."],
-["Margaret H.","M","#9b7653","May 2004","15 Dec 2004, 17:42","Please keep the discussion focused on identifying the programme."],
-["David C.","D","#8a725f","Nov 2004","15 Dec 2004, 19:03","I found an old notebook where I wrote down names of cartoons I watched."],
-["Daniel B.","D","#527d9c","Oct 2004","16 Dec 2004, 08:31","I looked at the picture again this morning. I think the museum entrance I drew had a similar shape."],
-["Helen P.","H","#987b9b","Oct 2004","16 Dec 2004, 09:18","My cousin used to collect television merchandise. I have asked her whether she remembers anything."],
-["Peter W.","P","#648b65","Jun 2004","16 Dec 2004, 10:47","Does the museum appear in every episode, or is it just one of the places in the show?"],
-["Noah K.","N","#426d9b","Dec 2004","16 Dec 2004, 12:22","The show is mainly about Liron and his friends. The museum is just one of the locations they visit in some episodes."],
-["Elaine R.","E","#a16c80","Aug 2004","16 Dec 2004, 14:09","That makes more sense. I suppose I remembered the museum because of those particular episodes."],
-["Susan M.","S","#568d8c","Jul 2004","16 Dec 2004, 16:50","My brother remembers a cartoon with a large building and several colourful characters."],
-["Daniel B.","D","#527d9c","Oct 2004","16 Dec 2004, 18:33","I am starting to think this is the programme I was looking for."],
-["Robert K.","R","#7776a5","Sep 2004","17 Dec 2004, 08:55","I checked another television guide today. There are a few missing pages in the copy I have."],
-["Margaret H.","M","#9b7653","May 2004","17 Dec 2004, 10:12","It would be helpful if we could establish where the programme originally aired."],
-["Noah K.","N","#426d9b","Dec 2004","17 Dec 2004, 12:41","I cannot remember the channel, sorry. I mostly remember the characters."],
-["David C.","D","#8a725f","Nov 2004","17 Dec 2004, 15:20","Could the museum have had a name of its own?"],
-["Peter W.","P","#648b65","Jun 2004","17 Dec 2004, 17:06","Perhaps the museum had a sign above the entrance."],
-["Daniel B.","D","#527d9c","Oct 2004","18 Dec 2004, 09:14","There might have been writing above the door, but the drawing is too faint."],
-["Helen P.","H","#987b9b","Oct 2004","18 Dec 2004, 11:32","My cousin thinks she remembers the title."],
-["Elaine R.","E","#a16c80","Aug 2004","18 Dec 2004, 13:48","Perhaps it was only on for a short time."],
-["Noah K.","N","#426d9b","Dec 2004","18 Dec 2004, 16:05","I have been looking through the files again. I found a few more pictures."],
-["Susan M.","S","#568d8c","Jul 2004","19 Dec 2004, 09:27","If you find anything that shows the museum building, I would be interested to see it."],
-["Robert K.","R","#7776a5","Sep 2004","19 Dec 2004, 11:43","I found a note in an old newspaper clipping about a children's programme."],
-["Margaret H.","M","#9b7653","May 2004","19 Dec 2004, 14:16","That sounds promising, Robert. Could you check the date and name?"],
-["Peter W.","P","#648b65","Jun 2004","19 Dec 2004, 17:29","Nobody recognizes the title immediately, but someone remembers a character like the one in Noah's picture."],
-["Daniel B.","D","#527d9c","Oct 2004","20 Dec 2004, 10:08","I think we are getting closer. Thank you for helping me look."],
-["Noah K.","N","#426d9b","Dec 2004","20 Dec 2004, 18:42","I will see what else I can find about the Museum. There may be more pictures in the same folder."]
-];
-
-const container = document.getElementById("additional-posts");
-
-additionalPosts.forEach((post,index) => {
-const [user,initial,color,joined,date,message] = post;
-const number = index + 14;
-
-const article = document.createElement("article");
-article.className = "post";
-
-const profileLink = user === "Noah K."
-? "?=Noah-K"
-: "#";
-
-article.innerHTML = `
-<div class="post-user">
-<div class="avatar" style="background:${color}">${initial}</div>
-<div class="username">
-<a href="${profileLink}" ${user !== "Noah K." ? 'onclick="showError(event)"' : ""}>${user}</a>
-</div>
-<div class="user-rank">Member<br>Joined: ${joined}</div>
-</div>
-
-<div class="post-content">
-<div class="post-top">Posted: ${date} | Post #${number}</div>
-<div class="post-message">${message}</div>
-<div class="post-bottom">${user}</div>
-</div>
-`;
-
-container.appendChild(article);
-});
-
-
-function showError(event) {
-if(event) event.preventDefault();
-history.pushState({}, "", "?=Broken-URL");
-renderPage();
-}
-
-function renderPage() {
-const query = window.location.search;
-
-const views = {
-board: document.getElementById("board-view"),
-thread: document.getElementById("thread-view"),
-profile: document.getElementById("profile-view"),
-error: document.getElementById("error-view")
-};
-
-Object.values(views).forEach(view => view.classList.add("hidden"));
-
-if(query === "?=Old-Museum") {
-views.thread.classList.remove("hidden");
-document.title = "Old Museum For a Animated Show - SunnySide Research Network";
-}
-else if(query === "?=Noah-K") {
-views.profile.classList.remove("hidden");
-document.title = "Noah K. - SunnySide Research Network";
-}
-else if(query === "" || query === "?") {
-views.board.classList.remove("hidden");
-document.title = "Childhood Memories - SunnySide Research Network";
-}
-else {
-views.error.classList.remove("hidden");
-document.title = "URL Broken - SunnySide Research Network";
-}
-}
-
-window.addEventListener("popstate",renderPage);
-renderPage();
-
-</script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SunnySide Research Network</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #e4e4e4;
-  color: #333;
-  font: 11px Verdana, Arial, sans-serif;
-}
-
-a {
-  color: #174f7b;
-  text-decoration: none;
-}
-a:hover {
-  color: #a05222;
-  text-decoration: underline;
-}
-
-.announcement {
-  height: 25px;
-  overflow: hidden;
-  background: #dce6ef;
-  border-bottom: 1px solid #a9b8c6;
-  color: #174f7b;
-  line-height: 24px;
-  white-space: nowrap;
-}
-.announcement span {
+.page-button {
   display: inline-block;
-  padding-left: 100%;
-  animation: marquee 23s linear infinite;
-}
-@keyframes marquee {
-  to { transform: translateX(-100%); }
-}
-
-.wrapper {
-  width: 94%;
-  max-width: 1000px;
-  margin: 14px auto;
-  background: white;
-  border: 1px solid #999;
-}
-
-.header {
-  padding: 13px 14px 10px;
-  border-bottom: 1px solid #bbb;
-}
-.header h1 {
-  margin: 0;
-  color: #174f7b;
-  font-size: 21px;
-  font-weight: normal;
-}
-.header p {
-  margin: 4px 0 0;
-  color: #777;
-  font-size: 10px;
-}
-
-.navbar {
-  padding: 5px 10px;
-  background: #e8edf2;
-  border-bottom: 1px solid #b4c0ca;
-}
-.navbar a {
-  display: inline-block;
-  padding: 5px 9px;
-  margin-right: 2px;
+  padding: 6px 9px;
   border: 1px solid #b7c2cc;
   background: linear-gradient(#fff, #e1e7ed);
-  color: #174f7b;
-  font-weight: bold;
-}
-
-.content { padding: 12px; }
-
-.breadcrumb {
-  margin-bottom: 10px;
-  color: #777;
-  font-size: 10px;
-}
-
-.board-title, .topic-title {
-  padding: 7px 9px;
-  border: 1px solid #9eafbf;
-  background: linear-gradient(#dce6ef, #c4d2df);
-  color: #23445f;
-  font-weight: bold;
-  font-size: 12px;
-}
-
-.board-description {
-  padding: 8px 9px;
-  border: 1px solid #ccc;
-  border-top: 0;
-  background: #f8f8f8;
-  line-height: 1.5;
-}
-
-.board-stats {
-  display: flex;
-  justify-content: space-between;
-  padding: 7px 2px;
-  color: #777;
-  font-size: 10px;
-}
-
-.section-title {
-  padding: 6px 8px;
-  margin-top: 5px;
-  border: 1px solid #aab9c7;
-  background: #dce5ed;
-  color: #294a66;
-  font-weight: bold;
-}
-
-.thread-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-.thread-table th {
-  padding: 6px 7px;
-  background: #f0f0f0;
-  border: 1px solid #d0d0d0;
-  color: #555;
-  font-size: 10px;
-  text-align: left;
-}
-.thread-table td {
-  padding: 7px;
-  border: 1px solid #ddd;
-  vertical-align: middle;
-}
-.thread-table tr:nth-child(even) td { background: #fafafa; }
-.thread-table tr:hover td { background: #f1f5f8; }
-
-.topic-col { width: 54%; }
-.replies-col { width: 8%; }
-.views-col { width: 8%; }
-.last-col { width: 30%; }
-
-.topic-cell {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.topic-icon {
-  width: 23px;
-  height: 23px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #e7edf2;
-  border: 1px solid #c5d0da;
-  color: #58738b;
-  font-size: 13px;
-}
-.topic-name {
-  font-weight: bold;
-  margin-bottom: 3px;
-}
-.topic-info {
-  color: #888;
-  font-size: 10px;
-  line-height: 1.4;
-}
-.number {
-  text-align: center;
-  color: #555;
-}
-.last-post {
-  color: #777;
-  font-size: 10px;
-  line-height: 1.5;
-}
-.last-post a { font-weight: bold; }
-
-.notice {
-  margin-top: 7px;
-  padding: 8px;
-  border: 1px solid #ddd;
-  background: #f8f8f8;
-  color: #777;
-  line-height: 1.5;
-  font-size: 10px;
-}
-
-.topic-subtitle {
-  padding: 9px;
-  border: 1px solid #ccc;
-  border-top: 0;
-  background: #fafafa;
-  color: #777;
-  line-height: 1.5;
-}
-
-.post {
-  display: grid;
-  grid-template-columns: 145px minmax(0, 1fr);
-  border: 1px solid #ccc;
-  border-top: 0;
-  min-height: 135px;
-}
-
-.post-user {
-  padding: 13px 10px;
-  background: #f3f3f3;
-  border-right: 1px solid #ccc;
-  text-align: center;
-}
-
-.avatar {
-  width: 49px;
-  height: 49px;
-  border-radius: 50%;
-  margin: 0 auto 8px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  font-size: 21px;
-  font-weight: bold;
-  border: 2px solid rgba(0,0,0,.08);
-}
-
-.username {
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-.username a { color: inherit; }
-
-.user-rank {
-  color: #888;
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-.post-content {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.post-top {
-  padding: 7px 10px;
-  background: #f7f7f7;
-  border-bottom: 1px solid #ddd;
-  color: #777;
-  font-size: 10px;
-}
-.post-message {
-  padding: 12px;
-  line-height: 1.7;
-  font-size: 11px;
-  min-height: 85px;
-  overflow-wrap: anywhere;
-}
-.post-bottom {
-  margin-top: auto;
-  padding: 5px 10px;
-  border-top: 1px dotted #ddd;
-  color: #999;
-  font-size: 10px;
-  text-align: right;
-}
-
-.attachment-image {
-  display: block;
-  width: 180px;
-  max-width: 100%;
-  height: auto;
-  margin-top: 8px;
-  border: 1px solid #bbb;
-  padding: 3px;
-  background: white;
-}
-
-.reply-heading {
-  margin-top: 17px;
-  padding: 7px 9px;
-  background: #dce5ed;
-  border: 1px solid #aab9c7;
-  color: #294a66;
-  font-weight: bold;
-}
-
-.thread-footer {
-  padding: 9px;
-  border: 1px solid #ddd;
-  border-top: 0;
-  background: #f8f8f8;
-  color: #777;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-/* PROFILE */
-
-.profile-box {
-  display: grid;
-  grid-template-columns: 115px minmax(0,1fr);
-  border: 1px solid #ccc;
-  background: #fff;
-  min-height: 130px;
-}
-
-.profile-sidebar {
-  background: #f3f3f3;
-  border-right: 1px solid #ccc;
-  padding: 14px 8px;
-  text-align: center;
-}
-
-.profile-avatar {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 9px;
-  border: 2px solid #bbb;
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.profile-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.profile-details {
-  padding: 12px;
-  line-height: 1.8;
-}
-
-.profile-details h2 {
-  color: #23445f;
-  font-size: 16px;
-  font-weight: normal;
-  margin: 0 0 10px;
-}
-
-.profile-row {
-  border-bottom: 1px dotted #ddd;
-  padding: 6px 0;
-}
-
-.profile-label {
-  display: inline-block;
-  width: 85px;
-  color: #888;
-  font-weight: bold;
-}
-
-.profile-links {
-  margin-top: 12px;
-  padding: 9px;
-  background: #f7f7f7;
-  border: 1px solid #ddd;
-}
-
-/* FAKE BROKEN PAGE */
-
-.error-box {
-  margin: 35px auto;
-  max-width: 540px;
-  padding: 22px;
-  border: 1px solid #ccc;
-  background: #fafafa;
-  text-align: center;
-}
-
-.error-box h2 {
-  color: #8b3838;
-  font-size: 17px;
-  font-weight: normal;
-  margin: 0 0 15px;
-}
-
-.error-box p {
-  color: #777;
-  line-height: 1.8;
-}
-
-.error-code {
-  color: #aaa;
-  font-size: 10px;
-  margin-top: 18px;
 }
 
 /* FOOTER */
@@ -1532,7 +416,10 @@ a:hover {
   line-height: 1.6;
 }
 
-.hidden { display: none !important; }
+/* IMPORTANT: Only the active page is displayed. */
+.page-view[hidden] {
+  display: none !important;
+}
 
 @media(max-width:650px) {
   .wrapper {
@@ -1604,16 +491,16 @@ a:hover {
 
 <nav class="navbar">
   <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">Forum Index</a>
-  <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">Community Boards</a>
-  <a href="#" onclick="showError(event)">Search</a>
-  <a href="#" onclick="showError(event)">Members</a>
+  <a href="?=Broken-URL">Community Boards</a>
+  <a href="?=Broken-URL">Search</a>
+  <a href="?=Broken-URL">Members</a>
 </nav>
 
 <main class="content">
 
 <!-- BOARD VIEW -->
 
-<section id="board-view">
+<section id="board-view" class="page-view">
 
 <div class="breadcrumb">
   <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
@@ -1653,50 +540,50 @@ a:hover {
 </tr>
 </thead>
 
-<tbody id="topic-list">
+<tbody>
 
 <tr>
 <td><div class="topic-cell">
 <div class="topic-icon">▤</div>
 <div>
-<div class="topic-name"><a href="#" onclick="showError(event)">Does anyone remember the old town library?</a></div>
+<div class="topic-name"><a href="?=Broken-URL">Does anyone remember the old town library?</a></div>
 <div class="topic-info">Started by Margaret H. · 08 Dec 2004</div>
 </div></div></td>
 <td class="number">6</td><td class="number">42</td>
-<td class="last-post"><a href="#" onclick="showError(event)">OldPhotographer</a><br>18 Dec 2004</td>
+<td class="last-post"><a href="?=Broken-URL">OldPhotographer</a><br>18 Dec 2004</td>
 </tr>
 
 <tr>
 <td><div class="topic-cell">
 <div class="topic-icon">▤</div>
 <div>
-<div class="topic-name"><a href="#" onclick="showError(event)">School photographs from the early 90s</a></div>
+<div class="topic-name"><a href="?=Broken-URL">School photographs from the early 90s</a></div>
 <div class="topic-info">Started by Peter W. · 09 Dec 2004</div>
 </div></div></td>
 <td class="number">3</td><td class="number">27</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Peter W.</a><br>17 Dec 2004</td>
+<td class="last-post"><a href="?=Broken-URL">Peter W.</a><br>17 Dec 2004</td>
 </tr>
 
 <tr>
 <td><div class="topic-cell">
 <div class="topic-icon">▤</div>
 <div>
-<div class="topic-name"><a href="#" onclick="showError(event)">A strange building behind the old cinema</a></div>
+<div class="topic-name"><a href="?=Broken-URL">A strange building behind the old cinema</a></div>
 <div class="topic-info">Started by Elaine R. · 10 Dec 2004</div>
 </div></div></td>
 <td class="number">8</td><td class="number">91</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Margaret H.</a><br>16 Dec 2004</td>
+<td class="last-post"><a href="?=Broken-URL">Margaret H.</a><br>16 Dec 2004</td>
 </tr>
 
 <tr>
 <td><div class="topic-cell">
 <div class="topic-icon">▤</div>
 <div>
-<div class="topic-name"><a href="#" onclick="showError(event)">Old toys and things we used to collect</a></div>
+<div class="topic-name"><a href="?=Broken-URL">Old toys and things we used to collect</a></div>
 <div class="topic-info">Started by David C. · 11 Dec 2004</div>
 </div></div></td>
 <td class="number">4</td><td class="number">36</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Elaine R.</a><br>15 Dec 2004</td>
+<td class="last-post"><a href="?=Broken-URL">Elaine R.</a><br>15 Dec 2004</td>
 </tr>
 
 <tr>
@@ -1714,33 +601,33 @@ a:hover {
 <td><div class="topic-cell">
 <div class="topic-icon">▤</div>
 <div>
-<div class="topic-name"><a href="#" onclick="showError(event)">Old television adverts I still remember</a></div>
+<div class="topic-name"><a href="?=Broken-URL">Old television adverts I still remember</a></div>
 <div class="topic-info">Started by Susan M. · 12 Dec 2004</div>
 </div></div></td>
 <td class="number">5</td><td class="number">53</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Susan M.</a><br>13 Dec 2004</td>
+<td class="last-post"><a href="?=Broken-URL">Susan M.</a><br>13 Dec 2004</td>
 </tr>
 
 <tr>
 <td><div class="topic-cell">
 <div class="topic-icon">▤</div>
 <div>
-<div class="topic-name"><a href="#" onclick="showError(event)">The playground that was removed</a></div>
+<div class="topic-name"><a href="?=Broken-URL">The playground that was removed</a></div>
 <div class="topic-info">Started by Robert K. · 13 Dec 2004</div>
 </div></div></td>
 <td class="number">7</td><td class="number">64</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Robert K.</a><br>12 Dec 2004</td>
+<td class="last-post"><a href="?=Broken-URL">Robert K.</a><br>12 Dec 2004</td>
 </tr>
 
 <tr>
 <td><div class="topic-cell">
 <div class="topic-icon">▤</div>
 <div>
-<div class="topic-name"><a href="#" onclick="showError(event)">Does anyone still have old local newspapers?</a></div>
+<div class="topic-name"><a href="?=Broken-URL">Does anyone still have old local newspapers?</a></div>
 <div class="topic-info">Started by Helen P. · 14 Dec 2004</div>
 </div></div></td>
 <td class="number">2</td><td class="number">19</td>
-<td class="last-post"><a href="#" onclick="showError(event)">Helen P.</a><br>10 Dec 2004</td>
+<td class="last-post"><a href="?=Broken-URL">Helen P.</a><br>10 Dec 2004</td>
 </tr>
 
 </tbody>
@@ -1759,10 +646,9 @@ are handled by the research group moderators.
 
 </section>
 
-
 <!-- THREAD VIEW -->
 
-<section id="thread-view" class="hidden">
+<section id="thread-view" class="page-view" hidden>
 
 <div class="breadcrumb">
 <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
@@ -1784,7 +670,7 @@ Started by <strong>Daniel B.</strong> on 12 December 2004, 19:43
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#527d9c">D</div>
-<div class="username"><a href="#" onclick="showError(event)">Daniel B.</a></div>
+<div class="username"><a href="?=Broken-URL">Daniel B.</a></div>
 <div class="user-rank">Member<br>Joined: Oct 2004</div>
 </div>
 <div class="post-content">
@@ -1805,7 +691,7 @@ associated with the exhibits. I might be remembering it wrong, though.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#9b7653">M</div>
-<div class="username"><a href="#" onclick="showError(event)">Margaret H.</a></div>
+<div class="username"><a href="?=Broken-URL">Margaret H.</a></div>
 <div class="user-rank">Moderator<br>Joined: May 2004</div>
 </div>
 <div class="post-content">
@@ -1822,7 +708,7 @@ children's cartoons that had physical places dedicated to them.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#648b65">P</div>
-<div class="username"><a href="#" onclick="showError(event)">Peter W.</a></div>
+<div class="username"><a href="?=Broken-URL">Peter W.</a></div>
 <div class="user-rank">Member<br>Joined: Jun 2004</div>
 </div>
 <div class="post-content">
@@ -1839,7 +725,7 @@ where the characters were based on objects?
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#a16c80">E</div>
-<div class="username"><a href="#" onclick="showError(event)">Elaine R.</a></div>
+<div class="username"><a href="?=Broken-URL">Elaine R.</a></div>
 <div class="user-rank">Member<br>Joined: Aug 2004</div>
 </div>
 <div class="post-content">
@@ -1856,7 +742,7 @@ child, but I do not remember a museum one.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#7776a5">R</div>
-<div class="username"><a href="#" onclick="showError(event)">Robert K.</a></div>
+<div class="username"><a href="?=Broken-URL">Robert K.</a></div>
 <div class="user-rank">Member<br>Joined: Sep 2004</div>
 </div>
 <div class="post-content">
@@ -1873,7 +759,7 @@ Unfortunately I did not find anything that matched the description.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#bd8a48">D</div>
-<div class="username"><a href="#" onclick="showError(event)">Daniel B.</a></div>
+<div class="username"><a href="?=Broken-URL">Daniel B.</a></div>
 <div class="user-rank">Member<br>Joined: Oct 2004</div>
 </div>
 <div class="post-content">
@@ -1889,7 +775,7 @@ I believe it was around 1998 or 1999. I was quite young.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#568d8c">S</div>
-<div class="username"><a href="#" onclick="showError(event)">Susan M.</a></div>
+<div class="username"><a href="?=Broken-URL">Susan M.</a></div>
 <div class="user-rank">Member<br>Joined: Jul 2004</div>
 </div>
 <div class="post-content">
@@ -1905,7 +791,7 @@ He says there may have been a character who guided visitors around.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#8a725f">D</div>
-<div class="username"><a href="#" onclick="showError(event)">David C.</a></div>
+<div class="username"><a href="?=Broken-URL">David C.</a></div>
 <div class="user-rank">Member<br>Joined: Nov 2004</div>
 </div>
 <div class="post-content">
@@ -1921,7 +807,7 @@ animation studios around during that period.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#527d9c">D</div>
-<div class="username"><a href="#" onclick="showError(event)">Daniel B.</a></div>
+<div class="username"><a href="?=Broken-URL">Daniel B.</a></div>
 <div class="user-rank">Member<br>Joined: Oct 2004</div>
 </div>
 <div class="post-content">
@@ -1937,7 +823,7 @@ unfortunately. I am fairly sure it was animated, though.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#9b7653">M</div>
-<div class="username"><a href="#" onclick="showError(event)">Margaret H.</a></div>
+<div class="username"><a href="?=Broken-URL">Margaret H.</a></div>
 <div class="user-rank">Moderator<br>Joined: May 2004</div>
 </div>
 <div class="post-content">
@@ -1953,7 +839,7 @@ It could help us identify the programme.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#648b65">P</div>
-<div class="username"><a href="#" onclick="showError(event)">Peter W.</a></div>
+<div class="username"><a href="?=Broken-URL">Peter W.</a></div>
 <div class="user-rank">Member<br>Joined: Jun 2004</div>
 </div>
 <div class="post-content">
@@ -1969,7 +855,7 @@ It is strange how some programmes seem to disappear completely.
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#527d9c">D</div>
-<div class="username"><a href="#" onclick="showError(event)">Daniel B.</a></div>
+<div class="username"><a href="?=Broken-URL">Daniel B.</a></div>
 <div class="user-rank">Member<br>Joined: Oct 2004</div>
 </div>
 <div class="post-content">
@@ -1983,6 +869,7 @@ recognize the museum entrance I remember.
 </article>
 
 <!-- NOAH'S FIRST POST -->
+
 <article class="post">
 <div class="post-user">
 <div class="avatar" style="background:#426d9b">N</div>
@@ -2019,14 +906,13 @@ alt="Bluy from Liron's Friends">
 
 </section>
 
-
 <!-- NOAH K. PROFILE -->
 
-<section id="profile-view" class="hidden">
+<section id="profile-view" class="page-view" hidden>
 
 <div class="breadcrumb">
 <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
-&raquo; <a href="?">Members</a>
+&raquo; <a href="?=Broken-URL">Members</a>
 &raquo; <strong>Noah K.</strong>
 </div>
 
@@ -2072,7 +958,7 @@ Ex worker of a local Museum that existed because of a Animated Show.
 <div class="profile-links">
 <strong>Links</strong>
 <br><br>
-<a href="https://thatwolfyblake.github.io/lirons-museum/Noah/index.html" target="_blank">
+<a href="https://thatwolfyblake.github.io/lirons-museum/Noah/index.html" target="_blank" rel="noopener noreferrer">
 My site
 </a>
 </div>
@@ -2091,10 +977,9 @@ Noah K. was formerly Bluy's Toon Handler before the Museum's shutdown.
 
 </section>
 
-
 <!-- FAKE ERROR VIEW -->
 
-<section id="error-view" class="hidden">
+<section id="error-view" class="page-view" hidden>
 
 <div class="breadcrumb">
 <a href="https://thatwolfyblake.github.io/lirons-museum/documentation.html">SunnySide Research Network</a>
@@ -2116,7 +1001,6 @@ Please check the address and try again later.
 <div class="error-code">
 Error 404 - Page Not Found
 </div>
-
 </div>
 
 <p>
@@ -2172,73 +1056,82 @@ const additionalPosts = [
 const container = document.getElementById("additional-posts");
 
 additionalPosts.forEach((post,index) => {
-const [user,initial,color,joined,date,message] = post;
-const number = index + 14;
+  const [user,initial,color,joined,date,message] = post;
+  const number = index + 14;
 
-const article = document.createElement("article");
-article.className = "post";
+  const article = document.createElement("article");
+  article.className = "post";
 
-const profileLink = user === "Noah K."
-? "?=Noah-K"
-: "#";
+  const profileLink = user === "Noah K."
+    ? "?=Noah-K"
+    : "?=Broken-URL";
 
-article.innerHTML = `
-<div class="post-user">
-<div class="avatar" style="background:${color}">${initial}</div>
-<div class="username">
-<a href="${profileLink}" ${user !== "Noah K." ? 'onclick="showError(event)"' : ""}>${user}</a>
-</div>
-<div class="user-rank">Member<br>Joined: ${joined}</div>
-</div>
+  article.innerHTML = `
+    <div class="post-user">
+      <div class="avatar" style="background:${color}">${initial}</div>
+      <div class="username">
+        <a href="${profileLink}">${user}</a>
+      </div>
+      <div class="user-rank">Member<br>Joined: ${joined}</div>
+    </div>
 
-<div class="post-content">
-<div class="post-top">Posted: ${date} | Post #${number}</div>
-<div class="post-message">${message}</div>
-<div class="post-bottom">${user}</div>
-</div>
-`;
+    <div class="post-content">
+      <div class="post-top">Posted: ${date} | Post #${number}</div>
+      <div class="post-message">${message}</div>
+      <div class="post-bottom">
+        <a href="${profileLink}">${user}</a>
+      </div>
+    </div>
+  `;
 
-container.appendChild(article);
+  container.appendChild(article);
 });
 
-
-function showError(event) {
-if(event) event.preventDefault();
-history.pushState({}, "", "?=Broken-URL");
-renderPage();
-}
+/*
+  Every view is mutually exclusive.
+  No overlays, no stacked pages, and no click-blocking hidden sections.
+*/
 
 function renderPage() {
-const query = window.location.search;
+  const query = window.location.search;
 
-const views = {
-board: document.getElementById("board-view"),
-thread: document.getElementById("thread-view"),
-profile: document.getElementById("profile-view"),
-error: document.getElementById("error-view")
-};
+  const views = {
+    board: document.getElementById("board-view"),
+    thread: document.getElementById("thread-view"),
+    profile: document.getElementById("profile-view"),
+    error: document.getElementById("error-view")
+  };
 
-Object.values(views).forEach(view => view.classList.add("hidden"));
+  // Hide ALL views first.
+  Object.values(views).forEach(view => {
+    view.hidden = true;
+  });
 
-if(query === "?=Old-Museum") {
-views.thread.classList.remove("hidden");
-document.title = "Old Museum For a Animated Show - SunnySide Research Network";
-}
-else if(query === "?=Noah-K") {
-views.profile.classList.remove("hidden");
-document.title = "Noah K. - SunnySide Research Network";
-}
-else if(query === "" || query === "?") {
-views.board.classList.remove("hidden");
-document.title = "Childhood Memories - SunnySide Research Network";
-}
-else {
-views.error.classList.remove("hidden");
-document.title = "URL Broken - SunnySide Research Network";
-}
+  // Then reveal exactly ONE view.
+  if (query === "?=Old-Museum") {
+    views.thread.hidden = false;
+    document.title = "Old Museum For a Animated Show - SunnySide Research Network";
+  }
+  else if (query === "?=Noah-K") {
+    views.profile.hidden = false;
+    document.title = "Noah K. - SunnySide Research Network";
+  }
+  else if (query === "" || query === "?") {
+    views.board.hidden = false;
+    document.title = "Childhood Memories - SunnySide Research Network";
+  }
+  else {
+    views.error.hidden = false;
+    document.title = "URL Broken - SunnySide Research Network";
+  }
+
+  window.scrollTo(0, 0);
 }
 
-window.addEventListener("popstate",renderPage);
+// Browser back/forward buttons work too.
+window.addEventListener("popstate", renderPage);
+
+// Initial page selection.
 renderPage();
 
 </script>
