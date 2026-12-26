@@ -85,14 +85,16 @@ a:hover {
 
 .content { padding: 12px; }
 
-/* VIEW SWITCHING */
-.page-view {
+/* STRICT PAGE SWITCHING */
+main.content > section.page-view {
   display: none !important;
 }
-.page-view.active {
+
+main.content > section.page-view.active {
   display: block !important;
 }
-.page-view[hidden] {
+
+main.content > section.page-view[hidden] {
   display: none !important;
 }
 
@@ -1085,10 +1087,7 @@ additionalPosts.forEach((post, index) => {
   container.appendChild(article);
 });
 
-/*
-  Exactly one page view is active at a time.
-  Inactive sections are hidden both by CSS and the hidden attribute.
-*/
+/* PAGE ROUTING */
 
 function renderPage() {
   const query = window.location.search;
@@ -1100,7 +1099,7 @@ function renderPage() {
     error: document.getElementById("error-view")
   };
 
-  // First, deactivate every single view.
+  // Hide every view before selecting one.
   Object.values(views).forEach(view => {
     view.classList.remove("active");
     view.hidden = true;
@@ -1112,21 +1111,18 @@ function renderPage() {
   if (query === "?=Old-Museum") {
     activeView = views.thread;
     pageTitle = "Old Museum For a Animated Show - SunnySide Research Network";
-  }
-  else if (query === "?=Noah-K") {
+  } else if (query === "?=Noah-K") {
     activeView = views.profile;
     pageTitle = "Noah K. - SunnySide Research Network";
-  }
-  else if (query === "" || query === "?") {
+  } else if (query === "" || query === "?") {
     activeView = views.board;
     pageTitle = "Childhood Memories - SunnySide Research Network";
-  }
-  else {
+  } else {
     activeView = views.error;
     pageTitle = "URL Broken - SunnySide Research Network";
   }
 
-  // Only the selected view is activated.
+  // Activate exactly one section.
   activeView.hidden = false;
   activeView.classList.add("active");
 
@@ -1134,10 +1130,7 @@ function renderPage() {
   window.scrollTo(0, 0);
 }
 
-// Browser back and forward buttons.
 window.addEventListener("popstate", renderPage);
-
-// Initial page selection.
 renderPage();
 </script>
 
