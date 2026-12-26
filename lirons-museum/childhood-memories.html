@@ -7,9 +7,7 @@
 <title>SunnySide Research Network</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -22,7 +20,6 @@ a {
   color: #174f7b;
   text-decoration: none;
 }
-
 a:hover {
   color: #a05222;
   text-decoration: underline;
@@ -37,13 +34,11 @@ a:hover {
   line-height: 24px;
   white-space: nowrap;
 }
-
 .announcement span {
   display: inline-block;
   padding-left: 100%;
   animation: marquee 23s linear infinite;
 }
-
 @keyframes marquee {
   to { transform: translateX(-100%); }
 }
@@ -60,14 +55,12 @@ a:hover {
   padding: 13px 14px 10px;
   border-bottom: 1px solid #bbb;
 }
-
 .header h1 {
   margin: 0;
   color: #174f7b;
   font-size: 21px;
   font-weight: normal;
 }
-
 .header p {
   margin: 4px 0 0;
   color: #777;
@@ -79,7 +72,6 @@ a:hover {
   background: #e8edf2;
   border-bottom: 1px solid #b4c0ca;
 }
-
 .navbar a {
   display: inline-block;
   padding: 5px 9px;
@@ -90,9 +82,7 @@ a:hover {
   font-weight: bold;
 }
 
-.content {
-  padding: 12px;
-}
+.content { padding: 12px; }
 
 .breadcrumb {
   margin-bottom: 10px;
@@ -100,8 +90,7 @@ a:hover {
   font-size: 10px;
 }
 
-.board-title,
-.topic-title {
+.board-title, .topic-title {
   padding: 7px 9px;
   border: 1px solid #9eafbf;
   background: linear-gradient(#dce6ef, #c4d2df);
@@ -140,7 +129,6 @@ a:hover {
   border-collapse: collapse;
   table-layout: fixed;
 }
-
 .thread-table th {
   padding: 6px 7px;
   background: #f0f0f0;
@@ -149,20 +137,13 @@ a:hover {
   font-size: 10px;
   text-align: left;
 }
-
 .thread-table td {
   padding: 7px;
   border: 1px solid #ddd;
   vertical-align: middle;
 }
-
-.thread-table tr:nth-child(even) td {
-  background: #fafafa;
-}
-
-.thread-table tr:hover td {
-  background: #f1f5f8;
-}
+.thread-table tr:nth-child(even) td { background: #fafafa; }
+.thread-table tr:hover td { background: #f1f5f8; }
 
 .topic-col { width: 54%; }
 .replies-col { width: 8%; }
@@ -174,7 +155,6 @@ a:hover {
   align-items: center;
   gap: 8px;
 }
-
 .topic-icon {
   width: 23px;
   height: 23px;
@@ -187,32 +167,25 @@ a:hover {
   color: #58738b;
   font-size: 13px;
 }
-
 .topic-name {
   font-weight: bold;
   margin-bottom: 3px;
 }
-
 .topic-info {
   color: #888;
   font-size: 10px;
   line-height: 1.4;
 }
-
 .number {
   text-align: center;
   color: #555;
 }
-
 .last-post {
   color: #777;
   font-size: 10px;
   line-height: 1.5;
 }
-
-.last-post a {
-  font-weight: bold;
-}
+.last-post a { font-weight: bold; }
 
 .board-bottom {
   display: flex;
@@ -285,7 +258,6 @@ a:hover {
   font-weight: bold;
   margin-bottom: 5px;
 }
-
 .user-rank {
   color: #888;
   font-size: 10px;
@@ -297,7 +269,6 @@ a:hover {
   flex-direction: column;
   min-width: 0;
 }
-
 .post-top {
   padding: 7px 10px;
   background: #f7f7f7;
@@ -305,14 +276,13 @@ a:hover {
   color: #777;
   font-size: 10px;
 }
-
 .post-message {
   padding: 12px;
   line-height: 1.7;
   font-size: 11px;
   min-height: 85px;
+  overflow-wrap: anywhere;
 }
-
 .post-bottom {
   margin-top: auto;
   padding: 5px 10px;
@@ -320,6 +290,18 @@ a:hover {
   color: #999;
   font-size: 10px;
   text-align: right;
+}
+
+/* Smaller forum attachment */
+.attachment-image {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  margin-top: 8px;
+  border: 1px solid #bbb;
+  padding: 3px;
+  background: white;
 }
 
 .reply-heading {
@@ -351,19 +333,14 @@ a:hover {
   line-height: 1.6;
 }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none; }
 
 @media(max-width: 650px) {
   .wrapper {
     width: 98%;
     margin: 5px auto;
   }
-
-  .content {
-    padding: 7px;
-  }
+  .content { padding: 7px; }
 
   .topic-col { width: 66%; }
   .replies-col, .views-col { width: 10%; }
@@ -377,30 +354,22 @@ a:hover {
   .post {
     grid-template-columns: 83px minmax(0, 1fr);
   }
-
-  .post-user {
-    padding: 10px 4px;
-  }
-
+  .post-user { padding: 10px 4px; }
   .avatar {
     width: 39px;
     height: 39px;
     font-size: 17px;
   }
-
   .username {
     font-size: 10px;
     overflow-wrap: anywhere;
   }
-
-  .user-rank {
-    font-size: 9px;
-  }
-
+  .user-rank { font-size: 9px; }
   .post-message {
     padding: 9px;
     font-size: 10px;
   }
+  .attachment-image { width: 150px; }
 }
 </style>
 </head>
@@ -446,7 +415,7 @@ a:hover {
   </div>
 
   <div class="board-stats">
-    <span>Topics: 18 &nbsp; | &nbsp; Posts: 64</span>
+    <span>Topics: 18 &nbsp; | &nbsp; Posts: 94</span>
     <span>Users browsing this forum: 2 guests, 1 member</span>
   </div>
 
@@ -470,7 +439,6 @@ a:hover {
     </thead>
 
     <tbody>
-
       <tr>
         <td>
           <div class="topic-cell">
@@ -543,9 +511,9 @@ a:hover {
             </div>
           </div>
         </td>
-        <td class="number">13/td>
+        <td class="number">43</td>
         <td class="number">108</td>
-        <td class="last-post"><a href="#">Daniel B.</a><br>15 Dec 2004, 10:24</td>
+        <td class="last-post"><a href="#">Noah K.</a><br>20 Dec 2004, 18:42</td>
       </tr>
 
       <tr>
@@ -592,7 +560,6 @@ a:hover {
         <td class="number">19</td>
         <td class="last-post"><a href="#">Helen P.</a><br>10 Dec 2004, 08:55</td>
       </tr>
-
     </tbody>
   </table>
 
@@ -622,20 +589,17 @@ a:hover {
     <strong>Old Museum For a Animated Show</strong>
   </div>
 
-  <div class="topic-title">
-    Old Museum For a Animated Show
-  </div>
+  <div class="topic-title">Old Museum For a Animated Show</div>
 
   <div class="topic-subtitle">
     Started by <strong>Daniel B.</strong> on 12 December 2004, 19:43
     <br>
-    13 replies &nbsp; | &nbsp; 108 views
+    43 replies &nbsp; | &nbsp; 108 views
   </div>
 
   <div class="reply-heading">Topic discussion</div>
 
   <!-- POST 1 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#527d9c">D</div>
@@ -659,7 +623,6 @@ a:hover {
   </article>
 
   <!-- POST 2 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#9b7653">M</div>
@@ -679,7 +642,6 @@ a:hover {
   </article>
 
   <!-- POST 3 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#648b65">P</div>
@@ -700,7 +662,6 @@ a:hover {
   </article>
 
   <!-- POST 4 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#a16c80">E</div>
@@ -720,7 +681,6 @@ a:hover {
   </article>
 
   <!-- POST 5 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#7776a5">R</div>
@@ -740,7 +700,6 @@ a:hover {
   </article>
 
   <!-- POST 6 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#bd8a48">D</div>
@@ -760,7 +719,6 @@ a:hover {
   </article>
 
   <!-- POST 7 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#568d8c">S</div>
@@ -780,7 +738,6 @@ a:hover {
   </article>
 
   <!-- POST 8 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#8a725f">D</div>
@@ -800,7 +757,6 @@ a:hover {
   </article>
 
   <!-- POST 9 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#527d9c">D</div>
@@ -823,7 +779,6 @@ a:hover {
   </article>
 
   <!-- POST 10 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#9b7653">M</div>
@@ -843,7 +798,6 @@ a:hover {
   </article>
 
   <!-- POST 11 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#648b65">P</div>
@@ -862,7 +816,6 @@ a:hover {
   </article>
 
   <!-- POST 12 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#527d9c">D</div>
@@ -885,37 +838,33 @@ a:hover {
     </div>
   </article>
 
-
   <!-- POST 13 -->
-
   <article class="post">
     <div class="post-user">
       <div class="avatar" style="background:#426d9b">N</div>
       <div class="username">Noah K.</div>
       <div class="user-rank">Member<br>Joined: Dec 2004</div>
     </div>
-
     <div class="post-content">
       <div class="post-top">Posted: 15 Dec 2004, 10:24 &nbsp; | &nbsp; Post #13</div>
-
       <div class="post-message">
         Are you talking about the Museum for the show Liron's Friends?
-
         <br><br>
-
         <img
+          class="attachment-image"
           src="assets/cartoon_bluy-image.png"
           alt="Attached image"
-          style="display:block; max-width:100%; width:320px; height:auto; border:1px solid #bbb; padding:3px; background:white;"
         >
       </div>
-
       <div class="post-bottom">Noah K.</div>
     </div>
   </article>
 
+  <!-- POSTS 14–43 ARE ADDED BY THE SCRIPT BELOW -->
+  <div id="additional-posts"></div>
+
   <div class="thread-footer">
-    <strong>13 replies</strong> &nbsp; | &nbsp; Last post: 15 Dec 2004, 10:24
+    <strong>43 replies</strong> &nbsp; | &nbsp; Last post: 20 Dec 2004, 18:42
     <br>
     You must be a registered member to reply to this topic.
   </div>
@@ -938,7 +887,185 @@ a:hover {
 </div>
 
 <script>
-const params = new URLSearchParams(window.location.search);
+const additionalPosts = [
+  {
+    user:"Peter W.", initial:"P", color:"#648b65", joined:"Jun 2004",
+    date:"15 Dec 2004, 11:02",
+    message:"Liron's Friends? That name sounds vaguely familiar. I may have seen an advert for it years ago, although I cannot say for certain."
+  },
+  {
+    user:"Elaine R.", initial:"E", color:"#a16c80", joined:"Aug 2004",
+    date:"15 Dec 2004, 11:26",
+    message:"I have never heard of that one. Is it a programme that was shown locally, or was it available elsewhere too?"
+  },
+  {
+    user:"Daniel B.", initial:"D", color:"#527d9c", joined:"Oct 2004",
+    date:"15 Dec 2004, 12:10",
+    message:"That might actually be it. The name sounds familiar, but I would like to see something from the programme before I say yes."
+  },
+  {
+    user:"Noah K.", initial:"N", color:"#426d9b", joined:"Dec 2004",
+    date:"15 Dec 2004, 13:04",
+    message:"Yes, that is the one I meant. I came across the picture while looking through some old files. I thought the character might help."
+  },
+  {
+    user:"Susan M.", initial:"S", color:"#568d8c", joined:"Jul 2004",
+    date:"15 Dec 2004, 14:38",
+    message:"The character in the picture looks familiar, though I cannot remember where I have seen it. Does anyone know what the character's name is?"
+  },
+  {
+    user:"Robert K.", initial:"R", color:"#7776a5", joined:"Sep 2004",
+    date:"15 Dec 2004, 16:15",
+    message:"I tried searching through a few old television guides. I did not find a listing under that exact title. Perhaps the programme was not listed in the main television section."
+  },
+  {
+    user:"Margaret H.", initial:"M", color:"#9b7653", joined:"May 2004",
+    date:"15 Dec 2004, 17:42",
+    message:"Please keep the discussion focused on identifying the programme. If anyone has a magazine, leaflet or television listing mentioning it, that would be useful."
+  },
+  {
+    user:"David C.", initial:"D", color:"#8a725f", joined:"Nov 2004",
+    date:"15 Dec 2004, 19:03",
+    message:"I found an old notebook where I wrote down names of cartoons I watched. Liron's Friends is not in it, but I may have missed a few."
+  },
+  {
+    user:"Daniel B.", initial:"D", color:"#527d9c", joined:"Oct 2004",
+    date:"16 Dec 2004, 08:31",
+    message:"I looked at the picture again this morning. I think the museum entrance I drew had a similar shape. The colours are difficult to remember."
+  },
+  {
+    user:"Helen P.", initial:"H", color:"#987b9b", joined:"Oct 2004",
+    date:"16 Dec 2004, 09:18",
+    message:"My cousin used to collect television merchandise. I have sent her a message asking whether she remembers anything about this show."
+  },
+  {
+    user:"Peter W.", initial:"P", color:"#648b65", joined:"Jun 2004",
+    date:"16 Dec 2004, 10:47",
+    message:"Does the museum appear in every episode, or is it just one of the places in the show? That might help narrow it down."
+  },
+  {
+    user:"Noah K.", initial:"N", color:"#426d9b", joined:"Dec 2004",
+    date:"16 Dec 2004, 12:22",
+    message:"From what I remember, the museum was a very important part of it. There were different areas inside, and the characters seemed to belong to those areas."
+  },
+  {
+    user:"Elaine R.", initial:"E", color:"#a16c80", joined:"Aug 2004",
+    date:"16 Dec 2004, 14:09",
+    message:"That is an unusual setting for a children's programme. I wonder whether the museum was meant to be a real place or something fictional."
+  },
+  {
+    user:"Susan M.", initial:"S", color:"#568d8c", joined:"Jul 2004",
+    date:"16 Dec 2004, 16:50",
+    message:"I asked my brother again. He remembers a cartoon with a large building and several colourful characters, but he is not sure whether it was called Liron's Friends."
+  },
+  {
+    user:"Daniel B.", initial:"D", color:"#527d9c", joined:"Oct 2004",
+    date:"16 Dec 2004, 18:33",
+    message:"I am starting to think this is the programme I was looking for. The building in my drawing had a similar entrance, at least from what I can remember."
+  },
+  {
+    user:"Robert K.", initial:"R", color:"#7776a5", joined:"Sep 2004",
+    date:"17 Dec 2004, 08:55",
+    message:"I checked another television guide today. There are a few missing pages in the copy I have, unfortunately. I will keep looking."
+  },
+  {
+    user:"Margaret H.", initial:"M", color:"#9b7653", joined:"May 2004",
+    date:"17 Dec 2004, 10:12",
+    message:"It would be helpful if we could establish where the programme originally aired. Does anyone remember the channel logo or the time of day?"
+  },
+  {
+    user:"Noah K.", initial:"N", color:"#426d9b", joined:"Dec 2004",
+    date:"17 Dec 2004, 12:41",
+    message:"I cannot remember the channel, sorry. I mostly remember the museum itself and the characters that were shown around it."
+  },
+  {
+    user:"David C.", initial:"D", color:"#8a725f", joined:"Nov 2004",
+    date:"17 Dec 2004, 15:20",
+    message:"Could the museum have had a name of its own? Sometimes the location in a programme is remembered more clearly than the title."
+  },
+  {
+    user:"Peter W.", initial:"P", color:"#648b65", joined:"Jun 2004",
+    date:"17 Dec 2004, 17:06",
+    message:"I agree with David. Perhaps the museum had a sign above the entrance. Daniel, did your drawing include any writing?"
+  },
+  {
+    user:"Daniel B.", initial:"D", color:"#527d9c", joined:"Oct 2004",
+    date:"18 Dec 2004, 09:14",
+    message:"There might have been writing above the door, but the drawing is too faint to make it out. I will see if I can find a better copy."
+  },
+  {
+    user:"Helen P.", initial:"H", color:"#987b9b", joined:"Oct 2004",
+    date:"18 Dec 2004, 11:32",
+    message:"My cousin replied. She thinks she remembers the title, but she does not have any recordings or magazines from that period anymore."
+  },
+  {
+    user:"Elaine R.", initial:"E", color:"#a16c80", joined:"Aug 2004",
+    date:"18 Dec 2004, 13:48",
+    message:"It is interesting that several people remember the museum but cannot remember the programme clearly. Perhaps it was only on for a short time."
+  },
+  {
+    user:"Noah K.", initial:"N", color:"#426d9b", joined:"Dec 2004",
+    date:"18 Dec 2004, 16:05",
+    message:"I have been looking through the files again. I found a few more pictures, but I am not sure whether they would be useful for identifying the show."
+  },
+  {
+    user:"Susan M.", initial:"S", color:"#568d8c", joined:"Jul 2004",
+    date:"19 Dec 2004, 09:27",
+    message:"If you find anything that shows the museum building, I would be interested to see it. The setting is the part I remember most."
+  },
+  {
+    user:"Robert K.", initial:"R", color:"#7776a5", joined:"Sep 2004",
+    date:"19 Dec 2004, 11:43",
+    message:"I found a note in an old newspaper clipping about a children's programme with a museum setting. I cannot confirm that it is the same one yet."
+  },
+  {
+    user:"Margaret H.", initial:"M", color:"#9b7653", joined:"May 2004",
+    date:"19 Dec 2004, 14:16",
+    message:"That sounds promising, Robert. Could you check the date and the name of the programme? Please share the details when you have them."
+  },
+  {
+    user:"Peter W.", initial:"P", color:"#648b65", joined:"Jun 2004",
+    date:"19 Dec 2004, 17:29",
+    message:"I have asked around at home as well. Nobody recognizes the title immediately, but one person remembers seeing a character that looked rather like the one in Noah's picture."
+  },
+  {
+    user:"Daniel B.", initial:"D", color:"#527d9c", joined:"Oct 2004",
+    date:"20 Dec 2004, 10:08",
+    message:"I think we are getting closer. I never expected so many people to have some memory of this programme. Thank you for helping me look."
+  },
+  {
+    user:"Noah K.", initial:"N", color:"#426d9b", joined:"Dec 2004",
+    date:"20 Dec 2004, 18:42",
+    message:"I will see what else I can find about the Museum. There may be more pictures in the same folder. I will post again if I come across anything useful."
+  }
+];
+
+const additionalPostsContainer = document.getElementById("additional-posts");
+
+additionalPosts.forEach((post, index) => {
+  const postNumber = index + 14;
+
+  const article = document.createElement("article");
+  article.className = "post";
+
+  article.innerHTML = `
+    <div class="post-user">
+      <div class="avatar" style="background:${post.color}">${post.initial}</div>
+      <div class="username">${post.user}</div>
+      <div class="user-rank">Member<br>Joined: ${post.joined}</div>
+    </div>
+    <div class="post-content">
+      <div class="post-top">
+        Posted: ${post.date} &nbsp; | &nbsp; Post #${postNumber}
+      </div>
+      <div class="post-message">${post.message}</div>
+      <div class="post-bottom">${post.user}</div>
+    </div>
+  `;
+
+  additionalPostsContainer.appendChild(article);
+});
+
 const isOldMuseum = window.location.search === "?=Old-Museum";
 
 const boardView = document.getElementById("board-view");
@@ -947,12 +1074,10 @@ const threadView = document.getElementById("thread-view");
 if (isOldMuseum) {
   boardView.classList.add("hidden");
   threadView.classList.remove("hidden");
-
   document.title = "Old Museum For a Animated Show - SunnySide Research Network";
 } else {
   boardView.classList.remove("hidden");
   threadView.classList.add("hidden");
-
   document.title = "Childhood Memories - SunnySide Research Network";
 }
 </script>
