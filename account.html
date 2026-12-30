@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06152F">
+<title>My Account | Wolfy's Posts</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #06152F;
+    --panel: rgba(9,29,65,.94);
+    --blue: #2475E8;
+    --bright: #48A5FF;
+    --text: #F1F6FF;
+    --muted: #9DB2D1;
+    --border: rgba(100,160,255,.18);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(36,117,232,.22), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(72,165,255,.12), transparent 35%),
+        radial-gradient(rgba(120,170,255,.08) 1px, transparent 1px),
+        var(--bg);
+    background-size: auto, auto, 22px 22px, auto;
+}
+
+.page {
+    width: min(480px, calc(100% - 28px));
+    margin: 45px auto;
+}
+
+.header, .panel {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.header {
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.header-title {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.header-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.panel { padding: 25px; }
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.info {
+    padding: 14px;
+    margin-top: 12px;
+    background: rgba(6,21,47,.8);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.info-label {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.info-value {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    border: 1px solid var(--bright);
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #398BFF;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+#message {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width:600px) {
+    .page { margin: 25px auto; }
+    .panel { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+    <header class="header">
+        <div class="header-title">Wolfy's Posts</div>
+        <div class="header-subtitle">Your little corner of the internet.</div>
+    </header>
+
+    <section class="panel">
+        <h2>My Account</h2>
+        <div class="description">
+            Welcome to your account! Here's your account information.
+        </div>
+
+        <div class="info">
+            <div class="info-label">DISPLAY NAME</div>
+            <div class="info-value" id="displayName">Loading...</div>
+        </div>
+
+        <div class="info">
+            <div class="info-label">EMAIL ADDRESS</div>
+            <div class="info-value" id="email">Loading...</div>
+        </div>
+
+        <div class="info">
+            <div class="info-label">ACCOUNT ID</div>
+            <div class="info-value" id="userId">Loading...</div>
+        </div>
+
+        <p id="message">Loading your account...</p>
+
+        <button id="logoutButton" type="button">Sign Out</button>
+    </section>
+
+    <div class="footer">
+        Made by Wolfy ✦
+        <br>
+        <a href="index.html" style="color:var(--bright)">← Back to homepage</a>
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const message = document.getElementById("message");
+const logoutButton = document.getElementById("logoutButton");
+
+async function loadAccount() {
+    const { data: { user }, error: authError } =
+        await window.supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const displayName =
+        user.user_metadata?.display_name || "User";
+
+    document.getElementById("displayName").textContent = displayName;
+    document.getElementById("email").textContent = user.email || "Unavailable";
+    document.getElementById("userId").textContent = user.id;
+
+    const { error: profileError } =
+        await window.supabaseClient
+            .from("profiles")
+            .upsert({
+                id: user.id,
+                display_name: displayName,
+                updated_at: new Date().toISOString()
+            });
+
+    if (profileError) {
+        message.textContent = "Profile loaded, but saving failed: " + profileError.message;
+    } else {
+        message.textContent = "You're signed in. Your profile is saved!";
+    }
+}
+
+logoutButton.addEventListener("click", async () => {
+    logoutButton.disabled = true;
+    message.textContent = "Signing out...";
+
+    const { error } = await window.supabaseClient.auth.signOut();
+
+    if (error) {
+        message.textContent = error.message;
+        logoutButton.disabled = false;
+        return;
+    }
+
+    window.location.href = "login.html";
+});
+
+loadAccount();
+</script>
+
+</body>
+</html>
