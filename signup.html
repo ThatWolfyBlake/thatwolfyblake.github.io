@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06152F">
+<title>Sign Up | Wolfy's Posts</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #06152F;
+    --panel: rgba(9,29,65,.94);
+    --blue: #2475E8;
+    --bright: #48A5FF;
+    --text: #F1F6FF;
+    --muted: #9DB2D1;
+    --border: rgba(100,160,255,.18);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(36,117,232,.22), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(72,165,255,.12), transparent 35%),
+        radial-gradient(rgba(120,170,255,.08) 1px, transparent 1px),
+        var(--bg);
+    background-size: auto, auto, 22px 22px, auto;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.page {
+    width: min(480px, calc(100% - 28px));
+    margin: 45px auto;
+}
+
+.header, .signup-panel {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.header {
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.header-title {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.header-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.signup-panel { padding: 25px; }
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #06152F;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--bright);
+    box-shadow: 0 0 0 3px rgba(72,165,255,.12);
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    border: 1px solid var(--bright);
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #398BFF;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+#message {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.bottom {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.bottom a {
+    color: var(--bright);
+    font-weight: 700;
+}
+
+.footer {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width:600px) {
+    .page { margin: 25px auto; }
+    .signup-panel { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+    <header class="header">
+        <div class="header-title">Wolfy's Posts</div>
+        <div class="header-subtitle">Your little corner of the internet.</div>
+    </header>
+
+    <section class="signup-panel">
+        <h2>Create an account</h2>
+        <div class="description">
+            Join Wolfy's Posts and create your own account!
+        </div>
+
+        <form id="signupForm">
+            <label for="displayName">Display name</label>
+            <input id="displayName" type="text"
+                placeholder="What should we call you?" maxlength="40" required>
+
+            <label for="email">Email address</label>
+            <input id="email" type="email"
+                placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password"
+                placeholder="At least 8 characters" minlength="8" required>
+
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" type="password"
+                placeholder="Enter your password again" minlength="8" required>
+
+            <button id="signupButton" type="submit">Create Account</button>
+        </form>
+
+        <p id="message"></p>
+
+        <div class="bottom">
+            Already have an account?
+            <a href="login.html">Log in</a>
+            <br>
+            <a href="index.html">← Back to homepage</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        Made by Wolfy ✦
+    </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const form = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const button = document.getElementById("signupButton");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const displayName = document.getElementById("displayName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        message.textContent = "Your passwords don't match!";
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Creating your account...";
+
+    const { data, error } = await window.supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+            data: { display_name: displayName },
+            emailRedirectTo: window.location.origin + "/account.html"
+        }
+    });
+
+    button.disabled = false;
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = data.session
+        ? "Account created! Redirecting..."
+        : "Account created! Check your email to confirm your account.";
+
+    if (data.session) {
+        setTimeout(() => {
+            window.location.href = "account.html";
+        }, 1200);
+    }
+});
+</script>
+
+</body>
+</html>
