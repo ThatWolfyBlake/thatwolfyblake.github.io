@@ -4255,5 +4255,417 @@ const plainPage=page;page=function(){plainPage();beginnerHelp()};
 initScreen();
 onhashchange=page;page();tab('blocks');
 </script>
+<!-- ================= Blocksmith cloud saving (Supabase) ================= -->
+<style>
+#cloudOpen{border-color:var(--accent)}
+#cloudStatus{font-size:13px;opacity:.85;max-width:230px}
+#cloudDialog{width:min(640px,94vw);max-height:90vh;overflow:auto}
+#cloudDialog h3,#themeCloud h3{margin:16px 0 6px}
+.cloudRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
+.cloudRow>span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.cloudRow small{display:block;opacity:.7}
+.cloudRow button{padding:3px 10px;font-size:13px}
+#cloudMsg,#themeMsg{min-height:1.4em;font-weight:500}
+#cloudDialog input{font:inherit;max-width:100%}
+</style>
+<dialog id="cloudDialog" aria-labelledby="cloudTitle">
+<div class="settingsHead"><h2 id="cloudTitle">My cloud</h2><button id="cloudClose">Done</button></div>
+<p id="cloudMsg" role="status" aria-live="polite"></p>
+<div id="cloudSignedOut"><p>Sign in to save designs, files and themes to your account. You can still build without signing in; your work stays in this browser only.</p><p><a href="../login.html">Log in</a> or <a href="../signup.html">create an account</a>, then come back to Blocksmith.</p></div>
+<div id="cloudSignedIn" hidden>
+<p id="cloudWho"></p>
+<div class="bar"><button data-cloud="save">Save</button><button data-cloud="saveAs">Save as new</button><button data-cloud="new">New blank design</button><button data-cloud="refresh">Refresh lists</button><button data-cloud="overwrite" hidden>Overwrite cloud copy</button></div>
+<h3>My designs</h3><div id="cloudDesigns"></div>
+<h3>My files</h3>
+<div class="bar"><label>Folder <input id="cloudFolder" maxlength="100" placeholder="optional"></label><label>Upload (50 MB max each) <input id="cloudUpload" type="file" multiple></label></div>
+<div id="cloudFiles"></div>
+</div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js"></script>
+<script>
+(function blocksmithCloud(){
+const BUCKET='blocksmith-files',MAX_FILE=50*1024*1024;
+const OWNER_KEY='blocksmith-cloud-owner',draftKey=uid=>'blocksmith-cloud-draft-'+uid;
+const client=window.supabaseClient;
+const cloud={user:null,ready:false,current:null,savedHash:null,conflict:false,pendingId:null,retryAt:0,lastSeen:null,session:0,designs:[],files:[],themes:[],queue:Promise.resolve()};
+
+// ---------- small helpers ----------
+const make=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const stable=o=>Array.isArray(o)?'['+o.map(v=>stable(v===undefined?null:v))+']':o&&typeof o=='object'?'{'+Object.keys(o).filter(k=>o[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stable(o[k]))+'}':JSON.stringify(o);
+const hashOf=text=>{let a=0x811c9dc5,b=0;for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,31)+c|0}return text.length+':'+(a>>>0)+':'+(b>>>0)};
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+const now=()=>new Date().toISOString();
+const when=s=>s?new Date(s).toLocaleString():'';
+const readLocal=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const writeLocal=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const askName=(label,value='')=>{const v=prompt(label,value);return v==null?null:v.trim().slice(0,100)||null};
+function say(text){$('#cloudMsg').textContent=text;$('#themeMsg').textContent=text}
+function friendly(e){return /fetch|network/i.test(e?.message||'')?'Could not reach the server. Check your connection.':e?.message||'Something went wrong.'}
+async function must(request){const{data,error}=await request;if(error)throw error;return data}
+const mine=(table,columns)=>client.from(table).select(columns).eq('user_id',cloud.user.id);
+async function fetchAll(table,columns){
+ const out=[];
+ for(let from=0;;from+=500){const rows=await must(mine(table,columns).order('updated_at',{ascending:false}).range(from,from+499));out.push(...rows);if(rows.length<500)return out}
+}
+// Every cloud operation runs one at a time, so saves can't overlap or duplicate.
+function run(label,task){
+ const session=cloud.session;
+ const next=cloud.queue.then(async()=>{
+  if(session!==cloud.session)return;
+  if(label){say(label+'…');$('#cloudDialog').setAttribute('aria-busy','true')}
+  setButtons(true);
+  try{return await task(()=>session!==cloud.session)}
+  catch(e){console.warn('Blocksmith cloud:',e);if(session===cloud.session){say(friendly(e));cloud.retryAt=Date.now()+15000}}
+  finally{setButtons(false);$('#cloudDialog').removeAttribute('aria-busy');status()}
+ });
+ cloud.queue=next;return next;
+}
+function setButtons(busy){document.querySelectorAll('#cloudSignedIn button,#cloudUpload,#themeCloud button').forEach(b=>b.disabled=busy)}
+
+// ---------- workspace <-> design_data ----------
+function snapshot(){
+ if(store.scripts?.[store.cur])store.scripts[store.cur].b=store.luau;
+ const used=[...new Set(usedFonts(store.html))].filter(f=>fonts[f]);
+ return clone({format:'blocksmith-design',version:1,mode,nid,store,fonts:Object.fromEntries(used.map(f=>[f,fonts[f]])),assetLibrary:library,screenSize});
+}
+// The open page (HTML or Luau) is remembered but switching it isn't an "edit".
+const signature=data=>hashOf(stable({...data,mode:undefined}));
+const isDirty=()=>signature(snapshot())!==cloud.savedHash;
+let pristineBillboard;
+function isEmpty(){
+ const p=Object.values(store.promptConfigs||{}),b=Object.values(store.billboardProfiles||{});
+ return !store.html.length&&!store.luau.length&&!(store.scripts||[]).some(s=>s.b.length)
+  &&p.length<=1&&(!p[0]||stable(p[0])===stable(promptDefaults))&&b.length<=1&&(!b[0]||stable(b[0])===pristineBillboard);
+}
+function cleanNodes(list,m){
+ return (Array.isArray(list)?list:[]).filter(n=>n&&DEFS[m][n.t]).map(n=>({...n,a:Array.isArray(n.a)?n.a:[...DEFS[m][n.t][2]],k:cleanNodes(n.k,m)}));
+}
+function applyDesign(data){
+ if(data!==null&&(typeof data!='object'||!data.store))throw Error('This design is not in a Blocksmith format.');
+ const next=clone(data?.store||{});
+ for(const k of Object.keys(store))delete store[k];
+ Object.assign(store,next);
+ store.html=cleanNodes(store.html,'html');store.luau=cleanNodes(store.luau,'luau');
+ if(!Array.isArray(store.scripts)||!store.scripts.length){store.scripts=[{name:'Main',kind:'Script',b:store.luau}];store.cur=0}
+ else store.scripts=store.scripts.map(s=>({...s,b:cleanNodes(s.b,'luau')}));
+ if(!store.scripts[store.cur])store.cur=0;
+ store.luau=store.scripts[store.cur].b;
+ store.promptConfigs||={default:{...promptDefaults}};
+ for(const id of Object.keys(store.promptConfigs))store.promptConfigs[id]={...promptDefaults,...store.promptConfigs[id]};
+ if(!store.promptConfigs[store.promptCurrent])store.promptCurrent=Object.keys(store.promptConfigs)[0]||'default';
+ store.billboardProfiles||={};ensureBillboardDesign();
+ let max=0;const scan=l=>l.forEach(n=>{max=Math.max(max,+n.id||0);scan(n.k)});
+ [store.html,...store.scripts.map(s=>s.b)].forEach(scan);
+ nid=Math.max(+data?.nid||1,max+1);
+ if(data?.fonts){Object.assign(fonts,data.fonts);writeLocal('blocksmith-fonts',fonts)}
+ if(Array.isArray(data?.assetLibrary)){library=[...new Set([...library,...data.assetLibrary.filter(x=>/^[0-9]+$/.test(x))])];storeLibrary();updateLibrary()}
+ if(data?.screenSize?.w&&data.screenSize.h){screenSize={w:+data.screenSize.w,h:+data.screenSize.h};writeLocal('blocksmith-screen',screenSize);$('#screenWidth').value=screenSize.w;$('#screenHeight').value=screenSize.h}
+ sel=null;pendingStack=false;visualId=null;lastField=null;canvasX=canvasY=0;paintCanvas();
+ const wanted=data?.mode=='luau'?'#luau':data?.mode=='html'?'#html':location.hash;
+ if(wanted!==location.hash)history.replaceState(null,'',wanted);
+ tab('blocks');page();renderPromptProfiles();renderPromptFields();updatePromptPreview();refreshPromptCode();
+ writeLocal('blocksmith',{store,nid});
+}
+function forgetCurrent(){cloud.current=null;cloud.savedHash=null;cloud.conflict=false;cloud.pendingId=null}
+function setCurrent(row,hash){cloud.current={id:row.id,name:row.name,updatedAt:row.updated_at};cloud.savedHash=hash;cloud.conflict=false;cloud.pendingId=null}
+// Unsaved work is kept per account, so closing the tab or signing out never loses it.
+function persistDraft(){
+ if(!cloud.user||!cloud.ready)return true;
+ const data=snapshot(),dirty=signature(data)!==cloud.savedHash&&!(isEmpty()&&!cloud.current);
+ writeLocal(OWNER_KEY,cloud.user.id);
+ return writeLocal(draftKey(cloud.user.id),{current:cloud.current,hash:cloud.savedHash,data:dirty?data:null})||!dirty;
+}
+
+// ---------- designs ----------
+async function loadDesignList(stale){const rows=await fetchAll('blocksmith_designs','id,name,created_at,updated_at');if(!stale()){cloud.designs=rows;renderDesignList()}}
+async function writeDesign(stale,{asNew=false,overwrite=false,name}={}){
+ const data=snapshot(),hash=signature(data),uid=cloud.user.id;
+ let row;
+ if(asNew||!cloud.current){
+  cloud.pendingId||=uuid(); // reused if a failed request is retried
+  const record={id:cloud.pendingId,user_id:uid,name:name||'My design',design_data:data,updated_at:now()};
+  let result=await client.from('blocksmith_designs').insert(record).select('id,name,updated_at').single();
+  if(result.error?.code=='23505')result=await client.from('blocksmith_designs').update(record).eq('id',record.id).eq('user_id',uid).select('id,name,updated_at').single();
+  if(result.error)throw result.error;
+  row=result.data;
+ }else{
+  let q=client.from('blocksmith_designs').update({design_data:data,updated_at:now()}).eq('id',cloud.current.id).eq('user_id',uid);
+  if(!overwrite)q=q.eq('updated_at',cloud.current.updatedAt); // refuse to overwrite a newer copy
+  row=(await must(q.select('id,name,updated_at')))[0];
+  if(!row){
+   const exists=await must(mine('blocksmith_designs','id').eq('id',cloud.current.id));
+   if(stale())return false;
+   if(!exists.length){forgetCurrent();say('This design was deleted somewhere else. Your work is still here; press Save to keep it.')}
+   else{cloud.conflict=true;say('This design was changed in another tab or device. Use "Save as new", open the cloud copy, or "Overwrite cloud copy".')}
+   return false;
+  }
+ }
+ if(stale())return false;
+ setCurrent(row,hash);cloud.retryAt=0;persistDraft();
+ say('Saved "'+row.name+'".');await loadDesignList(stale);return true;
+}
+function save(options={}){
+ if(!requireUser())return;
+ if(options.asNew||!cloud.current){
+  const name=askName('Name this design:',cloud.current?cloud.current.name+' copy':'My design');
+  if(!name)return;options={...options,name,asNew:true};cloud.pendingId=null;
+ }else if(!options.overwrite&&!isDirty())return say('Everything is already saved.');
+ return run('Saving',stale=>writeDesign(stale,options));
+}
+// Returns true when it is safe to replace what's on screen.
+async function safeToLeave(stale){
+ if((isEmpty()&&!cloud.current)||!isDirty())return true;
+ if(cloud.current&&!cloud.conflict&&appSettings.autosave){
+  try{if(await writeDesign(stale))return true}catch(e){console.warn(e)}
+ }
+ return confirm('The work on screen is not saved to your account. Discard it and continue?');
+}
+async function loadDesign(stale,id){
+ const before=signature(snapshot());
+ const row=(await must(mine('blocksmith_designs','id,name,design_data,updated_at').eq('id',id)))[0];
+ if(stale())return;
+ if(!row)throw Error('That design no longer exists.');
+ if(signature(snapshot())!==before)return say('You edited while it was loading, so nothing was replaced. Try again.');
+ applyDesign(row.design_data);setCurrent(row,signature(snapshot()));persistDraft();say('Opened "'+row.name+'".');
+}
+const openDesign=id=>run('Opening',async stale=>{if(await safeToLeave(stale)){await loadDesign(stale,id);renderDesignList()}else say('')});
+const newDesign=()=>run('',async stale=>{if(!await safeToLeave(stale))return;applyDesign(null);forgetCurrent();persistDraft();renderDesignList();say('New blank design. Press Save to name it.')});
+function renameDesign(row){
+ const name=askName('New name:',row.name);if(!name||name===row.name)return;
+ run('Renaming',async stale=>{
+  const isCurrent=cloud.current?.id===row.id;
+  let q=client.from('blocksmith_designs').update({name,updated_at:now()}).eq('id',row.id).eq('user_id',cloud.user.id);
+  if(isCurrent)q=q.eq('updated_at',cloud.current.updatedAt);
+  const saved=(await must(q.select('id,updated_at')))[0];
+  if(!saved)throw Error('Not renamed: it changed or was deleted elsewhere. Refresh the lists.');
+  if(isCurrent){cloud.current={id:row.id,name,updatedAt:saved.updated_at};persistDraft()}
+  say('Renamed.');await loadDesignList(stale);
+ });
+}
+function deleteDesign(row){
+ if(!confirm('Delete "'+row.name+'" from your account? This cannot be undone.'))return;
+ run('Deleting',async stale=>{
+  const gone=await must(client.from('blocksmith_designs').delete().eq('id',row.id).eq('user_id',cloud.user.id).select('id'));
+  if(!gone.length)throw Error('Nothing was deleted. Refresh the lists.');
+  if(cloud.current?.id===row.id){forgetCurrent();persistDraft();say('Deleted. A copy is still on screen.')}else say('Deleted.');
+  await loadDesignList(stale);
+ });
+}
+
+// ---------- files ----------
+async function loadFileList(stale){const rows=await fetchAll('blocksmith_files','*');if(!stale()){cloud.files=rows;renderFileList()}}
+const storageName=name=>name.normalize('NFKD').replace(/[^\w.\- ]+/g,'_').replace(/^\.+/,'_').slice(-120)||'file';
+function uploadFiles(list,folder){
+ if(!requireUser()||!list.length)return;
+ run('Uploading',async stale=>{
+  const problems=[];let done=0;
+  for(const file of list){
+   if(stale())return;
+   if(file.size>MAX_FILE){problems.push(file.name+' is over 50 MB');continue}
+   say('Uploading '+file.name+'…');
+   const id=uuid(),path=cloud.user.id+'/'+id+'/'+storageName(file.name),type=file.type||'application/octet-stream';
+   try{
+    await must(client.storage.from(BUCKET).upload(path,file,{contentType:type,upsert:false}));
+    const{error}=await client.from('blocksmith_files').insert({id,user_id:cloud.user.id,name:file.name,folder:folder.trim(),mime_type:type,size_bytes:file.size,storage_path:path,metadata:{last_modified:file.lastModified}});
+    if(error){await client.storage.from(BUCKET).remove([path]);throw error} // no orphaned uploads
+    done++;
+   }catch(e){problems.push(file.name+': '+friendly(e))}
+  }
+  await loadFileList(stale);
+  say('Uploaded '+done+' file'+(done==1?'':'s')+'.'+(problems.length?' Problems: '+problems.join('; '):''));
+ });
+}
+const downloadFile=row=>run('Downloading',async()=>{
+ const blob=await must(client.storage.from(BUCKET).download(row.storage_path));
+ const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download=row.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ say('Downloaded '+row.name+'.');
+});
+function changeFile(row,field){
+ const value=field=='name'?askName('New file name:',row.name):prompt('Folder (leave empty for none):',row.folder||'')?.trim().slice(0,100);
+ if(value==null||value===row[field])return;
+ run('Updating',async stale=>{
+  const saved=await must(client.from('blocksmith_files').update({[field]:value,updated_at:now()}).eq('id',row.id).eq('user_id',cloud.user.id).select('id'));
+  if(!saved.length)throw Error('That file no longer exists.');
+  say('Updated.');await loadFileList(stale);
+ });
+}
+function deleteFile(row){
+ if(!confirm('Delete the file "'+row.name+'"? This cannot be undone.'))return;
+ run('Deleting',async stale=>{
+  const bucket=client.storage.from(BUCKET);
+  const removed=await must(bucket.remove([row.storage_path]));
+  if(!removed?.length){ // nothing removed: make sure the object really is gone before dropping its record
+   const cut=row.storage_path.lastIndexOf('/');
+   const left=await must(bucket.list(row.storage_path.slice(0,cut)));
+   if(left.some(o=>o.name===row.storage_path.slice(cut+1)))throw Error('Storage refused to delete this file.');
+  }
+  await must(client.from('blocksmith_files').delete().eq('id',row.id).eq('user_id',cloud.user.id));
+  say('Deleted.');await loadFileList(stale);
+ });
+}
+
+// ---------- themes ----------
+const THEME_KEYS=['theme','scale','contrast','motion','grid','snap','help','autosave'];
+const themeData=()=>({...Object.fromEntries(THEME_KEYS.map(k=>[k,appSettings[k]])),custom:currentTheme().slice(1)});
+function applyTheme(row){
+ const t=row.theme_data||{},next={...appSettings};
+ for(const k of THEME_KEYS)if(typeof t[k]==typeof defaultSettings[k])next[k]=t[k];
+ next.scale=Math.max(90,Math.min(150,next.scale));
+ if(Array.isArray(t.custom)&&t.custom.length==4&&t.custom.every(c=>/^#[0-9a-f]{6}$/i.test(c))){next.custom=t.custom;if(!themes.some(x=>x[0]==next.theme))next.theme='Custom'}
+ appSettings=next;applySettings();settingsUI();
+}
+async function loadThemeList(stale){const rows=await fetchAll('blocksmith_themes','*');if(!stale()){cloud.themes=rows;renderThemeList()}}
+const editTheme=(id,values)=>must(client.from('blocksmith_themes').update({...values,updated_at:now()}).eq('id',id).eq('user_id',cloud.user.id).select('id'));
+function saveTheme(){
+ if(!requireUser())return;
+ const name=askName('Name this theme:','My theme');if(!name)return;
+ const same=cloud.themes.find(t=>t.name===name);
+ if(same&&!confirm('Replace the saved theme "'+name+'"?'))return;
+ const data=themeData(),id=uuid();
+ run('Saving theme',async stale=>{
+  if(same)await editTheme(same.id,{theme_data:data});
+  else await must(client.from('blocksmith_themes').insert({id,user_id:cloud.user.id,name,theme_data:data,is_default:false}));
+  say('Theme saved.');await loadThemeList(stale);
+ });
+}
+function renameTheme(row){
+ const name=askName('New name:',row.name);if(!name||name===row.name)return;
+ run('Renaming',async stale=>{await editTheme(row.id,{name});say('Renamed.');await loadThemeList(stale)});
+}
+function deleteTheme(row){
+ if(!confirm('Delete the theme "'+row.name+'"?'))return;
+ run('Deleting',async stale=>{await must(client.from('blocksmith_themes').delete().eq('id',row.id).eq('user_id',cloud.user.id));say('Theme deleted.');await loadThemeList(stale)});
+}
+function setDefaultTheme(row){
+ run('Updating default',async stale=>{
+  const old=cloud.themes.filter(t=>t.is_default);
+  await must(client.from('blocksmith_themes').update({is_default:false}).eq('user_id',cloud.user.id).eq('is_default',true));
+  if(!row.is_default)try{await editTheme(row.id,{is_default:true})}
+  catch(e){for(const t of old)await editTheme(t.id,{is_default:true});throw e}
+  if(!row.is_default)applyTheme(row);
+  say(row.is_default?'No default theme now.':'"'+row.name+'" will load when you sign in.');await loadThemeList(stale);
+ });
+}
+
+// ---------- interface ----------
+function rowView(title,detail,actions){
+ const row=make('div');row.className='cloudRow';
+ const text=make('span');text.append(make('b',title),make('small',detail));row.append(text);
+ for(const[label,fn]of actions){const b=make('button',label);b.type='button';b.onclick=fn;row.append(b)}
+ return row;
+}
+const fill=(host,rows,empty)=>$(host).replaceChildren(...(rows.length?rows:[make('p',empty)]));
+function renderDesignList(){
+ fill('#cloudDesigns',cloud.designs.map(d=>rowView(d.name+(cloud.current?.id===d.id?' (open)':''),'Saved '+when(d.updated_at),[['Open',()=>openDesign(d.id)],['Rename',()=>renameDesign(d)],['Delete',()=>deleteDesign(d)]])),'No saved designs yet.');
+}
+function renderFileList(){
+ const rows=[...cloud.files].sort((a,b)=>(a.folder||'').localeCompare(b.folder||'')||a.name.localeCompare(b.name));
+ const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+ fill('#cloudFiles',rows.map(f=>rowView((f.folder?f.folder+' / ':'')+f.name,size(+f.size_bytes||0)+' · '+when(f.updated_at),[['Download',()=>downloadFile(f)],['Rename',()=>changeFile(f,'name')],['Move',()=>changeFile(f,'folder')],['Delete',()=>deleteFile(f)]])),'No files yet.');
+}
+function renderThemeList(){
+ fill('#cloudThemes',cloud.themes.map(t=>rowView(t.name+(t.is_default?' ★ default':''),'Saved '+when(t.updated_at),[['Load',()=>{applyTheme(t);say('Theme loaded.')}],[t.is_default?'Remove default':'Make default',()=>setDefaultTheme(t)],['Rename',()=>renameTheme(t)],['Delete',()=>deleteTheme(t)]])),'No saved themes yet.');
+}
+function status(){
+ let text='Sign in to save online';
+ if(!client)text='Cloud saving unavailable';
+ else if(cloud.user){
+  if(!cloud.ready)text='Loading your account…';
+  else if(cloud.conflict)text='⚠ Changed elsewhere';
+  else if(!cloud.current)text=isEmpty()?'Signed in':'Not saved to account';
+  else text=(isDirty()?'Unsaved changes · ':'Saved · ')+cloud.current.name;
+ }
+ $('#cloudStatus').textContent=text;
+ $('#cloudSignedOut').hidden=!!cloud.user;$('#cloudSignedIn').hidden=!cloud.user;
+ $('[data-cloud=overwrite]').hidden=!cloud.conflict;
+ $('#themeSignedOut').hidden=!!cloud.user;$('#themeSignedIn').hidden=!cloud.user;
+}
+function requireUser(){
+ if(cloud.user&&cloud.ready)return true;
+ say(!client?'Cloud saving could not load. Check your connection and reload.':cloud.user?'Still loading your account…':'Please sign in to use cloud saving.');
+ if(!$('#settingsDialog').open&&!$('#cloudDialog').open)$('#cloudDialog').showModal();
+ return false;
+}
+
+// ---------- sign in / sign out ----------
+async function setUser(user){
+ if((user?.id||null)===(cloud.user?.id||null))return status();
+ const owner=readLocal(OWNER_KEY);
+ let foreign=owner&&owner!==user?.id;
+ // Leaving an account: keep its unsaved work, then clear the screen for whoever is next.
+ const kept=cloud.user?persistDraft():true;
+ cloud.session++;cloud.queue=Promise.resolve();
+ cloud.user=user;cloud.ready=false;forgetCurrent();
+ cloud.designs=[];cloud.files=[];cloud.themes=[];renderDesignList();renderFileList();renderThemeList();say('');
+ $('#cloudWho').textContent=user?'Signed in as '+(user.email||'your account'):'';
+ if(foreign&&kept){applyDesign(null);writeLocal(OWNER_KEY,null)}
+ status();
+ if(!user)return;
+ await run('Loading your account',async stale=>{
+  await loadDesignList(stale);
+  if(stale())return;
+  const draft=readLocal(draftKey(user.id)),anonymous=owner!==user.id&&!isEmpty();
+  const row=draft?.current&&cloud.designs.find(d=>d.id===draft.current.id);
+  let note='';
+  if(anonymous){
+   if(draft?.data){ // keep both: store the old draft as its own design
+    await must(client.from('blocksmith_designs').insert({id:uuid(),user_id:user.id,name:'Recovered draft',design_data:draft.data,updated_at:now()}));
+    writeLocal(draftKey(user.id),null);await loadDesignList(stale);
+   }
+   note='The work on screen is not in your account yet. Press Save to keep it.';
+  }else if(draft?.data){
+   applyDesign(draft.data);
+   if(row){cloud.current=draft.current;cloud.savedHash=draft.hash;cloud.conflict=row.updated_at!==draft.current.updatedAt}
+   note=cloud.conflict?'Your unsaved work was restored, but the cloud copy is newer. Choose "Save as new" or "Overwrite cloud copy".':'Your unsaved work was restored.';
+  }else if(isEmpty()||owner===user.id){
+   const id=row?.id||cloud.designs[0]?.id;
+   if(id)await loadDesign(stale,id);
+  }
+  if(stale())return;
+  renderDesignList();if(note)say(note);
+ });
+ if(cloud.user!==user)return;
+ cloud.ready=true;persistDraft();status();
+ run('',loadFileList);
+ run('',async stale=>{await loadThemeList(stale);const t=cloud.themes.find(x=>x.is_default);if(t&&!stale())applyTheme(t)});
+}
+
+// ---------- wiring ----------
+const openButton=make('button','☁ My cloud');openButton.id='cloudOpen';openButton.setAttribute('aria-haspopup','dialog');
+const chip=make('span');chip.id='cloudStatus';chip.setAttribute('role','status');
+$('#settingsOpen').before(chip,openButton);
+openButton.onclick=()=>{status();$('#cloudDialog').showModal()};
+$('#cloudClose').onclick=()=>$('#cloudDialog').close();
+const themeBox=make('div');themeBox.id='themeCloud';
+themeBox.innerHTML='<h3>My saved themes</h3><p id="themeSignedOut">Sign in to save themes to your account.</p><div id="themeSignedIn" hidden><div class="bar"><button type="button" id="themeSave">Save current look</button></div><div id="cloudThemes"></div></div><p id="themeMsg" role="status"></p>';
+$('#settingsOptions').after(themeBox);
+$('#themeSave').onclick=saveTheme;
+const actions={save:()=>save(),saveAs:()=>save({asNew:true}),new:newDesign,
+ overwrite:()=>{if(confirm('Replace the newer cloud copy with what is on screen?'))save({overwrite:true})},
+ refresh:()=>run('Refreshing',async stale=>{await loadDesignList(stale);await loadFileList(stale);await loadThemeList(stale);say('Lists updated.')})};
+document.querySelectorAll('[data-cloud]').forEach(b=>b.onclick=actions[b.dataset.cloud]);
+$('#cloudUpload').onchange=e=>{uploadFiles([...e.target.files],$('#cloudFolder').value);e.target.value=''};
+$('#settingsSave').addEventListener('click',()=>{if(cloud.user)save()});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='s'&&cloud.user){e.preventDefault();save()}});
+
+// remember what an untouched billboard looks like, without changing the workspace
+{const keep=store.billboardProfiles,cur=store.billboardCurrent;store.billboardProfiles={};ensureBillboardDesign();pristineBillboard=stable(Object.values(store.billboardProfiles)[0]);store.billboardProfiles=keep;store.billboardCurrent=cur;ensureBillboardDesign()}
+status();
+if(!client)return;
+client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>setUser(session?.user||null),0)}); // no awaiting inside this callback
+// Autosave: once a design has a name, save it after edits settle.
+setInterval(()=>{
+ if(!cloud.user||!cloud.ready)return;
+ persistDraft();status();
+ const seen=signature(snapshot()),settled=seen===cloud.lastSeen;cloud.lastSeen=seen;
+ if(settled&&appSettings.autosave&&cloud.current&&!cloud.conflict&&seen!==cloud.savedHash&&Date.now()>cloud.retryAt){
+  cloud.retryAt=Date.now()+5000;run('',stale=>writeDesign(stale));
+ }
+},1500);
+addEventListener('pagehide',persistDraft);
+addEventListener('beforeunload',e=>{if(!persistDraft()){e.preventDefault();e.returnValue=''}});
+})();
+</script>
 </body>
 </html>
