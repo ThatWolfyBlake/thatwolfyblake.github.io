@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,6 +16,7 @@ function ico(name,size=24){
 
 <style>
 *{box-sizing:border-box}
+:root{--accent:#176eaa}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#173b52}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
@@ -34,12 +36,12 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 .task-app span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
 #tray{height:37px;padding:0 11px;display:flex;align-items:center;gap:12px;border:1px solid #ffffff80;border-radius:5px;background:#e0f7ff40;font-size:11px;color:#063e5b}
 #clock{text-align:center;min-width:65px;line-height:1.3}
-#start-menu{display:none;position:absolute;z-index:1100;bottom:52px;left:8px;width:365px;height:430px;border:1px solid white;border-radius:9px;background:linear-gradient(135deg,#f5fdfff7,#b7e2f7f0);box-shadow:0 12px 35px #00305266;backdrop-filter:blur(20px);overflow:hidden}
+#start-menu{display:none;position:absolute;z-index:1100;bottom:52px;left:8px;width:365px;height:450px;border:1px solid white;border-radius:9px;background:linear-gradient(135deg,#f5fdfff7,#b7e2f7f0);box-shadow:0 12px 35px #00305266;backdrop-filter:blur(20px);overflow:hidden}
 #start-menu.open{display:flex}
-.start-left{flex:1;padding:15px}
+.start-left{flex:1;padding:15px;overflow:auto}
 .start-right{width:125px;background:#3f92c226;padding:15px 10px}
-.start-title{font-size:19px;font-weight:600;color:#17648f;margin:4px 0 16px}
-.start-link{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:10px 7px;text-align:left;color:#17445f;border-radius:5px;font-size:13px}
+.start-title{font-size:19px;font-weight:600;color:var(--accent);margin:4px 0 16px}
+.start-link{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:8px 7px;text-align:left;color:#17445f;border-radius:5px;font-size:13px}
 .start-link:hover,.start-right button:hover{background:#ffffffa6}
 .start-link img{width:20px;height:20px}
 .start-search{width:100%;padding:8px;border:1px solid #9fc9dd;border-radius:4px;background:white;margin-top:10px}
@@ -50,7 +52,7 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 .window.minimized{display:none}
 .titlebar{height:37px;flex-shrink:0;display:flex;align-items:center;gap:9px;padding:0 7px 0 11px;background:linear-gradient(#fffffff2,#cfeedfc0 50%,#a4d7f0ad);border-bottom:1px solid #67b1d480;cursor:move;user-select:none}
 .titlebar img{width:19px;height:19px}
-.window-title{font-size:13px;font-weight:600;flex:1;color:#174b68}
+.window-title{font-size:13px;font-weight:600;flex:1;color:var(--accent)}
 .win-controls{display:flex;gap:3px}
 .win-controls button{width:29px;height:23px;border:1px solid #4689aa59;border-radius:3px;background:linear-gradient(white,#cde7f4);color:#285a75}
 .win-controls .close:hover{background:linear-gradient(#ffdddd,#e65a5a);color:white}
@@ -111,9 +113,52 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 .chat-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #c9e0eb}
 .chat-compose input{flex:1;min-width:0}
 .chat-empty{margin:auto;text-align:center;color:#7293a4;padding:25px;font-size:13px}
+
+/* Control Panel */
+.settings-layout{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.settings-card{padding:14px;border:1px solid #c8e1ec;border-radius:7px;background:linear-gradient(#fff,#edf8fc);box-shadow:0 2px 6px #397da00b}
+.settings-card h3{margin:0 0 12px;color:var(--accent);font-size:14px}
+.settings-card label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:12px;color:#31586e}
+.settings-card select{max-width:150px;border:1px solid #a9cbdc;border-radius:4px;padding:6px;background:white;color:#244d63}
+.settings-card input[type=color]{width:42px;height:28px;border:1px solid #a9cbdc;background:white;border-radius:4px}
+.settings-card input[type=range]{width:115px}
+.settings-card input[type=checkbox]{accent-color:var(--accent)}
+.settings-preview{height:65px;border:1px solid #b7d7e6;border-radius:5px;background:linear-gradient(135deg,#b9efff,#3a9fd4);margin-top:8px;box-shadow:inset 0 1px 5px #fff}
+.settings-footer{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.settings-note{font-size:11px;color:#7895a4;line-height:1.5}
+
+/* Calculator */
+#calc-wrap{height:100%;display:flex;flex-direction:column;padding:12px;gap:10px}
+#calc-display{width:100%;height:65px;flex-shrink:0;border:1px solid #b7d5e3;border-radius:5px;background:linear-gradient(#fff,#f0f9fc);padding:10px;text-align:right;font-size:27px;color:#24546e;outline:none}
+#calc-expression{height:16px;text-align:right;color:#7895a4;font-size:11px;overflow:hidden}
+#calc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;flex:1}
+.calc-key{border:1px solid #b9d9e7;border-radius:5px;background:linear-gradient(#fff,#e1f2f9);color:#24546e;font-size:15px;box-shadow:0 1px 2px #397da01a}
+.calc-key:hover{background:linear-gradient(#fff,#cceaf7);border-color:#75b6d3}
+.calc-key.operator{background:linear-gradient(#f5fcff,#cde9f5)}
+.calc-key.equals{background:linear-gradient(#c8f1ff,#73c6e9);font-weight:700}
+.calc-key.wide{grid-column:span 2}
+.calc-mode{display:flex;gap:6px}
+.calc-mode button{flex:1}
+.calc-mode button.active{background:linear-gradient(#fff,#bfe7f7);border-color:#7bbbd5}
+
+/* Task Manager */
+#taskmgr-wrap{padding:12px;display:flex;flex-direction:column;gap:10px}
+.taskmgr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.taskmgr-stat{padding:10px;border:1px solid #c7e0eb;border-radius:5px;background:linear-gradient(#fff,#eaf7fc)}
+.taskmgr-stat strong{display:block;font-size:19px;color:var(--accent)}
+.taskmgr-stat span{font-size:10px;color:#7895a4}
+.taskmgr-table{width:100%;border-collapse:collapse;font-size:12px}
+.taskmgr-table th,.taskmgr-table td{padding:9px 7px;border-bottom:1px solid #d5e7ef;text-align:left}
+.taskmgr-table th{background:#eaf5fa;color:#527589;font-weight:600}
+.taskmgr-table tr.selected{background:#d9f0fb}
+.taskmgr-table tbody tr{cursor:pointer}
+.taskmgr-table tbody tr:hover{background:#edf8fc}
+.taskmgr-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.taskmgr-bottom .muted{line-height:1.5}
 #toast{position:absolute;z-index:2000;right:15px;bottom:60px;padding:11px 17px;border:1px solid white;border-radius:6px;background:#ecfafff0;box-shadow:0 12px 35px #0c426447;font-size:12px;color:#24566f;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 #toast.show{opacity:1;transform:translateY(0)}
 #upload-input{display:none}
+#screen-dim{position:fixed;inset:0;z-index:999;background:#000;opacity:0;pointer-events:none}
 #mobile-block{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(145deg,#d8f7ff,#64bce3,#268bbf);color:#174c6a}
 #mobile-block .block-card{max-width:440px;padding:30px;border:1px solid white;border-radius:15px;background:#f5fdffd1;box-shadow:0 15px 40px #17658b55}
 #mobile-block h1{font-size:24px}
@@ -121,7 +166,11 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 #mobile-block img{width:55px;height:55px}
 @media(max-width:850px),(pointer:coarse){
  #mobile-block{display:flex}
- #desktop,#taskbar,#window-layer,#start-menu,#toast{display:none!important}
+ #desktop,#taskbar,#window-layer,#start-menu,#toast,#screen-dim{display:none!important}
+}
+@media(max-width:600px){
+ .settings-layout{grid-template-columns:1fr}
+ .settings-footer{grid-column:1}
 }
 </style>
 </head>
@@ -138,12 +187,15 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 </div>
 
 <div id="desktop">
- <div class="desktop-icons">
+ <div class="desktop-icons" id="desktop-icons">
   <button class="desktop-icon" onclick="openApp('files')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/folder_32_regular.svg"><span>File Browser</span></button>
   <button class="desktop-icon" onclick="openApp('notes')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/notepad_32_regular.svg"><span>Notes</span></button>
   <button class="desktop-icon" onclick="openApp('viewer')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/image_32_regular.svg"><span>File Viewer</span></button>
   <button class="desktop-icon" onclick="openApp('paint')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/paint_brush_32_regular.svg"><span>Paint</span></button>
   <button class="desktop-icon" onclick="openApp('bubble')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/chat_32_regular.svg"><span>BubbleChat</span></button>
+  <button class="desktop-icon" onclick="openApp('control')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/settings_32_regular.svg"><span>Control Panel</span></button>
+  <button class="desktop-icon" onclick="openApp('calculator')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/calculator_32_regular.svg"><span>Calculator</span></button>
+  <button class="desktop-icon" onclick="openApp('taskmgr')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/task_list_square_32_regular.svg"><span>Task Manager</span></button>
   <button class="desktop-icon" onclick="openFolder('Documents')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/document_folder_32_regular.svg"><span>Documents</span></button>
   <button class="desktop-icon" onclick="openFolder('Pictures')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/picture_32_regular.svg"><span>Pictures</span></button>
  </div>
@@ -154,11 +206,14 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 <div id="start-menu">
  <div class="start-left">
   <div class="start-title">SunnySide PC</div>
-  <button class="start-link" onclick="openApp('files')">File Browser</button>
-  <button class="start-link" onclick="openApp('notes')">Notes</button>
-  <button class="start-link" onclick="openApp('viewer')">File Viewer</button>
-  <button class="start-link" onclick="openApp('paint')">Paint</button>
-  <button class="start-link" onclick="openApp('bubble')">BubbleChat</button>
+  <button class="start-link" onclick="openApp('files')">${ico("folder",20)} File Browser</button>
+  <button class="start-link" onclick="openApp('notes')">${ico("notepad",20)} Notes</button>
+  <button class="start-link" onclick="openApp('viewer')">${ico("image",20)} File Viewer</button>
+  <button class="start-link" onclick="openApp('paint')">${ico("paint_brush",20)} Paint</button>
+  <button class="start-link" onclick="openApp('bubble')">${ico("chat",20)} BubbleChat</button>
+  <button class="start-link" onclick="openApp('control')">${ico("settings",20)} Control Panel</button>
+  <button class="start-link" onclick="openApp('calculator')">${ico("calculator",20)} Calculator</button>
+  <button class="start-link" onclick="openApp('taskmgr')">${ico("task_list_square",20)} Task Manager</button>
   <input class="start-search" id="start-search" placeholder="Search files..." onkeydown="if(event.key==='Enter')searchFiles(this.value)">
  </div>
  <div class="start-right">
@@ -168,6 +223,7 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
   <button onclick="openFolder('Music')">Music</button>
   <button onclick="openFolder('Videos')">Videos</button>
   <button onclick="openFolder('Desktop')">Desktop</button>
+  <button onclick="openApp('control')">Settings</button>
   <button onclick="location.reload()">Shut down</button>
  </div>
 </div>
@@ -178,6 +234,7 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
  <div id="tray"><span>◈</span><span>●</span><div id="clock"></div></div>
 </div>
 <div id="toast"></div>
+<div id="screen-dim"></div>
 <input id="upload-input" type="file" multiple>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -191,12 +248,16 @@ const apps={
  files:{title:"File Browser",icon:"folder"},
  viewer:{title:"File Viewer",icon:"image"},
  paint:{title:"Paint",icon:"paint_brush"},
- bubble:{title:"BubbleChat",icon:"chat"}
+ bubble:{title:"BubbleChat",icon:"chat"},
+ control:{title:"Control Panel",icon:"settings"},
+ calculator:{title:"Calculator",icon:"calculator"},
+ taskmgr:{title:"Task Manager",icon:"task_list_square"}
 };
 
 let currentUser=null,fileRecords=[],selectedNote=null,currentFolder="Documents",selectedFile=null;
 let zIndex=20,windowCount=0,viewerURL=null,uploadTargetFolder="Downloads",toastTimer=null;
 let activeChat=null,chatPoll=null,friends=[],chatProfiles={};
+let taskManagerTimer=null,selectedProcess=null,calculatorMode="standard",calcExpression="";
 
 const supa=()=>window.supabaseClient||null;
 
@@ -220,6 +281,53 @@ function updateClock(){
 }
 updateClock();
 setInterval(updateClock,10000);
+
+/* Desktop settings */
+
+const defaultSettings={
+ wallpaper:"aero",
+ accent:"#176eaa",
+ icons:true,
+ sounds:false,
+ brightness:100
+};
+let machineSettings={...defaultSettings};
+
+const wallpapers={
+ aero:"radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-gradient(ellipse at 78% 30%,#ffffffb3,transparent 19%),linear-gradient(145deg,#b9efff,#63c6ed 42%,#3a9fd4 75%,#b5e9f7)",
+ sunset:"radial-gradient(ellipse at 20% 15%,#fff7df,transparent 25%),linear-gradient(145deg,#ffe6bd,#f7a9a9 48%,#b38bd8 100%)",
+ forest:"radial-gradient(ellipse at 20% 15%,#efffe8,transparent 25%),linear-gradient(145deg,#d3f3c9,#76c6a0 48%,#267d83 100%)",
+ purple:"radial-gradient(ellipse at 20% 15%,#fff,transparent 25%),linear-gradient(145deg,#e8d9ff,#a6a1ee 48%,#5a82bb 100%)",
+ ocean:"radial-gradient(ellipse at 20% 15%,#fff,transparent 25%),linear-gradient(145deg,#d4faff,#64b9d9 48%,#28699d 100%)"
+};
+
+function loadMachineSettings(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("sunnyside-pc-settings")||"{}");
+  machineSettings={...defaultSettings,...saved};
+ }catch(e){machineSettings={...defaultSettings}}
+ applyMachineSettings();
+}
+function saveMachineSettings(){
+ localStorage.setItem("sunnyside-pc-settings",JSON.stringify(machineSettings));
+}
+function applyMachineSettings(){
+ document.body.style.background=wallpapers[machineSettings.wallpaper]||wallpapers.aero;
+ document.documentElement.style.setProperty("--accent",machineSettings.accent);
+ $("desktop-icons").style.display=machineSettings.icons?"grid":"none";
+ $("screen-dim").style.opacity=String(1-(machineSettings.brightness/100));
+}
+function systemBeep(){
+ if(!machineSettings.sounds)return;
+ try{
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  const ctx=new AudioContext(),osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.frequency.value=660;gain.gain.value=.035;
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+.055);
+  osc.onended=()=>ctx.close();
+ }catch(e){}
+}
 
 /* Local guest storage */
 
@@ -390,7 +498,17 @@ function createWindow(id){
  });
  makeDraggable(w);
  focusWindow(w);
- ({notes:renderNotesApp,files:renderFilesApp,viewer:renderViewerApp,paint:renderPaintApp,bubble:renderBubbleApp})[id](w);
+ systemBeep();
+ ({
+  notes:renderNotesApp,
+  files:renderFilesApp,
+  viewer:renderViewerApp,
+  paint:renderPaintApp,
+  bubble:renderBubbleApp,
+  control:renderControlPanel,
+  calculator:renderCalculator,
+  taskmgr:renderTaskManager
+ })[id](w);
  const t=document.createElement("button");
  t.className="task-app active";
  t.dataset.app=id;
@@ -408,6 +526,7 @@ function closeWindow(w){
  w.remove();
  document.querySelector(`.task-app[data-app="${id}"]`)?.remove();
  if(id==="bubble"&&chatPoll){clearInterval(chatPoll);chatPoll=null}
+ if(id==="taskmgr"&&taskManagerTimer){clearInterval(taskManagerTimer);taskManagerTimer=null}
 }
 function makeDraggable(w){
  const bar=w.querySelector(".titlebar");
@@ -709,6 +828,303 @@ function renderPaintApp(w){
  },"image/png");
 }
 
+/* Control Panel */
+
+function renderControlPanel(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
+  <div class="toolbar"><span class="muted">Appearance and personalization · System settings</span></div>
+  <div class="settings-layout">
+   <section class="settings-card">
+    <h3>${ico("image",18)} Desktop wallpaper</h3>
+    <label>Background
+     <select id="setting-wallpaper">
+      <option value="aero">Aero blue</option>
+      <option value="sunset">Warm sunset</option>
+      <option value="forest">Forest</option>
+      <option value="purple">Purple sky</option>
+      <option value="ocean">Ocean</option>
+     </select>
+    </label>
+    <div class="settings-preview" id="wallpaper-preview"></div>
+    <p class="settings-note">Choose a background for your SunnySide PC desktop.</p>
+   </section>
+   <section class="settings-card">
+    <h3>${ico("color",18)} Personalization</h3>
+    <label>Accent color <input type="color" id="setting-accent"></label>
+    <label>Show desktop icons <input type="checkbox" id="setting-icons"></label>
+    <p class="settings-note">Your accent color is used on window titles and highlighted interface details.</p>
+   </section>
+   <section class="settings-card">
+    <h3>${ico("brightness-high",18)} Display</h3>
+    <label>Brightness <input type="range" id="setting-brightness" min="35" max="100" value="100"></label>
+    <p class="settings-note" id="brightness-label">100% brightness</p>
+   </section>
+   <section class="settings-card">
+    <h3>${ico("speaker-2",18)} Sounds</h3>
+    <label>Enable interface sounds <input type="checkbox" id="setting-sounds"></label>
+    <p class="settings-note">Plays a small sound when opening an application.</p>
+   </section>
+   <div class="settings-footer">
+    <button class="tool-button" id="settings-reset">Restore defaults</button>
+    <button class="tool-button" id="settings-done">Done</button>
+   </div>
+  </div>`;
+ const wallpaper=c.querySelector("#setting-wallpaper");
+ const accent=c.querySelector("#setting-accent");
+ const icons=c.querySelector("#setting-icons");
+ const sounds=c.querySelector("#setting-sounds");
+ const brightness=c.querySelector("#setting-brightness");
+ const preview=c.querySelector("#wallpaper-preview");
+ function sync(){
+  wallpaper.value=machineSettings.wallpaper;
+  accent.value=machineSettings.accent;
+  icons.checked=machineSettings.icons;
+  sounds.checked=machineSettings.sounds;
+  brightness.value=machineSettings.brightness;
+  preview.style.background=wallpapers[machineSettings.wallpaper];
+  c.querySelector("#brightness-label").textContent=machineSettings.brightness+"% brightness";
+ }
+ wallpaper.onchange=()=>{
+  machineSettings.wallpaper=wallpaper.value;
+  preview.style.background=wallpapers[wallpaper.value];
+  applyMachineSettings();saveMachineSettings();
+ };
+ accent.oninput=()=>{
+  machineSettings.accent=accent.value;
+  applyMachineSettings();saveMachineSettings();
+ };
+ icons.onchange=()=>{
+  machineSettings.icons=icons.checked;
+  applyMachineSettings();saveMachineSettings();
+ };
+ sounds.onchange=()=>{
+  machineSettings.sounds=sounds.checked;
+  saveMachineSettings();
+ };
+ brightness.oninput=()=>{
+  machineSettings.brightness=+brightness.value;
+  c.querySelector("#brightness-label").textContent=brightness.value+"% brightness";
+  applyMachineSettings();saveMachineSettings();
+ };
+ c.querySelector("#settings-reset").onclick=()=>{
+  machineSettings={...defaultSettings};
+  sync();applyMachineSettings();saveMachineSettings();
+  showToast("Settings restored");
+ };
+ c.querySelector("#settings-done").onclick=()=>w.querySelector('[data-action="close"]').click();
+ sync();
+}
+
+/* Calculator */
+
+function tokenizeMath(s){
+ const tokens=[];
+ const re=/\s*(\d+(?:\.\d*)?|\.\d+|sin|cos|tan|sqrt|log|ln|abs|pi|e|[()+\-*/^%])/gy;
+ let pos=0;
+ while(pos<s.length){
+  re.lastIndex=pos;
+  const m=re.exec(s);
+  if(!m)throw new Error("Invalid expression");
+  tokens.push(m[1]);pos=re.lastIndex;
+ }
+ return tokens;
+}
+function calculateMath(source){
+ const tokens=tokenizeMath(source);
+ let i=0;
+ const peek=()=>tokens[i];
+ const take=()=>tokens[i++];
+ function primary(){
+  const t=take();
+  if(t===undefined)throw new Error("Incomplete");
+  if(t==="+"||t==="-"){
+   const n=primary();return t==="-"?-n:n;
+  }
+  if(t==="("){
+   const n=expression();
+   if(take()!==")")throw new Error("Missing )");
+   return n;
+  }
+  if(["sin","cos","tan","sqrt","log","ln","abs"].includes(t)){
+   if(take()!=="(")throw new Error("Function needs parentheses");
+   const v=expression();
+   if(take()!==")")throw new Error("Missing )");
+   const a=(calculatorMode==="standard"||calculatorDegrees)?v*Math.PI/180:v;
+   if(t==="sin")return Math.sin(a);
+   if(t==="cos")return Math.cos(a);
+   if(t==="tan")return Math.tan(a);
+   if(t==="sqrt")return Math.sqrt(v);
+   if(t==="log")return Math.log10(v);
+   if(t==="ln")return Math.log(v);
+   return Math.abs(v);
+  }
+  if(t==="pi")return Math.PI;
+  if(t==="e")return Math.E;
+  const n=Number(t);
+  if(!Number.isFinite(n))throw new Error("Invalid number");
+  return n;
+ }
+ function power(){
+  let n=primary();
+  if(peek()==="^"){take();n=Math.pow(n,power())}
+  while(peek()==="%"){take();n/=100}
+  return n;
+ }
+ function term(){
+  let n=power();
+  while(peek()==="*"||peek()==="/"){
+   const op=take(),v=power();
+   n=op==="*"?n*v:n/v;
+  }
+  return n;
+ }
+ function expression(){
+  let n=term();
+  while(peek()==="+"||peek()==="-"){
+   const op=take(),v=term();
+   n=op==="+"?n+v:n-v;
+  }
+  return n;
+ }
+ const result=expression();
+ if(i!==tokens.length||!Number.isFinite(result))throw new Error("Math error");
+ return result;
+}
+let calculatorDegrees=true;
+function renderCalculator(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
+  <div id="calc-wrap">
+   <div class="calc-mode">
+    <button class="tool-button active" data-mode="standard">Standard</button>
+    <button class="tool-button" data-mode="scientific">Scientific</button>
+   </div>
+   <input id="calc-display" value="0" aria-label="Calculator display">
+   <div id="calc-expression"></div>
+   <div id="calc-keys"></div>
+  </div>`;
+ const display=c.querySelector("#calc-display");
+ const keys=c.querySelector("#calc-keys");
+ const expressionLabel=c.querySelector("#calc-expression");
+ function keySet(){
+  const standard=[
+   ["C","clear"],["⌫","back"],["%","%"],["÷","/"],["×","*"],
+   ["7","7"],["8","8"],["9","9"],["−","-"],["√","sqrt("],
+   ["4","4"],["5","5"],["6","6"],["+","+"],["(","("],
+   ["1","1"],["2","2"],["3","3"],[")",")"],[".","."],
+   ["0","0","wide"],["=","equals","equals"]
+  ];
+  const scientific=[
+   ["sin","sin("],["cos","cos("],["tan","tan("],["π","pi"],["e","e"],
+   ["√","sqrt("],["log","log("],["ln","ln("],["abs","abs("],["^","^"],
+   ...standard
+  ];
+  const set=calculatorMode==="standard"?standard:scientific;
+  keys.innerHTML=set.map(([label,value,extra])=>{
+   const cls=(value==="equals"?"equals ":["/","*","-","+","%","^"].includes(value)?"operator ":"")+(extra==="wide"?"wide ":"");
+   return `<button class="calc-key ${cls}" data-value="${value}">${label}</button>`;
+  }).join("");
+  c.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===calculatorMode));
+ }
+ function append(v){
+  if(display.value==="0"||display.value==="Error")display.value="";
+  if(v==="clear"){display.value="0";expressionLabel.textContent="";return}
+  if(v==="back"){display.value=display.value.slice(0,-1)||"0";return}
+  if(v==="equals"){
+   try{
+    const result=calculateMath(display.value);
+    expressionLabel.textContent=display.value+" =";
+    display.value=String(Number(result.toPrecision(12)));
+   }catch(e){display.value="Error"}
+   return;
+  }
+  display.value+=v;
+ }
+ keys.onclick=e=>{
+  const b=e.target.closest("[data-value]");
+  if(b)append(b.dataset.value);
+ };
+ c.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
+  calculatorMode=b.dataset.mode;keySet();
+ });
+ display.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();append("equals")}
+  if(e.key==="Escape")append("clear");
+ });
+ keySet();
+}
+
+/* Task Manager */
+
+function getRunningApps(){
+ return [...document.querySelectorAll(".window")].map(w=>({
+  id:w.dataset.app,
+  title:apps[w.dataset.app]?.title||w.dataset.app,
+  minimized:w.classList.contains("minimized")
+ }));
+}
+function renderTaskManager(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
+  <div class="toolbar">
+   <span class="muted">Applications and simulated system performance</span>
+   <button class="tool-button" id="taskmgr-refresh">Refresh</button>
+  </div>
+  <div id="taskmgr-wrap">
+   <div class="taskmgr-stats">
+    <div class="taskmgr-stat"><strong id="tm-cpu">2%</strong><span>CPU usage (simulated)</span></div>
+    <div class="taskmgr-stat"><strong id="tm-memory">28%</strong><span>Memory usage (simulated)</span></div>
+    <div class="taskmgr-stat"><strong id="tm-apps">0</strong><span>Open applications</span></div>
+   </div>
+   <div style="overflow:auto;max-height:250px">
+    <table class="taskmgr-table">
+     <thead><tr><th>Application</th><th>Status</th><th>Memory</th></tr></thead>
+     <tbody id="taskmgr-processes"></tbody>
+    </table>
+   </div>
+   <div class="taskmgr-bottom">
+    <span class="muted">Select an application to end its task.<br>System processes are simulated.</span>
+    <button class="tool-button" id="taskmgr-end">End Task</button>
+   </div>
+  </div>`;
+ const refresh=()=>{
+  const running=getRunningApps();
+  const body=c.querySelector("#taskmgr-processes");
+  body.innerHTML="";
+  running.forEach((p,index)=>{
+   const row=document.createElement("tr");
+   row.className=selectedProcess===p.id?"selected":"";
+   const mem=(18+((p.id.length*7+index*11)%65))+" MB";
+   row.innerHTML=`<td>${escapeHTML(p.title)}</td><td>${p.minimized?"Suspended":"Running"}</td><td>${mem}</td>`;
+   row.onclick=()=>{
+    selectedProcess=p.id;
+    body.querySelectorAll("tr").forEach(x=>x.classList.remove("selected"));
+    row.classList.add("selected");
+   };
+   body.append(row);
+  });
+  const count=running.length;
+  c.querySelector("#tm-apps").textContent=count;
+  c.querySelector("#tm-cpu").textContent=Math.min(92,2+count*4+Math.floor(Math.random()*5))+"%";
+  c.querySelector("#tm-memory").textContent=Math.min(90,28+count*6+Math.floor(Math.random()*4))+"%";
+  if(selectedProcess&&!running.some(p=>p.id===selectedProcess))selectedProcess=null;
+ };
+ c.querySelector("#taskmgr-refresh").onclick=refresh;
+ c.querySelector("#taskmgr-end").onclick=()=>{
+  if(!selectedProcess){showToast("Select an application first");return}
+  if(selectedProcess==="taskmgr"){showToast("Task Manager cannot end itself here.");return}
+  const target=document.querySelector(`.window[data-app="${selectedProcess}"]`);
+  if(target){closeWindow(target);selectedProcess=null;refresh();showToast("Task ended")}
+  else showToast("Application is no longer running");
+ };
+ refresh();
+ if(taskManagerTimer)clearInterval(taskManagerTimer);
+ taskManagerTimer=setInterval(()=>{
+  if(document.querySelector('.window[data-app="taskmgr"]'))refresh();
+ },2500);
+}
+
 /* BubbleChat */
 
 const BAD_WORDS=["fuck","shit","bitch","asshole","bastard","dickhead","motherfucker","cunt","slut","whore"];
@@ -899,6 +1315,7 @@ async function sendChatMessage(e){
 /* Start */
 
 async function initializeMachine(){
+ loadMachineSettings();
  try{
   currentUser=await getAccount();
   await loadFiles();
@@ -921,6 +1338,7 @@ if(supa()){
 window.addEventListener("beforeunload",()=>{
  if(viewerURL)URL.revokeObjectURL(viewerURL);
  if(chatPoll)clearInterval(chatPoll);
+ if(taskManagerTimer)clearInterval(taskManagerTimer);
 });
 </script>
 </body>
