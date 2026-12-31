@@ -333,20 +333,33 @@ a {
 
 </main>
 
-<!-- EXISTING POSTS -->
+<!-- SUPABASE -->
 
-<script src="posts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
 <script>
 const postsList = document.getElementById("postsList");
 
-function renderPosts() {
+/* Only allow normal HTTP/HTTPS links */
+
+function safePostUrl(value) {
+    try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol)
+            ? url.href
+            : null;
+    } catch {
+        return null;
+    }
+}
+
+/* RENDER POSTS */
+
+function renderPosts(posts) {
     postsList.replaceChildren();
 
-    if (
-        !Array.isArray(window.WOLFY_POSTS) ||
-        window.WOLFY_POSTS.length === 0
-    ) {
+    if (!posts || posts.length === 0) {
         const empty = document.createElement("div");
         empty.className = "no-posts";
         empty.textContent = "No posts yet. Check back later!";
@@ -354,7 +367,7 @@ function renderPosts() {
         return;
     }
 
-    window.WOLFY_POSTS.forEach(post => {
+    posts.forEach(post => {
         const card = document.createElement("article");
         card.className = "post";
 
@@ -368,7 +381,7 @@ function renderPosts() {
 
         const avatar = document.createElement("img");
         avatar.className = "post-avatar";
-        avatar.src = "https://thatwolfyblake.github.io/assets/pfp.png";
+        avatar.src = "assets/pfp.png";
         avatar.alt = "Wolfy";
 
         const authorInfo = document.createElement("div");
@@ -394,13 +407,13 @@ function renderPosts() {
             content.appendChild(title);
         }
 
-        /* TEXT */
+        /* BODY */
 
-        if (post.text) {
-            const text = document.createElement("div");
-            text.className = "post-text";
-            text.textContent = post.text;
-            content.appendChild(text);
+        if (post.body) {
+            const body = document.createElement("div");
+            body.className = "post-text";
+            body.textContent = post.body;
+            content.appendChild(body);
         }
 
         /* IMAGES */
@@ -414,29 +427,36 @@ function renderPosts() {
             }
 
             post.images.forEach(imageURL => {
+                const url = safePostUrl(imageURL);
+                if (!url) return;
+
                 const image = document.createElement("img");
-                image.src = imageURL;
+                image.src = url;
                 image.alt = post.title || "Post image";
                 image.loading = "lazy";
                 images.appendChild(image);
             });
 
-            content.appendChild(images);
+            if (images.children.length > 0) {
+                content.appendChild(images);
+            }
         }
 
-        /* BUTTONS - MAXIMUM 3 */
+        /* BUTTONS — MAXIMUM 3 */
 
         if (Array.isArray(post.buttons) && post.buttons.length > 0) {
             const buttons = document.createElement("div");
             buttons.className = "post-buttons";
 
             post.buttons.slice(0, 3).forEach(buttonData => {
-                if (!buttonData.label || !buttonData.url) return;
+                const url = buttonData && safePostUrl(buttonData.url);
+
+                if (!buttonData || !buttonData.label || !url) return;
 
                 const button = document.createElement("a");
                 button.className = "post-button";
                 button.textContent = buttonData.label;
-                button.href = buttonData.url;
+                button.href = url;
                 button.target = "_blank";
                 button.rel = "noopener noreferrer";
 
@@ -453,21 +473,39 @@ function renderPosts() {
     });
 }
 
-renderPosts();
-</script>
+/* LOAD FROM SUPABASE */
 
-<!-- SUPABASE -->
+async function loadPosts() {
+    try {
+        const { data, error } = await window.supabaseClient
+            .from("posts")
+            .select("id, title, body, images, buttons, created_at")
+            .order("created_at", { ascending: false });
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+        if (error) throw error;
 
-<!-- ADMIN BUTTON CHECK -->
+        renderPosts(data || []);
 
-<script>
+    } catch (error) {
+        console.error("Could not load posts:", error);
+
+        postsList.replaceChildren();
+
+        const message = document.createElement("div");
+        message.className = "no-posts";
+        message.textContent = "Posts couldn't be loaded right now.";
+
+        postsList.appendChild(message);
+    }
+}
+
+loadPosts();
+
+/* ADMIN BUTTON CHECK */
+
 async function checkAdminAccess() {
     const button = document.getElementById("newPostButton");
 
-    // Keep hidden until permission is confirmed.
     button.hidden = true;
 
     try {
@@ -481,7 +519,6 @@ async function checkAdminAccess() {
         } = await window.supabaseClient.auth.getUser();
 
         if (userError) throw userError;
-
         if (!user) return;
 
         const { data, error } = await window.supabaseClient
