@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,6 +51,7 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 15px;
     padding: 20px;
     margin-bottom: 22px;
@@ -72,13 +72,82 @@ a {
     margin-top: 5px;
 }
 
+/* NAVIGATION */
+
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 9px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header-navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.nav a {
+    color: var(--muted);
+    transition: color .2s;
+}
+
+.nav a:hover {
+    color: var(--bright);
+}
+
+.nav span {
+    color: rgba(157,178,209,.45);
+}
+
+/* SECONDARY HEADER BUTTONS */
+
+.header-secondary {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
 }
 
 .profile-link,
+.login-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--panel-light);
+    transition: .2s;
+}
+
+.profile-link:hover,
+.login-link:hover {
+    background: var(--blue);
+    border-color: var(--bright);
+    transform: translateY(-2px);
+}
+
+.profile-link[hidden],
+.login-link[hidden] {
+    display: none;
+}
+
+/* NEW POST BUTTON */
+
 .new-post-link {
     display: inline-flex;
     align-items: center;
@@ -88,22 +157,9 @@ a {
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
-    transition: .2s;
-}
-
-.profile-link {
-    background: #183F78;
-    border: 1px solid var(--border);
-}
-
-.profile-link:hover {
-    background: var(--blue);
-    transform: translateY(-2px);
-}
-
-.new-post-link {
     background: var(--blue);
     border: 1px solid var(--bright);
+    transition: .2s;
 }
 
 .new-post-link:hover {
@@ -269,7 +325,6 @@ a {
 
     .header {
         padding: 16px;
-        flex-wrap: wrap;
     }
 
     .header-title {
@@ -278,10 +333,16 @@ a {
 
     .header-actions {
         width: 100%;
+        justify-content: space-between;
+        align-items: flex-start;
     }
 
-    .header-actions a {
-        flex: 1;
+    .header-navigation {
+        align-items: flex-start;
+    }
+
+    .header-secondary {
+        justify-content: flex-start;
     }
 
     .post-content {
@@ -310,6 +371,33 @@ a {
         </div>
 
         <div class="header-actions">
+
+            <div class="header-navigation">
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <span>|</span>
+                    <a href="posts.html">Posts</a>
+                    <span>|</span>
+                    <a href="forums.html">Forums</a>
+                </nav>
+
+                <div class="header-secondary">
+                    <a class="profile-link"
+                       id="myProfileButton"
+                       href="about-me.html"
+                       hidden>
+                        My Profile
+                    </a>
+
+                    <a class="login-link"
+                       id="loginButton"
+                       href="login.html"
+                       hidden>
+                        Log In
+                    </a>
+                </div>
+            </div>
+
             <a class="new-post-link"
                id="newPostButton"
                href="manage-posts.html"
@@ -317,9 +405,6 @@ a {
                 + New Post
             </a>
 
-            <a class="profile-link" href="about-me.html">
-                My Profile ↗
-            </a>
         </div>
     </header>
 
@@ -499,8 +584,6 @@ async function loadPosts() {
     }
 }
 
-loadPosts();
-
 /* ADMIN BUTTON CHECK */
 
 async function checkAdminAccess() {
@@ -534,7 +617,40 @@ async function checkAdminAccess() {
     }
 }
 
+/* LOGIN / PROFILE BUTTON CHECK */
+
+async function checkLoginStatus() {
+    const profileButton = document.getElementById("myProfileButton");
+    const loginButton = document.getElementById("loginButton");
+
+    profileButton.hidden = true;
+    loginButton.hidden = true;
+
+    try {
+        const {
+            data: { user },
+            error
+        } = await window.supabaseClient.auth.getUser();
+
+        if (error) throw error;
+
+        if (user) {
+            profileButton.hidden = false;
+        } else {
+            loginButton.hidden = false;
+        }
+
+    } catch (error) {
+        console.error("Login status check failed:", error);
+        loginButton.hidden = false;
+    }
+}
+
+/* START */
+
+loadPosts();
 checkAdminAccess();
+checkLoginStatus();
 </script>
 
 </body>
