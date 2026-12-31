@@ -38,7 +38,10 @@ body {
 
 a { color:inherit; text-decoration:none; }
 
-.page { width:min(900px,calc(100% - 28px)); margin:35px auto; }
+.page {
+    width:min(900px,calc(100% - 28px));
+    margin:35px auto;
+}
 
 .profile-card {
     overflow:hidden;
@@ -110,6 +113,7 @@ button:disabled { opacity:.6; cursor:wait; }
 
 .follow-button { background:var(--blue); }
 .follow-button:hover { background:var(--bright); transform:translateY(-2px); }
+
 .follow-button.following {
     background:#18365F;
     border:1px solid rgba(100,160,255,.35);
@@ -222,15 +226,28 @@ button:disabled { opacity:.6; cursor:wait; }
     box-shadow:0 10px 28px rgba(0,0,0,.25);
 }
 
-.project.timerune { background-image:url("https://thatwolfyblake.github.io/assets/buttons/blue-checker.png"); }
-.project.museum { background-image:url("https://thatwolfyblake.github.io/assets/buttons/orange-checker.png"); }
+.project.timerune {
+    background-image:url("https://thatwolfyblake.github.io/assets/buttons/blue-checker.png");
+}
+
+.project.museum {
+    background-image:url("https://thatwolfyblake.github.io/assets/buttons/orange-checker.png");
+}
+
 .project.pro { background-image:linear-gradient(110deg,#102B55,#A36BEA); }
-.project.lastflame { background-image:url("https://thatwolfyblake.github.io/assets/buttons/red-checker.png"); }
+
+.project.lastflame {
+    background-image:url("https://thatwolfyblake.github.io/assets/buttons/red-checker.png");
+}
 
 .project-name { font-size:23px; font-weight:800; margin-bottom:7px; }
 .project-description { color:#B9CBE5; font-size:15px; line-height:1.4; }
 
-.info-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.info-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
 
 .info-item {
     padding:13px;
@@ -281,7 +298,13 @@ button:disabled { opacity:.6; cursor:wait; }
 }
 
 .post-content { padding:17px; }
-.post-title { margin:0; font-size:18px; font-weight:800; overflow-wrap:anywhere; }
+
+.post-title {
+    margin:0;
+    font-size:18px;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
 
 .post-text {
     margin-top:10px;
@@ -375,9 +398,11 @@ button:disabled { opacity:.6; cursor:wait; }
 <body>
 <main class="page">
 <div class="profile-card">
+
     <div class="banner"></div>
 
     <div class="profile-content">
+
         <div class="profile-top">
             <div class="avatar-wrap">
                 <img class="avatar"
@@ -413,15 +438,18 @@ button:disabled { opacity:.6; cursor:wait; }
 
         <section class="section">
             <h2>Personal Information</h2>
+
             <div class="info-grid">
                 <div class="info-item">
                     <div class="info-label">Pronouns</div>
                     <div class="info-value">He/Him</div>
                 </div>
+
                 <div class="info-item">
                     <div class="info-label">Favorite Colors</div>
                     <div class="info-value">Blue, Green, Purple and Red</div>
                 </div>
+
                 <div class="info-item">
                     <div class="info-label">Status</div>
                     <div class="info-value online">● Online</div>
@@ -431,37 +459,49 @@ button:disabled { opacity:.6; cursor:wait; }
 
         <section class="section">
             <h2>Projects</h2>
+
             <div class="project-list">
-                <a class="project timerune" href="https://thatwolfyblake.github.io/timerune/">
+
+                <a class="project timerune"
+                   href="https://thatwolfyblake.github.io/timerune/">
                     <div class="project-name">Timerune</div>
                     <div class="project-description">A project by Wolfy</div>
                 </a>
 
-                <a class="project museum" href="https://thatwolfyblake.github.io/lirons-museum/">
+                <a class="project museum"
+                   href="https://thatwolfyblake.github.io/lirons-museum/">
                     <div class="project-name">Liron's Museum</div>
                     <div class="project-description">Explore the world of toons</div>
                 </a>
 
-                <a class="project pro" href="https://thatwolfyblake.github.io/pro/">
+                <a class="project pro"
+                   href="https://thatwolfyblake.github.io/pro/">
                     <div class="project-name">PRO</div>
                     <div class="project-description">for you: ProjectListing, 10 video slots, palette generator</div>
                 </a>
 
-                <a class="project pro" href="https://thatwolfyblake.github.io/Blocksmith/">
+                <a class="project pro"
+                   href="https://thatwolfyblake.github.io/Blocksmith/">
                     <div class="project-name">Blocksmith</div>
                     <div class="project-description">for you: Luau and Html visual coding</div>
                 </a>
 
-                <a class="project lastflame" href="https://thatwolfyblake.github.io/LastFlame/">
+                <a class="project lastflame"
+                   href="https://thatwolfyblake.github.io/LastFlame/">
                     <div class="project-name">Last Flame</div>
                     <div class="project-description">Another Wolfy project</div>
                 </a>
+
             </div>
         </section>
 
         <section class="section">
             <h2>Connections</h2>
-            <a class="connection" href="YOUR_TIKTOK_URL" target="_blank" rel="noopener">
+
+            <a class="connection"
+               href="YOUR_TIKTOK_URL"
+               target="_blank"
+               rel="noopener">
                 <img src="https://thatwolfyblake.github.io/lirons-museum/assets/tiktok-icon.png"
                      alt="TikTok">
                 <span>TikTok</span>
@@ -470,6 +510,7 @@ button:disabled { opacity:.6; cursor:wait; }
 
         <section class="section">
             <h2>Currently Playing</h2>
+
             <div class="activity">
                 <div class="activity-label">Drawing XD</div>
                 <div class="activity-name">Drawing</div>
@@ -487,18 +528,18 @@ button:disabled { opacity:.6; cursor:wait; }
         <div class="member-since">
             Member since 11/08/2026 10:34
         </div>
+
     </div>
 </div>
 </main>
 
-<!-- Supabase -->
+<!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
-<!-- Existing posts file stays in use for now -->
-<script src="posts.js"></script>
-
 <script>
+
 /* BADGES */
 
 const BADGES = [
@@ -544,14 +585,25 @@ function renderBadges() {
 renderBadges();
 
 
-/* POSTS */
+/* POSTS — LOADED FROM SUPABASE */
 
 const postsList = document.getElementById("postsList");
 
-function renderPosts() {
+function safePostUrl(value) {
+    try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol)
+            ? url.href
+            : null;
+    } catch {
+        return null;
+    }
+}
+
+function renderPosts(posts) {
     postsList.replaceChildren();
 
-    if (!Array.isArray(window.WOLFY_POSTS) || !window.WOLFY_POSTS.length) {
+    if (!posts || posts.length === 0) {
         const empty = document.createElement("div");
         empty.className = "no-posts";
         empty.textContent = "No posts yet.";
@@ -559,12 +611,14 @@ function renderPosts() {
         return;
     }
 
-    window.WOLFY_POSTS.forEach(post => {
+    posts.forEach(post => {
         const card = document.createElement("article");
         card.className = "post";
 
         const content = document.createElement("div");
         content.className = "post-content";
+
+        /* TITLE */
 
         if (post.title) {
             const title = document.createElement("h3");
@@ -573,47 +627,66 @@ function renderPosts() {
             content.appendChild(title);
         }
 
-        if (post.text) {
-            const text = document.createElement("div");
-            text.className = "post-text";
-            text.textContent = post.text;
-            content.appendChild(text);
+        /* BODY */
+
+        if (post.body) {
+            const body = document.createElement("div");
+            body.className = "post-text";
+            body.textContent = post.body;
+            content.appendChild(body);
         }
+
+        /* IMAGES */
 
         if (Array.isArray(post.images) && post.images.length) {
             const images = document.createElement("div");
             images.className = "post-images";
 
-            if (post.images.length === 1) images.classList.add("single");
+            if (post.images.length === 1) {
+                images.classList.add("single");
+            }
 
             post.images.forEach(imageURL => {
+                const url = safePostUrl(imageURL);
+                if (!url) return;
+
                 const image = document.createElement("img");
-                image.src = imageURL;
+                image.src = url;
                 image.alt = post.title || "Post image";
                 image.loading = "lazy";
+
                 images.appendChild(image);
             });
 
-            content.appendChild(images);
+            if (images.children.length) {
+                content.appendChild(images);
+            }
         }
+
+        /* BUTTONS — MAXIMUM 3 */
 
         if (Array.isArray(post.buttons) && post.buttons.length) {
             const buttons = document.createElement("div");
             buttons.className = "post-buttons";
 
             post.buttons.slice(0, 3).forEach(buttonData => {
-                if (!buttonData.label || !buttonData.url) return;
+                const url = buttonData && safePostUrl(buttonData.url);
+
+                if (!buttonData || !buttonData.label || !url) return;
 
                 const button = document.createElement("a");
                 button.className = "post-button";
                 button.textContent = buttonData.label;
-                button.href = buttonData.url;
+                button.href = url;
                 button.target = "_blank";
                 button.rel = "noopener noreferrer";
+
                 buttons.appendChild(button);
             });
 
-            if (buttons.children.length) content.appendChild(buttons);
+            if (buttons.children.length) {
+                content.appendChild(buttons);
+            }
         }
 
         card.appendChild(content);
@@ -621,7 +694,29 @@ function renderPosts() {
     });
 }
 
-renderPosts();
+async function loadPosts() {
+    try {
+        const { data, error } = await window.supabaseClient
+            .from("posts")
+            .select("id, title, body, images, buttons, created_at")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        renderPosts(data || []);
+
+    } catch (error) {
+        console.error("Could not load posts:", error);
+
+        postsList.replaceChildren();
+
+        const message = document.createElement("div");
+        message.className = "no-posts";
+        message.textContent = "Posts couldn't be loaded right now.";
+
+        postsList.appendChild(message);
+    }
+}
 
 
 /* SUPABASE FOLLOWER SYSTEM */
@@ -646,7 +741,9 @@ async function refreshFollowData() {
 
     const result = data && data[0];
 
-    if (!result) throw new Error("No follower data returned.");
+    if (!result) {
+        throw new Error("No follower data returned.");
+    }
 
     followerCount.textContent =
         Number(result.follower_count).toLocaleString("en-US");
@@ -679,6 +776,7 @@ async function initializeFollowers() {
         if (!currentUser) {
             followButton.textContent = "Log in to follow";
         }
+
     } catch (error) {
         console.error("Follower system error:", error);
         followerCount.textContent = "?";
@@ -706,6 +804,7 @@ followButton.addEventListener("click", async () => {
                 .eq("target", "wolfy");
 
             if (error) throw error;
+
         } else {
             const { error } = await window.supabaseClient
                 .from("follows")
@@ -714,7 +813,9 @@ followButton.addEventListener("click", async () => {
                     target: "wolfy"
                 });
 
-            if (error && error.code !== "23505") throw error;
+            if (error && error.code !== "23505") {
+                throw error;
+            }
         }
 
         await refreshFollowData();
@@ -723,12 +824,18 @@ followButton.addEventListener("click", async () => {
         console.error("Follow update error:", error);
         alert("Couldn't update your follow. Please try again.");
         followButton.disabled = false;
+
     } finally {
         followBusy = false;
     }
 });
 
+
+/* INITIALIZE */
+
+loadPosts();
 initializeFollowers();
+
 </script>
 
 </body>
