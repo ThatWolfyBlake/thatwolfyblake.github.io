@@ -7,3 +7,7 @@ window.supabaseClient = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+
+const presenceScript = document.createElement("script");
+presenceScript.src = "/presence.js";
+document.head.appendChild(presenceScript);
