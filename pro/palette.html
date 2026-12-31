@@ -18,7 +18,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { min-height: 100%; }
 
     body {
@@ -40,10 +39,7 @@
       inset: 0;
       pointer-events: none;
       opacity: .17;
-      background-image: radial-gradient(
-        rgba(255,255,255,.65) .7px,
-        transparent .7px
-      );
+      background-image: radial-gradient(rgba(255,255,255,.65) .7px, transparent .7px);
       background-size: 23px 23px;
       mask-image: linear-gradient(to bottom, black, transparent 90%);
     }
@@ -98,14 +94,8 @@
       text-transform: uppercase;
     }
 
-    main {
-      flex: 1;
-      padding: 55px 0 65px;
-    }
-
-    .heading {
-      margin-bottom: 35px;
-    }
+    main { flex: 1; padding: 55px 0 65px; }
+    .heading { margin-bottom: 35px; }
 
     .eyebrow {
       display: inline-flex;
@@ -173,46 +163,16 @@
       outline: none;
     }
 
-    .button:disabled {
-      opacity: .3;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+    .button:disabled { opacity: .3; cursor: not-allowed; box-shadow: none; }
+    .button.generate { background: linear-gradient(135deg, #B51AC5, #760B83); box-shadow: 0 8px 25px rgba(149,13,169,.25); }
+    .button.generate:hover { background: var(--pink); }
+    .button.copy-all { background: var(--deep); }
+    .button.copy-all:hover:not(:disabled) { background: #57104F; }
+    .button.history { background: #57104F; }
+    .button.history:hover:not(:disabled) { background: var(--pink); }
+    .button .symbol { font-size: 1.2rem; }
 
-    .button.generate {
-      background: linear-gradient(135deg, #B51AC5, #760B83);
-      box-shadow: 0 8px 25px rgba(149,13,169,.25);
-    }
-
-    .button.generate:hover {
-      background: var(--pink);
-    }
-
-    .button.copy-all {
-      background: var(--deep);
-    }
-
-    .button.copy-all:hover:not(:disabled) {
-      background: #57104F;
-    }
-
-    .button.history {
-      background: #57104F;
-    }
-
-    .button.history:hover:not(:disabled) {
-      background: var(--pink);
-    }
-
-    .button .symbol {
-      font-size: 1.2rem;
-    }
-
-    .palette {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
+    .palette { display: flex; flex-direction: column; gap: 13px; }
 
     .color-card {
       display: grid;
@@ -223,14 +183,8 @@
     }
 
     @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .color-swatch {
@@ -243,15 +197,8 @@
       transition: transform .2s ease;
     }
 
-    .color-swatch:hover {
-      transform: scale(1.035);
-    }
-
-    .star {
-      font-size: 3.6rem;
-      line-height: 1;
-      user-select: none;
-    }
+    .color-swatch:hover { transform: scale(1.035); }
+    .star { font-size: 3.6rem; line-height: 1; user-select: none; }
 
     .color-info {
       min-width: 0;
@@ -266,46 +213,95 @@
       transition: transform .2s ease, filter .2s ease;
     }
 
-    .color-info:hover {
-      filter: brightness(1.08);
-      transform: translateX(3px);
+    .color-info:hover { filter: brightness(1.08); transform: translateX(3px); }
+    .color-name { margin: 0 0 5px; font-family: Georgia, serif; font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 800; letter-spacing: -.035em; }
+    .color-value { margin: 2px 0; font-size: .83rem; font-weight: 650; letter-spacing: .015em; overflow-wrap: anywhere; }
+    .color-value strong { font-weight: 900; margin-right: 5px; }
+    .hint { margin: 22px 0 0; color: rgba(255,255,255,.48); font-size: .78rem; text-align: center; }
+    .status { min-height: 22px; margin-top: 15px; color: #E6B2EC; font-size: .82rem; font-weight: 750; text-align: center; }
+
+    .account-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 22px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 16px;
+      background: rgba(9,3,9,.34);
     }
 
-    .color-name {
-      margin: 0 0 5px;
-      font-family: Georgia, serif;
-      font-size: clamp(1.3rem, 4vw, 1.8rem);
-      font-weight: 800;
-      letter-spacing: -.035em;
+    .account-copy { min-width: 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .account-copy strong { color: white; }
+    .account-actions, .saved-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .small-button {
+      min-height: 39px;
+      padding: 0 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 11px;
+      background: #57104F;
+      color: white;
+      cursor: pointer;
+      font: 800 .78rem Inter, system-ui, sans-serif;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .color-value {
-      margin: 2px 0;
-      font-size: .83rem;
-      font-weight: 650;
-      letter-spacing: .015em;
-      overflow-wrap: anywhere;
+    .small-button:hover { background: var(--pink); }
+
+    .saved-panel {
+      margin-top: 32px;
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 20px;
+      background: rgba(9,3,9,.3);
     }
 
-    .color-value strong {
-      font-weight: 900;
-      margin-right: 5px;
+    .saved-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
     }
 
-    .hint {
-      margin: 22px 0 0;
-      color: rgba(255,255,255,.48);
-      font-size: .78rem;
-      text-align: center;
+    .saved-heading h2 { margin: 0; color: white; font-size: 1.35rem; letter-spacing: -.04em; }
+    .saved-note { color: var(--muted); font-size: .78rem; line-height: 1.5; margin: 8px 0 16px; }
+    .saved-list { display: grid; gap: 10px; }
+
+    .saved-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.09);
     }
 
-    .status {
-      min-height: 22px;
-      margin-top: 15px;
-      color: #E6B2EC;
-      font-size: .82rem;
-      font-weight: 750;
-      text-align: center;
+    .saved-details { min-width: 0; flex: 1; }
+    .saved-name { color: white; font-weight: 850; overflow-wrap: anywhere; }
+    .saved-date { margin-top: 4px; color: var(--muted); font-size: .72rem; }
+    .mini-swatches { display: flex; gap: 4px; margin-top: 9px; }
+    .mini-swatch { width: 21px; height: 14px; border-radius: 5px; border: 1px solid rgba(255,255,255,.2); }
+    .saved-empty { color: var(--muted); font-size: .82rem; padding: 12px 0; }
+
+    .shared-banner {
+      margin: 0 0 18px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: 1px solid rgba(217,154,224,.35);
+      background: rgba(149,13,169,.14);
+      color: #F4DDF7;
+      font-size: .84rem;
+      line-height: 1.5;
     }
 
     footer {
@@ -319,106 +315,43 @@
       letter-spacing: .08em;
     }
 
-    footer strong {
-      color: rgba(255,255,255,.78);
-      font-weight: 800;
-    }
+    footer strong { color: rgba(255,255,255,.78); font-weight: 800; }
 
     @media (max-width: 560px) {
-      .shell {
-        width: min(100% - 28px, 850px);
-      }
-
-      header {
-        min-height: 70px;
-      }
-
-      .top-note {
-        font-size: .59rem;
-        letter-spacing: .1em;
-        text-align: right;
-      }
-
-      main {
-        padding: 38px 0 45px;
-      }
-
-      .heading {
-        margin-bottom: 27px;
-      }
-
-      .toolbar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 9px;
-      }
-
-      .button {
-        width: 100%;
-        padding: 0 12px;
-        font-size: .8rem;
-        gap: 7px;
-      }
-
-      .button.generate,
-      .button.copy-all {
-        grid-column: span 2;
-      }
-
-      .color-card {
-        grid-template-columns: 76px minmax(0, 1fr);
-        gap: 8px;
-      }
-
-      .color-swatch {
-        min-height: 112px;
-        border-radius: 15px;
-      }
-
-      .star {
-        font-size: 2.7rem;
-      }
-
-      .color-info {
-        min-height: 112px;
-        padding: 12px 14px;
-        border-radius: 15px;
-      }
-
-      .color-name {
-        font-size: 1.25rem;
-      }
-
-      .color-value {
-        font-size: .72rem;
-      }
-
-      footer {
-        align-items: flex-start;
-        justify-content: center;
-        flex-direction: column;
-        padding: 18px 2px;
-      }
+      .shell { width: min(100% - 28px, 850px); }
+      header { min-height: 70px; }
+      .top-note { font-size: .59rem; letter-spacing: .1em; text-align: right; }
+      main { padding: 38px 0 45px; }
+      .heading { margin-bottom: 27px; }
+      .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .button { width: 100%; padding: 0 12px; font-size: .8rem; gap: 7px; }
+      .button.generate, .button.copy-all { grid-column: span 2; }
+      .color-card { grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
+      .color-swatch { min-height: 112px; border-radius: 15px; }
+      .star { font-size: 2.7rem; }
+      .color-info { min-height: 112px; padding: 12px 14px; border-radius: 15px; }
+      .color-name { font-size: 1.25rem; }
+      .color-value { font-size: .72rem; }
+      .account-bar { align-items: flex-start; flex-direction: column; }
+      .account-actions, .saved-actions { width: 100%; }
+      .account-actions .small-button, .saved-actions .small-button { flex: 1; }
+      .saved-panel { padding: 16px; }
+      footer { align-items: flex-start; justify-content: center; flex-direction: column; padding: 18px 2px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 
 <body>
   <div class="shell">
-
     <header>
       <a class="brand" href="index.html" aria-label="PRO home">
         <span class="brand-mark">P</span>
         <span>PRO</span>
       </a>
-
       <span class="top-note">Color tools</span>
     </header>
 
@@ -432,54 +365,63 @@
         </p>
       </section>
 
-      <div class="toolbar">
-
-        <button class="button generate" onclick="generatePalette()">
-          <span class="symbol">✦</span>
-          Generate palette
-        </button>
-
-        <button class="button history" id="undoButton"
-          onclick="undoPalette()" disabled>
-          <span class="symbol">↶</span>
-          Undo
-        </button>
-
-        <button class="button history" id="redoButton"
-          onclick="redoPalette()" disabled>
-          <span class="symbol">↷</span>
-          Redo
-        </button>
-
-        <button class="button copy-all" onclick="copyAll()">
-          <span class="symbol">▣</span>
-          Copy all HEX codes
-        </button>
-
-      </div>
-
-      <section class="palette" id="palette"
-        aria-label="Generated color palette">
+      <section class="account-bar" aria-label="PRO account">
+        <div class="account-copy" id="accountStatus">
+          <strong>PRO account</strong><br>Checking your account...
+        </div>
+        <div class="account-actions">
+          <a class="small-button" id="loginLink" href="/login.html" hidden>Log in</a>
+          <button class="small-button" id="savePaletteButton" type="button" hidden>Save palette</button>
+        </div>
       </section>
 
-      <p class="hint">
-        Click any color card to copy its HEX code.
-      </p>
+      <div class="shared-banner" id="sharedBanner" hidden></div>
 
+      <div class="toolbar">
+        <button class="button generate" onclick="generatePalette()">
+          <span class="symbol">✦</span> Generate palette
+        </button>
+        <button class="button history" id="undoButton" onclick="undoPalette()" disabled>
+          <span class="symbol">↶</span> Undo
+        </button>
+        <button class="button history" id="redoButton" onclick="redoPalette()" disabled>
+          <span class="symbol">↷</span> Redo
+        </button>
+        <button class="button copy-all" onclick="copyAll()">
+          <span class="symbol">▣</span> Copy all HEX codes
+        </button>
+      </div>
+
+      <section class="palette" id="palette" aria-label="Generated color palette"></section>
+      <p class="hint">Click any color card to copy its HEX code.</p>
       <div class="status" id="status" aria-live="polite"></div>
+
+      <section class="saved-panel" id="savedPanel">
+        <div class="saved-heading">
+          <h2>Your saved palettes</h2>
+          <span class="top-note" id="savedCount">PRIVATE</span>
+        </div>
+        <p class="saved-note">
+          Saved palettes are private to your account. Use Share to create a link
+          and ID that other people can load. Shared copies are read-only and can be revoked.
+        </p>
+        <div class="saved-list" id="savedList">
+          <div class="saved-empty">Log in to see your saved palettes.</div>
+        </div>
+      </section>
     </main>
 
     <footer>
       <span><strong>PRO</strong> &nbsp;·&nbsp; Projects, ideas &amp; more</span>
       <span>Made to explore.</span>
     </footer>
-
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/supabase.js"></script>
 
   <script>
     let currentPalette = [];
-
-    // Palette history
     let paletteHistory = [];
     let historyIndex = -1;
 
@@ -488,6 +430,16 @@
     const undoButton = document.getElementById("undoButton");
     const redoButton = document.getElementById("redoButton");
 
+    let currentUser = null;
+    let supabaseClient = null;
+
+    const accountStatus = document.getElementById("accountStatus");
+    const loginLink = document.getElementById("loginLink");
+    const savePaletteButton = document.getElementById("savePaletteButton");
+    const savedList = document.getElementById("savedList");
+    const savedCount = document.getElementById("savedCount");
+    const sharedBanner = document.getElementById("sharedBanner");
+
     function random(min, max) {
       return Math.random() * (max - min) + min;
     }
@@ -495,13 +447,9 @@
     function hslToRgb(h, s, l) {
       s /= 100;
       l /= 100;
-
       const k = n => (n + h / 30) % 12;
       const a = s * Math.min(l, 1 - l);
-
-      const f = n =>
-        l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
-
+      const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
       return [
         Math.round(f(0) * 255),
         Math.round(f(8) * 255),
@@ -528,22 +476,11 @@
       ];
 
       return variations.map(variation => {
-        let hue = (baseHue + variation.hue + 360) % 360;
-
-        let saturation = Math.min(
-          90,
-          Math.max(15, baseSaturation + variation.sat)
-        );
-
-        let lightness = variation.light;
-
+        const hue = (baseHue + variation.hue + 360) % 360;
+        const saturation = Math.min(90, Math.max(15, baseSaturation + variation.sat));
+        const lightness = variation.light;
         const rgb = hslToRgb(hue, saturation, lightness);
-
-        return {
-          hex: rgbToHex(rgb),
-          rgb: rgb,
-          lightness: lightness
-        };
+        return { hex: rgbToHex(rgb), rgb, lightness };
       });
     }
 
@@ -556,7 +493,6 @@
 
       currentPalette.forEach((color, index) => {
         const textColor = getTextColor(color.lightness);
-
         const card = document.createElement("article");
         card.className = "color-card";
         card.style.animationDelay = `${index * 55}ms`;
@@ -593,7 +529,6 @@
         card.append(swatch, info);
 
         const copy = () => copyHex(color.hex);
-
         swatch.addEventListener("click", copy);
         info.addEventListener("click", copy);
 
@@ -610,59 +545,37 @@
       updateHistoryButtons();
     }
 
-    // Update Undo and Redo availability
     function updateHistoryButtons() {
       undoButton.disabled = historyIndex <= 0;
       redoButton.disabled = historyIndex >= paletteHistory.length - 1;
     }
 
-    // Save a newly generated palette
     function saveToHistory(palette) {
-      // Remove future palettes if the user generated after undoing
       paletteHistory = paletteHistory.slice(0, historyIndex + 1);
-
-      // Save a copy of the palette
       paletteHistory.push(JSON.parse(JSON.stringify(palette)));
-
       historyIndex = paletteHistory.length - 1;
-
       currentPalette = paletteHistory[historyIndex];
-
       renderPalette();
     }
 
-    // Generate a new palette
     function generatePalette() {
-      const newPalette = generateColors();
-
-      saveToHistory(newPalette);
-
+      saveToHistory(generateColors());
       statusElement.textContent = "A new palette has been generated!";
     }
 
-    // Go back to the previous palette
     function undoPalette() {
       if (historyIndex <= 0) return;
-
       historyIndex--;
-
       currentPalette = paletteHistory[historyIndex];
-
       renderPalette();
-
       statusElement.textContent = "Returned to the previous palette.";
     }
 
-    // Restore a palette that was undone
     function redoPalette() {
       if (historyIndex >= paletteHistory.length - 1) return;
-
       historyIndex++;
-
       currentPalette = paletteHistory[historyIndex];
-
       renderPalette();
-
       statusElement.textContent = "Palette restored!";
     }
 
@@ -675,16 +588,12 @@
           textarea.value = text;
           textarea.style.position = "fixed";
           textarea.style.opacity = "0";
-
           document.body.appendChild(textarea);
           textarea.select();
-
           const successful = document.execCommand("copy");
           textarea.remove();
-
           if (!successful) throw new Error("Copy failed");
         }
-
         return true;
       } catch (error) {
         statusElement.textContent = "Could not copy. Please try again.";
@@ -694,26 +603,366 @@
 
     async function copyHex(hex) {
       const success = await copyText(hex);
-
-      if (success) {
-        statusElement.textContent = `${hex} copied to clipboard!`;
-      }
+      if (success) statusElement.textContent = `${hex} copied to clipboard!`;
     }
 
     async function copyAll() {
-      const allHex = currentPalette
-        .map(color => color.hex)
-        .join("\n");
-
+      const allHex = currentPalette.map(color => color.hex).join("\n");
       const success = await copyText(allHex);
-
-      if (success) {
-        statusElement.textContent = "All 5 HEX codes copied!";
-      }
+      if (success) statusElement.textContent = "All 5 HEX codes copied!";
     }
 
-    // Generate the first palette on page load
-    generatePalette();
+    function normalizePalette(colors) {
+      if (!Array.isArray(colors) || colors.length !== 5) {
+        throw new Error("Invalid palette.");
+      }
+
+      return colors.map(color => {
+        const hex = String(color.hex || "").toUpperCase();
+        if (!/^#[0-9A-F]{6}$/.test(hex)) {
+          throw new Error("Invalid color value.");
+        }
+
+        const rgb = Array.isArray(color.rgb) && color.rgb.length === 3
+          ? color.rgb.map(value => Math.max(0, Math.min(255, Number(value) || 0)))
+          : [0, 0, 0];
+
+        return {
+          hex,
+          rgb,
+          lightness: Number(color.lightness) || 50
+        };
+      });
+    }
+
+    function resetHistoryTo(colors) {
+      currentPalette = normalizePalette(colors);
+      paletteHistory = [JSON.parse(JSON.stringify(currentPalette))];
+      historyIndex = 0;
+      renderPalette();
+    }
+
+    async function loadSavedPalettes() {
+      if (!currentUser || !supabaseClient) {
+        savedList.textContent = "Log in to keep palettes attached to your account.";
+        savedCount.textContent = "PRIVATE";
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .from("pro_saved_palettes")
+        .select("id,name,colors,created_at,updated_at")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        savedList.textContent = "Could not load palettes: " + error.message;
+        return;
+      }
+
+      const { data: shares } = await supabaseClient
+        .from("pro_palette_shares")
+        .select("share_id,palette_id")
+        .eq("user_id", currentUser.id);
+
+      const shareMap = new Map((shares || []).map(share => [
+        share.palette_id,
+        share.share_id
+      ]));
+
+      savedCount.textContent = (data || []).length + " SAVED";
+
+      if (!data || data.length === 0) {
+        savedList.textContent = "No saved palettes yet. Generate one and press “Save palette”.";
+        return;
+      }
+
+      savedList.innerHTML = "";
+
+      data.forEach(palette => {
+        const item = document.createElement("article");
+        item.className = "saved-item";
+
+        const details = document.createElement("div");
+        details.className = "saved-details";
+
+        const name = document.createElement("div");
+        name.className = "saved-name";
+        name.textContent = palette.name;
+
+        const date = document.createElement("div");
+        date.className = "saved-date";
+        date.textContent = "Saved " + new Date(palette.created_at).toLocaleString();
+
+        const swatches = document.createElement("div");
+        swatches.className = "mini-swatches";
+
+        normalizePalette(palette.colors).forEach(color => {
+          const swatch = document.createElement("span");
+          swatch.className = "mini-swatch";
+          swatch.style.background = color.hex;
+          swatch.title = color.hex;
+          swatches.appendChild(swatch);
+        });
+
+        details.append(name, date, swatches);
+
+        const actions = document.createElement("div");
+        actions.className = "saved-actions";
+
+        function addButton(label, callback) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "small-button";
+          button.textContent = label;
+          button.addEventListener("click", callback);
+          actions.appendChild(button);
+        }
+
+        addButton("Load", () => {
+          resetHistoryTo(palette.colors);
+          statusElement.textContent = "Loaded " + palette.name + ".";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        addButton("Rename", async () => {
+          const nextName = prompt("New palette name:", palette.name);
+          if (nextName === null) return;
+
+          const cleanName = nextName.trim();
+          if (!cleanName || cleanName.length > 80) {
+            statusElement.textContent = "Name must be between 1 and 80 characters.";
+            return;
+          }
+
+          const { error } = await supabaseClient
+            .from("pro_saved_palettes")
+            .update({ name: cleanName, updated_at: new Date().toISOString() })
+            .eq("id", palette.id)
+            .eq("user_id", currentUser.id);
+
+          if (error) {
+            statusElement.textContent = "Rename failed: " + error.message;
+          } else {
+            statusElement.textContent = "Palette renamed.";
+            await loadSavedPalettes();
+          }
+        });
+
+        const existingShare = shareMap.get(palette.id);
+
+        addButton(existingShare ? "Copy share link" : "Share", async () => {
+          try {
+            let shareId = existingShare;
+
+            if (!shareId) {
+              const { data, error } = await supabaseClient
+                .from("pro_palette_shares")
+                .insert({
+                  palette_id: palette.id,
+                  user_id: currentUser.id,
+                  palette_name: palette.name,
+                  colors: palette.colors
+                })
+                .select("share_id")
+                .single();
+
+              if (error) throw error;
+              shareId = data.share_id;
+            } else {
+              const { error } = await supabaseClient
+                .from("pro_palette_shares")
+                .update({
+                  palette_name: palette.name,
+                  colors: palette.colors
+                })
+                .eq("share_id", shareId)
+                .eq("user_id", currentUser.id);
+
+              if (error) throw error;
+            }
+
+            const url = new URL(window.location.href);
+            url.search = "";
+            url.searchParams.set("share", shareId);
+
+            const copied = await copyText(url.toString());
+            statusElement.textContent = copied
+              ? "Share link copied! Share ID: " + shareId
+              : "Share ID: " + shareId;
+
+            await loadSavedPalettes();
+          } catch (error) {
+            statusElement.textContent = "Could not share palette: " + error.message;
+          }
+        });
+
+        if (existingShare) {
+          addButton("Revoke link", async () => {
+            if (!confirm("Revoke this share link? Anyone using it will no longer be able to load this shared palette.")) {
+              return;
+            }
+
+            const { error } = await supabaseClient
+              .from("pro_palette_shares")
+              .delete()
+              .eq("share_id", existingShare)
+              .eq("user_id", currentUser.id);
+
+            if (error) {
+              statusElement.textContent = "Could not revoke link: " + error.message;
+            } else {
+              statusElement.textContent = "Share link revoked.";
+              await loadSavedPalettes();
+            }
+          });
+        }
+
+        addButton("Delete", async () => {
+          if (!confirm("Delete this saved palette? This cannot be undone.")) return;
+
+          const { error } = await supabaseClient
+            .from("pro_saved_palettes")
+            .delete()
+            .eq("id", palette.id)
+            .eq("user_id", currentUser.id);
+
+          if (error) {
+            statusElement.textContent = "Could not delete palette: " + error.message;
+          } else {
+            statusElement.textContent = "Palette deleted.";
+            await loadSavedPalettes();
+          }
+        });
+
+        item.append(details, actions);
+        savedList.appendChild(item);
+      });
+    }
+
+    async function saveCurrentPalette() {
+      if (!currentUser) {
+        window.location.href = "/login.html";
+        return;
+      }
+
+      if (!currentPalette || currentPalette.length !== 5) return;
+
+      const enteredName = prompt(
+        "Name this palette:",
+        "Palette " + new Date().toLocaleDateString()
+      );
+
+      if (enteredName === null) return;
+
+      const name = enteredName.trim();
+
+      if (!name || name.length > 80) {
+        statusElement.textContent = "Name must be between 1 and 80 characters.";
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from("pro_saved_palettes")
+        .insert({
+          user_id: currentUser.id,
+          name,
+          colors: JSON.parse(JSON.stringify(currentPalette))
+        });
+
+      if (error) {
+        statusElement.textContent = "Could not save palette: " + error.message;
+        return;
+      }
+
+      statusElement.textContent = "Palette saved privately to your account!";
+      await loadSavedPalettes();
+    }
+
+    async function loadSharedPalette() {
+      const shareId = new URLSearchParams(window.location.search).get("share");
+      if (!shareId) return false;
+
+      const { data, error } = await supabaseClient
+        .from("pro_palette_shares")
+        .select("share_id,palette_name,colors")
+        .eq("share_id", shareId)
+        .maybeSingle();
+
+      sharedBanner.hidden = false;
+
+      if (error || !data) {
+        sharedBanner.textContent =
+          "This shared palette could not be found. Its owner may have revoked the link.";
+        statusElement.textContent = "Shared palette unavailable.";
+        return true;
+      }
+
+      try {
+        resetHistoryTo(data.colors);
+        sharedBanner.textContent =
+          "Shared palette: " + data.palette_name +
+          ". This is a read-only copy; changes here do not affect the owner's saved palette.";
+        statusElement.textContent = "Shared palette loaded.";
+      } catch (error) {
+        sharedBanner.textContent = "This shared palette contains invalid data.";
+      }
+
+      return true;
+    }
+
+    async function initializePalettePage() {
+      supabaseClient = window.supabaseClient || null;
+
+      if (!supabaseClient) {
+        accountStatus.innerHTML =
+          "<strong>PRO account</strong><br>Account connection is unavailable.";
+        loginLink.hidden = false;
+        generatePalette();
+        return;
+      }
+
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      currentUser = user || null;
+
+      if (currentUser) {
+        accountStatus.innerHTML =
+          "<strong>Signed in</strong><br>Your palettes are private to your account.";
+        savePaletteButton.hidden = false;
+        savePaletteButton.addEventListener("click", saveCurrentPalette);
+        await loadSavedPalettes();
+      } else {
+        accountStatus.innerHTML =
+          "<strong>Not signed in</strong><br>Log in to save palettes across devices.";
+        loginLink.hidden = false;
+        loginLink.href = "/login.html";
+        savedList.textContent = "Log in to keep palettes attached to your account.";
+      }
+
+      const shared = await loadSharedPalette();
+      if (!shared) generatePalette();
+
+      supabaseClient.auth.onAuthStateChange(async (_event, session) => {
+        currentUser = session?.user || null;
+
+        if (currentUser) {
+          accountStatus.innerHTML =
+            "<strong>Signed in</strong><br>Your palettes are private to your account.";
+          loginLink.hidden = true;
+          savePaletteButton.hidden = false;
+          await loadSavedPalettes();
+        } else {
+          accountStatus.innerHTML =
+            "<strong>Not signed in</strong><br>Log in to save palettes across devices.";
+          loginLink.hidden = false;
+          savePaletteButton.hidden = true;
+          savedList.textContent = "Log in to keep palettes attached to your account.";
+        }
+      });
+    }
+
+    savePaletteButton.addEventListener("click", saveCurrentPalette);
+    initializePalettePage();
   </script>
 </body>
 </html>
