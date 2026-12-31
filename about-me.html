@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,504 +11,363 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg: #06152F;
-    --panel: rgba(9,29,65,.92);
-    --panel-light: rgba(20,48,91,.75);
-    --blue: #2475E8;
-    --bright: #48A5FF;
-    --text: #F1F6FF;
-    --muted: #9DB2D1;
-    --border: rgba(100,160,255,.18);
+    --bg:#06152F;
+    --panel:rgba(9,29,65,.92);
+    --panel-light:rgba(20,48,91,.75);
+    --blue:#2475E8;
+    --bright:#48A5FF;
+    --text:#F1F6FF;
+    --muted:#9DB2D1;
+    --border:rgba(100,160,255,.18);
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Inter, sans-serif;
-    color: var(--text);
+    margin:0;
+    min-height:100vh;
+    font-family:Inter,sans-serif;
+    color:var(--text);
     background:
-        radial-gradient(circle at 15% 10%, rgba(36,117,232,.22), transparent 35%),
-        radial-gradient(circle at 90% 80%, rgba(72,165,255,.12), transparent 35%),
-        radial-gradient(rgba(120,170,255,.08) 1px, transparent 1px),
+        radial-gradient(circle at 15% 10%,rgba(36,117,232,.22),transparent 35%),
+        radial-gradient(circle at 90% 80%,rgba(72,165,255,.12),transparent 35%),
+        radial-gradient(rgba(120,170,255,.08) 1px,transparent 1px),
         var(--bg);
-    background-size: auto, auto, 22px 22px, auto;
+    background-size:auto,auto,22px 22px,auto;
 }
 
-a { color: inherit; text-decoration: none; }
+a { color:inherit; text-decoration:none; }
 
-.page {
-    width: min(900px, calc(100% - 28px));
-    margin: 35px auto;
-}
+.page { width:min(900px,calc(100% - 28px)); margin:35px auto; }
 
 .profile-card {
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: var(--panel);
-    box-shadow: 0 20px 70px rgba(0,0,0,.35);
-    backdrop-filter: blur(15px);
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:var(--panel);
+    box-shadow:0 20px 70px rgba(0,0,0,.35);
+    backdrop-filter:blur(15px);
 }
 
 .banner {
-    height: 190px;
+    height:190px;
     background:
-        linear-gradient(0deg, rgba(6,21,47,.65), transparent),
-        url("https://thatwolfyblake.github.io/assets/pfp-banner.png")
-        center/cover;
+        linear-gradient(0deg,rgba(6,21,47,.65),transparent),
+        url("https://thatwolfyblake.github.io/assets/pfp-banner.png") center/cover;
 }
 
-.profile-content { padding: 0 30px 30px; }
+.profile-content { padding:0 30px 30px; }
 
 .profile-top {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: -55px;
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:-55px;
 }
 
-.avatar-wrap { position: relative; }
+.avatar-wrap { position:relative; }
 
 .avatar {
-    width: 116px;
-    height: 116px;
-    border-radius: 50%;
-    border: 5px solid #091D41;
-    object-fit: cover;
-    background: #102B55;
+    width:116px;
+    height:116px;
+    border-radius:50%;
+    border:5px solid #091D41;
+    object-fit:cover;
+    background:#102B55;
 }
 
 .avatar-symbol {
-    position: absolute;
-    right: 0;
-    bottom: 5px;
-    width: 31px;
-    height: 31px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #102B55;
-    border: 3px solid #091D41;
-    color: #FFD66B;
-    font-size: 17px;
+    position:absolute;
+    right:0;
+    bottom:5px;
+    width:31px;
+    height:31px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#102B55;
+    border:3px solid #091D41;
+    color:#FFD66B;
+    font-size:17px;
 }
 
-.profile-actions {
-    display: flex;
-    gap: 10px;
-    padding-bottom: 8px;
-}
+.profile-actions { display:flex; gap:10px; padding-bottom:8px; }
 
 button {
-    border: 0;
-    border-radius: 10px;
-    padding: 11px 19px;
-    color: white;
-    font-family: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
+    border:0;
+    border-radius:10px;
+    padding:11px 19px;
+    color:white;
+    font-family:inherit;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
 }
 
-button:disabled { opacity: .6; cursor: wait; }
+button:disabled { opacity:.6; cursor:wait; }
 
-.follow-button { background: var(--blue); }
-
-.follow-button:hover {
-    background: var(--bright);
-    transform: translateY(-2px);
-}
-
+.follow-button { background:var(--blue); }
+.follow-button:hover { background:var(--bright); transform:translateY(-2px); }
 .follow-button.following {
-    background: #18365F;
-    border: 1px solid rgba(100,160,255,.35);
+    background:#18365F;
+    border:1px solid rgba(100,160,255,.35);
 }
 
-.identity { margin-top: 15px; }
-
-.display-name {
-    margin: 0;
-    font-size: 29px;
-    font-weight: 800;
-}
-
-.username {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 4px;
-}
-
-.about {
-    margin-top: 18px;
-    color: #D6E5FA;
-    line-height: 1.6;
-}
-
-.followers {
-    margin-top: 15px;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.followers strong {
-    color: white;
-    font-size: 16px;
-}
+.identity { margin-top:15px; }
+.display-name { margin:0; font-size:29px; font-weight:800; }
+.username { color:var(--muted); font-size:14px; margin-top:4px; }
+.about { margin-top:18px; color:#D6E5FA; line-height:1.6; }
+.followers { margin-top:15px; color:var(--muted); font-size:14px; }
+.followers strong { color:white; font-size:16px; }
 
 .section {
-    margin-top: 25px;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: var(--panel-light);
+    margin-top:25px;
+    padding:20px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    background:var(--panel-light);
 }
 
 .section h2 {
-    margin: 0 0 15px;
-    font-size: 15px;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    color: var(--bright);
+    margin:0 0 15px;
+    font-size:15px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    color:var(--bright);
 }
 
-/* BADGES */
-
-.badges-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
+.badges-list { display:flex; flex-wrap:wrap; gap:12px; }
 
 .badge-item {
-    position: relative;
-    width: 54px;
-    height: 54px;
-    padding: 6px;
-    border-radius: 12px;
-    background: rgba(4,16,37,.55);
-    border: 1px solid var(--border);
-    display: grid;
-    place-items: center;
-    cursor: help;
-    transition: .2s;
+    position:relative;
+    width:54px;
+    height:54px;
+    padding:6px;
+    border-radius:12px;
+    background:rgba(4,16,37,.55);
+    border:1px solid var(--border);
+    display:grid;
+    place-items:center;
+    cursor:help;
+    transition:.2s;
 }
 
 .badge-item:hover {
-    transform: translateY(-3px);
-    border-color: var(--bright);
-    background: rgba(36,117,232,.2);
+    transform:translateY(-3px);
+    border-color:var(--bright);
+    background:rgba(36,117,232,.2);
 }
 
-.badge-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
+.badge-item img { width:100%; height:100%; object-fit:contain; }
 
 .badge-item::after {
-    content: attr(data-meaning);
-    position: absolute;
-    bottom: calc(100% + 9px);
-    left: 50%;
-    transform: translate(-50%, 4px);
-    padding: 8px 11px;
-    border-radius: 8px;
-    background: #020D20;
-    border: 1px solid var(--border);
-    color: white;
-    font-size: 11px;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: .2s;
-    z-index: 10;
+    content:attr(data-meaning);
+    position:absolute;
+    bottom:calc(100% + 9px);
+    left:50%;
+    transform:translate(-50%,4px);
+    padding:8px 11px;
+    border-radius:8px;
+    background:#020D20;
+    border:1px solid var(--border);
+    color:white;
+    font-size:11px;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:.2s;
+    z-index:10;
 }
 
 .badge-item:hover::after,
 .badge-item:focus-visible::after {
-    opacity: 1;
-    transform: translate(-50%, 0);
+    opacity:1;
+    transform:translate(-50%,0);
 }
 
-/* PROJECT BUTTONS */
-
-.project-list {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
+.project-list { display:flex; flex-direction:column; gap:13px; }
 
 .project {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 118px;
-    padding: 19px 25px;
-    overflow: hidden;
-    border: 1px solid #244675;
-    border-radius: 18px;
-    background-color: #102B55;
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-height:118px;
+    padding:19px 25px;
+    overflow:hidden;
+    border:1px solid #244675;
+    border-radius:18px;
+    background-color:#102B55;
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    transition:transform .22s,border-color .22s,box-shadow .22s;
 }
 
 .project::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: linear-gradient(
-        90deg,
-        rgba(5,23,51,.96),
-        rgba(5,23,51,.82) 38%,
-        rgba(5,23,51,.20)
-    );
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    border-radius:inherit;
+    background:linear-gradient(90deg,rgba(5,23,51,.96),rgba(5,23,51,.82) 38%,rgba(5,23,51,.20));
 }
 
 .project:hover {
-    transform: translateY(-3px);
-    border-color: var(--bright);
-    box-shadow: 0 10px 28px rgba(0,0,0,.25);
+    transform:translateY(-3px);
+    border-color:var(--bright);
+    box-shadow:0 10px 28px rgba(0,0,0,.25);
 }
 
-.project.timerune {
-    background-image: url("https://thatwolfyblake.github.io/assets/buttons/blue-checker.png");
-}
+.project.timerune { background-image:url("https://thatwolfyblake.github.io/assets/buttons/blue-checker.png"); }
+.project.museum { background-image:url("https://thatwolfyblake.github.io/assets/buttons/orange-checker.png"); }
+.project.pro { background-image:linear-gradient(110deg,#102B55,#A36BEA); }
+.project.lastflame { background-image:url("https://thatwolfyblake.github.io/assets/buttons/red-checker.png"); }
 
-.project.museum {
-    background-image: url("https://thatwolfyblake.github.io/assets/buttons/orange-checker.png");
-}
+.project-name { font-size:23px; font-weight:800; margin-bottom:7px; }
+.project-description { color:#B9CBE5; font-size:15px; line-height:1.4; }
 
-.project.pro {
-    background-image: linear-gradient(110deg, #102B55, #A36BEA);
-}
-
-.project.lastflame {
-    background-image: url("https://thatwolfyblake.github.io/assets/buttons/red-checker.png");
-}
-
-.project-name {
-    font-size: 23px;
-    font-weight: 800;
-    margin-bottom: 7px;
-}
-
-.project-description {
-    color: #B9CBE5;
-    font-size: 15px;
-    line-height: 1.4;
-}
-
-/* PERSONAL INFORMATION */
-
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
+.info-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 
 .info-item {
-    padding: 13px;
-    border-radius: 10px;
-    background: rgba(4,16,37,.45);
+    padding:13px;
+    border-radius:10px;
+    background:rgba(4,16,37,.45);
 }
 
 .info-label {
-    color: var(--muted);
-    font-size: 11px;
-    text-transform: uppercase;
-    margin-bottom: 7px;
+    color:var(--muted);
+    font-size:11px;
+    text-transform:uppercase;
+    margin-bottom:7px;
 }
 
-.info-value {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.online { color: #61E69A; }
-
-/* CONNECTIONS */
+.info-value { font-size:14px; font-weight:600; }
+.online { color:#61E69A; }
 
 .connection {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 15px;
-    border-radius: 10px;
-    background: rgba(4,16,37,.45);
-    border: 1px solid var(--border);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 15px;
+    border-radius:10px;
+    background:rgba(4,16,37,.45);
+    border:1px solid var(--border);
 }
 
-.connection img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-}
-
-/* ACTIVITY */
+.connection img { width:24px; height:24px; object-fit:contain; }
 
 .activity {
-    padding: 15px;
-    border-radius: 12px;
-    background: rgba(4,16,37,.45);
-    border: 1px solid var(--border);
+    padding:15px;
+    border-radius:12px;
+    background:rgba(4,16,37,.45);
+    border:1px solid var(--border);
 }
 
-.activity-label {
-    color: var(--muted);
-    font-size: 11px;
-    text-transform: uppercase;
-}
+.activity-label { color:var(--muted); font-size:11px; text-transform:uppercase; }
+.activity-name { font-size:16px; font-weight:700; margin-top:7px; }
+.activity-description { color:var(--muted); font-size:13px; margin-top:5px; }
 
-.activity-name {
-    font-size: 16px;
-    font-weight: 700;
-    margin-top: 7px;
-}
-
-.activity-description {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-/* POSTS */
-
-.posts-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
+.posts-list { display:flex; flex-direction:column; gap:16px; }
 
 .post {
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: rgba(4,16,37,.48);
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:rgba(4,16,37,.48);
 }
 
-.post-content { padding: 17px; }
-
-.post-title {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
-}
+.post-content { padding:17px; }
+.post-title { margin:0; font-size:18px; font-weight:800; overflow-wrap:anywhere; }
 
 .post-text {
-    margin-top: 10px;
-    color: #D1E0F5;
-    font-size: 14px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    margin-top:10px;
+    color:#D1E0F5;
+    font-size:14px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
 
 .post-images {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-    margin-top: 14px;
-    overflow: hidden;
-    border-radius: 10px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px;
+    margin-top:14px;
+    overflow:hidden;
+    border-radius:10px;
 }
 
-.post-images.single { grid-template-columns: 1fr; }
+.post-images.single { grid-template-columns:1fr; }
 
 .post-images img {
-    display: block;
-    width: 100%;
-    max-height: 350px;
-    min-height: 120px;
-    object-fit: cover;
-    background: #102B55;
+    display:block;
+    width:100%;
+    max-height:350px;
+    min-height:120px;
+    object-fit:cover;
+    background:#102B55;
 }
 
-.post-images.single img { max-height: 480px; }
+.post-images.single img { max-height:480px; }
 
-.post-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 15px;
-}
+.post-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:15px; }
 
 .post-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 9px 14px;
-    border-radius: 9px;
-    background: #183F78;
-    border: 1px solid rgba(100,160,255,.25);
-    color: white;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .2s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:9px 14px;
+    border-radius:9px;
+    background:#183F78;
+    border:1px solid rgba(100,160,255,.25);
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    transition:.2s;
 }
 
 .post-button:hover {
-    background: var(--blue);
-    border-color: var(--bright);
-    transform: translateY(-2px);
+    background:var(--blue);
+    border-color:var(--bright);
+    transform:translateY(-2px);
 }
 
 .no-posts {
-    padding: 22px 12px;
-    color: var(--muted);
-    font-size: 13px;
-    text-align: center;
-    border: 1px dashed var(--border);
-    border-radius: 12px;
+    padding:22px 12px;
+    color:var(--muted);
+    font-size:13px;
+    text-align:center;
+    border:1px dashed var(--border);
+    border-radius:12px;
 }
-
-/* FOOTER */
 
 .member-since {
-    color: var(--muted);
-    font-size: 12px;
-    text-align: center;
-    margin-top: 25px;
+    color:var(--muted);
+    font-size:12px;
+    text-align:center;
+    margin-top:25px;
 }
 
-/* MOBILE */
-
 @media(max-width:600px) {
-    .page { margin: 15px auto; }
-    .banner { height: 145px; }
-    .profile-content { padding: 0 17px 22px; }
-    .profile-top { margin-top: -45px; }
-    .avatar { width: 95px; height: 95px; }
-    .display-name { font-size: 25px; }
-    .project-list { gap: 11px; }
-
-    .project {
-        min-height: 105px;
-        padding: 15px 20px;
-        border-radius: 17px;
-    }
-
-    .project-name {
-        font-size: 21px;
-        margin-bottom: 5px;
-    }
-
-    .project-description { font-size: 14px; }
-    .info-grid { grid-template-columns: 1fr; }
-    .section { padding: 16px; }
-    .post-content { padding: 14px; }
-    .post-title { font-size: 16px; }
-    .post-images img { min-height: 100px; }
+    .page { margin:15px auto; }
+    .banner { height:145px; }
+    .profile-content { padding:0 17px 22px; }
+    .profile-top { margin-top:-45px; }
+    .avatar { width:95px; height:95px; }
+    .display-name { font-size:25px; }
+    .project-list { gap:11px; }
+    .project { min-height:105px; padding:15px 20px; border-radius:17px; }
+    .project-name { font-size:21px; margin-bottom:5px; }
+    .project-description { font-size:14px; }
+    .info-grid { grid-template-columns:1fr; }
+    .section { padding:16px; }
+    .post-content { padding:14px; }
+    .post-title { font-size:16px; }
+    .post-images img { min-height:100px; }
 }
 </style>
 </head>
@@ -515,18 +375,14 @@ button:disabled { opacity: .6; cursor: wait; }
 <body>
 <main class="page">
 <div class="profile-card">
-
     <div class="banner"></div>
 
     <div class="profile-content">
-
         <div class="profile-top">
             <div class="avatar-wrap">
-                <img
-                    class="avatar"
-                    src="https://thatwolfyblake.github.io/assets/pfp.png"
-                    alt="Wolfy's avatar"
-                >
+                <img class="avatar"
+                     src="https://thatwolfyblake.github.io/assets/pfp.png"
+                     alt="Wolfy's avatar">
                 <div class="avatar-symbol">✦</div>
             </div>
 
@@ -550,27 +406,22 @@ button:disabled { opacity: .6; cursor: wait; }
             <strong id="followerCount">...</strong> Followers
         </div>
 
-        <!-- BADGES -->
         <section class="section" id="badgesSection" hidden>
             <h2>Badges</h2>
             <div class="badges-list" id="badgesList"></div>
         </section>
 
-        <!-- PERSONAL INFORMATION -->
         <section class="section">
             <h2>Personal Information</h2>
-
             <div class="info-grid">
                 <div class="info-item">
                     <div class="info-label">Pronouns</div>
                     <div class="info-value">He/Him</div>
                 </div>
-
                 <div class="info-item">
                     <div class="info-label">Favorite Colors</div>
                     <div class="info-value">Blue, Green, Purple and Red</div>
                 </div>
-
                 <div class="info-item">
                     <div class="info-label">Status</div>
                     <div class="info-value online">● Online</div>
@@ -578,62 +429,47 @@ button:disabled { opacity: .6; cursor: wait; }
             </div>
         </section>
 
-        <!-- PROJECTS -->
         <section class="section">
             <h2>Projects</h2>
-
             <div class="project-list">
-
-                <a class="project timerune"
-                   href="https://thatwolfyblake.github.io/timerune/">
+                <a class="project timerune" href="https://thatwolfyblake.github.io/timerune/">
                     <div class="project-name">Timerune</div>
                     <div class="project-description">A project by Wolfy</div>
                 </a>
 
-                <a class="project museum"
-                   href="https://thatwolfyblake.github.io/lirons-museum/">
+                <a class="project museum" href="https://thatwolfyblake.github.io/lirons-museum/">
                     <div class="project-name">Liron's Museum</div>
                     <div class="project-description">Explore the world of toons</div>
                 </a>
 
-                <a class="project pro"
-                   href="https://thatwolfyblake.github.io/pro/">
+                <a class="project pro" href="https://thatwolfyblake.github.io/pro/">
                     <div class="project-name">PRO</div>
                     <div class="project-description">for you: ProjectListing, 10 video slots, palette generator</div>
                 </a>
 
-                <a class="project pro"
-                   href="https://thatwolfyblake.github.io/Blocksmith/">
+                <a class="project pro" href="https://thatwolfyblake.github.io/Blocksmith/">
                     <div class="project-name">Blocksmith</div>
                     <div class="project-description">for you: Luau and Html visual coding</div>
                 </a>
-                
-                <a class="project lastflame"
-                   href="https://thatwolfyblake.github.io/LastFlame/">
+
+                <a class="project lastflame" href="https://thatwolfyblake.github.io/LastFlame/">
                     <div class="project-name">Last Flame</div>
                     <div class="project-description">Another Wolfy project</div>
                 </a>
-
             </div>
         </section>
 
-        <!-- CONNECTIONS -->
         <section class="section">
             <h2>Connections</h2>
-
             <a class="connection" href="YOUR_TIKTOK_URL" target="_blank" rel="noopener">
-                <img
-                    src="https://thatwolfyblake.github.io/lirons-museum/assets/tiktok-icon.png"
-                    alt="TikTok"
-                >
+                <img src="https://thatwolfyblake.github.io/lirons-museum/assets/tiktok-icon.png"
+                     alt="TikTok">
                 <span>TikTok</span>
             </a>
         </section>
 
-        <!-- ACTIVITY -->
         <section class="section">
             <h2>Currently Playing</h2>
-
             <div class="activity">
                 <div class="activity-label">Drawing XD</div>
                 <div class="activity-name">Drawing</div>
@@ -641,7 +477,6 @@ button:disabled { opacity: .6; cursor: wait; }
             </div>
         </section>
 
-        <!-- POSTS -->
         <section class="section">
             <h2>Posts</h2>
             <div class="posts-list" id="postsList">
@@ -652,53 +487,43 @@ button:disabled { opacity: .6; cursor: wait; }
         <div class="member-since">
             Member since 11/08/2026 10:34
         </div>
-
     </div>
 </div>
 </main>
 
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<!-- Existing posts file stays in use for now -->
 <script src="posts.js"></script>
 
 <script>
-/* =================================
-   BADGE CONFIGURATION
-   Maximum: 10 badges
-================================= */
+/* BADGES */
 
 const BADGES = [
     {
         image: "https://thatwolfyblake.github.io/assets/badges/owner.png",
         meaning: "Created this website"
-    },
-    { image: "", meaning: "" },
-    { image: "", meaning: "" },
-    { image: "", meaning: "" },
-    { image: "", meaning: "" },
-    { image: "", meaning: "" },
-    { image: "", meaning: "" },
-    { image: "", meaning: "" },
-    { image: "", meaning: "" },
-    { image: "", meaning: "" }
+    }
 ];
 
 const badgesSection = document.getElementById("badgesSection");
 const badgesList = document.getElementById("badgesList");
 
 function renderBadges() {
-    const activeBadges = BADGES.slice(0, 10).filter(
-        badge => badge.image && badge.meaning
-    );
-
     badgesList.replaceChildren();
 
-    if (activeBadges.length === 0) {
+    if (!BADGES.length) {
         badgesSection.hidden = true;
         return;
     }
 
     badgesSection.hidden = false;
 
-    activeBadges.forEach(badge => {
+    BADGES.slice(0, 10).forEach(badge => {
+        if (!badge.image || !badge.meaning) return;
+
         const item = document.createElement("div");
         item.className = "badge-item";
         item.title = badge.meaning;
@@ -718,16 +543,15 @@ function renderBadges() {
 
 renderBadges();
 
-/* =================================
-   POSTS
-================================= */
+
+/* POSTS */
 
 const postsList = document.getElementById("postsList");
 
 function renderPosts() {
     postsList.replaceChildren();
 
-    if (!Array.isArray(window.WOLFY_POSTS) || window.WOLFY_POSTS.length === 0) {
+    if (!Array.isArray(window.WOLFY_POSTS) || !window.WOLFY_POSTS.length) {
         const empty = document.createElement("div");
         empty.className = "no-posts";
         empty.textContent = "No posts yet.";
@@ -756,13 +580,11 @@ function renderPosts() {
             content.appendChild(text);
         }
 
-        if (Array.isArray(post.images) && post.images.length > 0) {
+        if (Array.isArray(post.images) && post.images.length) {
             const images = document.createElement("div");
             images.className = "post-images";
 
-            if (post.images.length === 1) {
-                images.classList.add("single");
-            }
+            if (post.images.length === 1) images.classList.add("single");
 
             post.images.forEach(imageURL => {
                 const image = document.createElement("img");
@@ -775,7 +597,7 @@ function renderPosts() {
             content.appendChild(images);
         }
 
-        if (Array.isArray(post.buttons) && post.buttons.length > 0) {
+        if (Array.isArray(post.buttons) && post.buttons.length) {
             const buttons = document.createElement("div");
             buttons.className = "post-buttons";
 
@@ -788,13 +610,10 @@ function renderPosts() {
                 button.href = buttonData.url;
                 button.target = "_blank";
                 button.rel = "noopener noreferrer";
-
                 buttons.appendChild(button);
             });
 
-            if (buttons.children.length > 0) {
-                content.appendChild(buttons);
-            }
+            if (buttons.children.length) content.appendChild(buttons);
         }
 
         card.appendChild(content);
@@ -804,111 +623,112 @@ function renderPosts() {
 
 renderPosts();
 
-/* =================================
-   GLOBAL FOLLOWER SYSTEM
-================================= */
 
-const FOLLOWER_API =
-"https://script.google.com/macros/s/AKfycbzHZYM_eE67us6UfW03yxHBvU0fyLSWyLXNS7hHUiKpVjx7pe96lAwYG1CwQ6QP8NuO/exec";
+/* SUPABASE FOLLOWER SYSTEM */
 
 const followButton = document.getElementById("followButton");
 const followerCount = document.getElementById("followerCount");
 
+let currentUser = null;
 let isFollowing = false;
-let busy = false;
+let followBusy = false;
 
-let browserID = localStorage.getItem("wolfyFollowerID");
-
-if (!browserID) {
-    browserID = crypto.randomUUID
-        ? crypto.randomUUID()
-        : "browser-" + Date.now() + "-" +
-          Math.random().toString(36).slice(2);
-
-    localStorage.setItem("wolfyFollowerID", browserID);
+function showFollowError(message) {
+    followButton.textContent = message;
+    followButton.disabled = true;
 }
 
-function requestFollowers(action) {
-    return new Promise((resolve, reject) => {
-        const callbackName =
-            "wolfyCallback_" + Math.random().toString(36).slice(2);
+async function refreshFollowData() {
+    const { data, error } = await window.supabaseClient
+        .rpc("get_wolfy_follow_data");
 
-        const script = document.createElement("script");
+    if (error) throw error;
 
-        const timeout = setTimeout(() => {
-            delete window[callbackName];
-            script.remove();
-            reject(new Error("Request timed out"));
-        }, 15000);
+    const result = data && data[0];
 
-        window[callbackName] = (data) => {
-            clearTimeout(timeout);
-            delete window[callbackName];
-            script.remove();
-            resolve(data);
-        };
+    if (!result) throw new Error("No follower data returned.");
 
-        script.onerror = () => {
-            clearTimeout(timeout);
-            delete window[callbackName];
-            script.remove();
-            reject(new Error("Connection failed"));
-        };
+    followerCount.textContent =
+        Number(result.follower_count).toLocaleString("en-US");
 
-        const params = new URLSearchParams({
-            action: action,
-            id: browserID,
-            callback: callbackName
-        });
-
-        script.src = FOLLOWER_API + "?" + params.toString();
-        document.body.appendChild(script);
-    });
-}
-
-function updateDisplay(data) {
-    isFollowing = data.followed;
-    followerCount.textContent = data.count.toLocaleString("en-US");
+    isFollowing = Boolean(result.is_following);
 
     followButton.textContent = isFollowing
         ? "Following ✓"
         : "+ Follow";
 
     followButton.classList.toggle("following", isFollowing);
+    followButton.disabled = false;
 }
 
-async function loadFollowers() {
+async function initializeFollowers() {
     try {
-        const data = await requestFollowers("count");
-        updateDisplay(data);
-        followButton.disabled = false;
+        if (!window.supabaseClient) {
+            throw new Error("Supabase client was not loaded.");
+        }
+
+        const { data, error } =
+            await window.supabaseClient.auth.getUser();
+
+        if (error) throw error;
+
+        currentUser = data.user || null;
+
+        await refreshFollowData();
+
+        if (!currentUser) {
+            followButton.textContent = "Log in to follow";
+        }
     } catch (error) {
-        console.error(error);
+        console.error("Follower system error:", error);
         followerCount.textContent = "?";
-        followButton.textContent = "Unavailable";
+        showFollowError("Unavailable");
     }
 }
 
 followButton.addEventListener("click", async () => {
-    if (busy) return;
+    if (followBusy) return;
 
-    busy = true;
+    if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    followBusy = true;
     followButton.disabled = true;
 
     try {
-        const action = isFollowing ? "unfollow" : "follow";
-        const data = await requestFollowers(action);
-        updateDisplay(data);
+        if (isFollowing) {
+            const { error } = await window.supabaseClient
+                .from("follows")
+                .delete()
+                .eq("follower_id", currentUser.id)
+                .eq("target", "wolfy");
+
+            if (error) throw error;
+        } else {
+            const { error } = await window.supabaseClient
+                .from("follows")
+                .insert({
+                    follower_id: currentUser.id,
+                    target: "wolfy"
+                });
+
+            if (error && error.code !== "23505") throw error;
+        }
+
+        await refreshFollowData();
+
     } catch (error) {
+        console.error("Follow update error:", error);
         alert("Couldn't update your follow. Please try again.");
-        console.error(error);
-    } finally {
-        busy = false;
         followButton.disabled = false;
+    } finally {
+        followBusy = false;
     }
 });
 
-loadFollowers();
+initializeFollowers();
 </script>
 
 </body>
