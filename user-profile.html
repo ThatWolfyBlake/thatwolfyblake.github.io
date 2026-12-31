@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Profile | Wolfy's Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#06152F;
+  --panel:rgba(9,29,65,.94);
+  --blue:#2475E8;
+  --bright:#48A5FF;
+  --text:#F1F6FF;
+  --muted:#9DB2D1;
+  --border:rgba(100,160,255,.18);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at top left,rgba(36,117,232,.18),transparent 45%),
+    radial-gradient(ellipse at bottom right,rgba(72,165,255,.10),transparent 40%),
+    var(--bg);
+  background-image:radial-gradient(rgba(100,160,255,.12) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+body[data-theme="ocean"] { --blue:#087EAA;--bright:#4DD9E8; }
+body[data-theme="purple"] { --blue:#8052D6;--bright:#C19BFF; }
+body[data-theme="sunset"] { --blue:#C65B42;--bright:#FFAA78; }
+body[data-theme="forest"] { --blue:#27845C;--bright:#6BD69B; }
+
+a { color:var(--bright);text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+header {
+  padding:18px 6%;
+  border-bottom:1px solid var(--border);
+  background:rgba(4,15,35,.85);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo { font-size:19px;font-weight:800;color:var(--text); }
+.nav { display:flex;gap:10px;flex-wrap:wrap; }
+.nav a {
+  padding:9px 13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  font-size:13px;
+}
+.nav a:hover { background:rgba(36,117,232,.2); }
+
+main { max-width:900px;margin:35px auto;padding:0 16px 50px; }
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:0 15px 45px rgba(0,0,0,.2);
+  margin-bottom:20px;
+}
+
+.banner {
+  height:220px;
+  background:linear-gradient(135deg,var(--blue),#102B55);
+  background-position:center;
+  background-size:cover;
+  position:relative;
+}
+.banner img { width:100%;height:100%;object-fit:cover;display:none; }
+
+.profile-content { padding:0 25px 25px; }
+.profile-top {
+  display:flex;
+  align-items:end;
+  gap:18px;
+  margin-top:-55px;
+  position:relative;
+}
+.avatar {
+  width:125px;height:125px;
+  border-radius:50%;
+  border:5px solid #091D41;
+  background:#163A70;
+  object-fit:cover;
+  flex-shrink:0;
+}
+.profile-name { padding-bottom:8px; }
+.profile-name h1 { margin:0;font-size:27px;overflow-wrap:anywhere; }
+.profile-name p { margin:6px 0 0;color:var(--muted);font-size:13px; }
+
+.bio {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.7;
+  color:#D9E6FA;
+  margin-top:22px;
+}
+.section-title { font-size:17px;margin:0 0 15px; }
+.muted { color:var(--muted); }
+.status { color:var(--bright);font-size:13px;margin-top:12px; }
+
+button, input, textarea, select {
+  font:inherit;
+}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  background:var(--blue);
+  color:white;
+  font-weight:700;
+  transition:.2s;
+}
+button:hover { filter:brightness(1.15);transform:translateY(-1px); }
+button:disabled { opacity:.55;cursor:not-allowed;transform:none; }
+button.secondary {
+  background:rgba(100,160,255,.12);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+button.danger { background:#9F3434; }
+
+.editor { padding:23px; }
+.editor label {
+  display:block;
+  margin:17px 0 7px;
+  color:#D9E6FA;
+  font-size:13px;
+  font-weight:700;
+}
+.editor input,.editor textarea,.editor select {
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#06152F;
+  color:var(--text);
+  outline:none;
+}
+.editor textarea { min-height:110px;resize:vertical; }
+.editor input:focus,.editor textarea:focus,.editor select:focus {
+  border-color:var(--bright);
+}
+.file-row {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.file-row input { flex:1;min-width:180px; }
+.editor-actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:20px; }
+.hidden { display:none !important; }
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  font-size:12px;
+}
+
+@media(max-width:600px) {
+  header { align-items:flex-start;flex-direction:column; }
+  .banner { height:160px; }
+  .profile-content { padding:0 17px 20px; }
+  .avatar { width:100px;height:100px; }
+  .profile-top { gap:12px;margin-top:-45px; }
+  .profile-name h1 { font-size:21px; }
+}
+</style>
+</head>
+
+<body data-theme="default">
+
+<header>
+  <a class="logo" href="/index.html">Wolfy's Website</a>
+  <nav class="nav">
+    <a href="/index.html">Home</a>
+    <a href="/posts.html">Community</a>
+    <a href="/forums.html">Forums</a>
+    <a href="/account.html">Account</a>
+  </nav>
+</header>
+
+<main>
+  <div id="loading" class="panel" style="padding:25px;text-align:center">
+    Loading profile...
+  </div>
+
+  <div id="errorPanel" class="panel hidden" style="padding:25px">
+    <h2>Couldn't load this profile</h2>
+    <p id="errorMessage" class="muted"></p>
+    <a href="/index.html">Return home</a>
+  </div>
+
+  <section id="profilePanel" class="panel hidden">
+    <div class="banner" id="bannerArea">
+      <img id="bannerImage" alt="Profile banner">
+    </div>
+
+    <div class="profile-content">
+      <div class="profile-top">
+        <img id="avatarImage" class="avatar" alt="Profile picture"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='125' height='125'%3E%3Crect width='100%25' height='100%25' fill='%23163A70'/%3E%3C/svg%3E">
+        <div class="profile-name">
+          <h1 id="displayName">User</h1>
+          <p id="memberSince"></p>
+        </div>
+      </div>
+
+      <div class="bio" id="profileBio">This user hasn't written a bio yet.</div>
+      <div id="ownerNotice" class="status hidden">This is your profile.</div>
+    </div>
+  </section>
+
+  <section id="editorPanel" class="panel editor hidden">
+    <h2 class="section-title">Customize your profile</h2>
+    <p class="muted" style="font-size:13px">
+      Changes are saved to your account. Profile images are checked before being published.
+    </p>
+
+    <label for="nameInput">Display name</label>
+    <input id="nameInput" maxlength="60" placeholder="Your display name">
+
+    <label for="bioInput">Bio</label>
+    <textarea id="bioInput" maxlength="1000" placeholder="Write something about yourself..."></textarea>
+
+    <label for="themeInput">Profile theme</label>
+    <select id="themeInput">
+      <option value="default">Default blue</option>
+      <option value="ocean">Ocean</option>
+      <option value="purple">Purple</option>
+      <option value="sunset">Sunset</option>
+      <option value="forest">Forest</option>
+    </select>
+
+    <label>Profile picture</label>
+    <div class="file-row">
+      <input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+      <button type="button" class="secondary" id="uploadAvatarButton">Upload picture</button>
+    </div>
+
+    <label>Profile banner</label>
+    <div class="file-row">
+      <input id="bannerFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+      <button type="button" class="secondary" id="uploadBannerButton">Upload banner</button>
+    </div>
+
+    <div class="editor-actions">
+      <button id="saveButton">Save changes</button>
+      <button class="secondary" id="cancelButton">Cancel</button>
+    </div>
+
+    <p id="editorStatus" class="status" aria-live="polite"></p>
+  </section>
+
+  <div id="ownerButtons" class="hidden" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+    <button id="editButton">Customize profile</button>
+    <a href="/account.html"><button class="secondary" type="button">Account settings</button></a>
+  </div>
+</main>
+
+<footer>Wolfy's Website</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let profileId = null;
+let profileData = null;
+let editing = false;
+
+function showError(message) {
+  $("loading").classList.add("hidden");
+  $("profilePanel").classList.add("hidden");
+  $("editorPanel").classList.add("hidden");
+  $("errorPanel").classList.remove("hidden");
+  $("errorMessage").textContent = message;
+}
+
+function setStatus(message) {
+  $("editorStatus").textContent = message;
+}
+
+function setTheme(theme) {
+  const allowed = ["default","ocean","purple","sunset","forest"];
+  document.body.dataset.theme = allowed.includes(theme) ? theme : "default";
+}
+
+function safeImageUrl(url) {
+  if (!url) return "";
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
+
+async function findWolfyProfileId() {
+  // The public presence row identifies the owner's profile ID for visitors.
+  const { data, error } = await supabaseClient
+    .from("site_presence")
+    .select("user_id")
+    .eq("target", "wolfy")
+    .maybeSingle();
+
+  if (error) {
+    console.warn("Couldn't check the owner's profile redirect:", error.message);
+    return null;
+  }
+  return data?.user_id || null;
+}
+
+async function loadProfile() {
+  try {
+    if (!window.supabaseClient) {
+      throw new Error("Supabase didn't load. Please try again later.");
+    }
+
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+    currentUser = authData.user || null;
+
+    const params = new URLSearchParams(location.search);
+    const requestedId = params.get("userid");
+
+    // If the signed-in owner opens their own profile, use their existing page.
+    if (currentUser?.email?.toLowerCase() === "wolfmineplayer@gmail.com") {
+      if (!requestedId || requestedId === currentUser.id) {
+        location.replace("/about-me.html");
+        return;
+      }
+    }
+
+    if (!requestedId) {
+      if (!currentUser) {
+        location.replace("/login.html");
+        return;
+      }
+      profileId = currentUser.id;
+    } else {
+      profileId = requestedId;
+    }
+
+    // Also redirect visitors who open the owner's public profile.
+    const wolfyId = await findWolfyProfileId();
+    if (wolfyId && profileId === wolfyId) {
+      location.replace("/about-me.html");
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .select("id,display_name,bio,avatar_url,banner_url,theme,created_at")
+      .eq("id", profileId)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      // Create an empty profile only for the currently signed-in user.
+      if (currentUser && currentUser.id === profileId) {
+        const { data: newProfile, error: createError } = await supabaseClient
+          .from("profiles")
+          .upsert({
+            id: currentUser.id,
+            display_name: "",
+            bio: "",
+            theme: "default"
+          })
+          .select()
+          .single();
+
+        if (createError) throw createError;
+        profileData = newProfile;
+      } else {
+        throw new Error("This profile doesn't exist.");
+      }
+    } else {
+      profileData = data;
+    }
+
+    renderProfile();
+
+  } catch (error) {
+    console.error(error);
+    showError(error.message || "Something went wrong.");
+  }
+}
+
+function renderProfile() {
+  $("loading").classList.add("hidden");
+  $("errorPanel").classList.add("hidden");
+  $("profilePanel").classList.remove("hidden");
+
+  setTheme(profileData.theme);
+
+  $("displayName").textContent =
+    profileData.display_name?.trim() || "Unnamed user";
+
+  $("profileBio").textContent =
+    profileData.bio?.trim() || "This user hasn't written a bio yet.";
+
+  if (profileData.created_at) {
+    $("memberSince").textContent =
+      "Member since " + new Date(profileData.created_at).toLocaleDateString();
+  } else {
+    $("memberSince").textContent = "Community member";
+  }
+
+  const avatar = safeImageUrl(profileData.avatar_url);
+  const banner = safeImageUrl(profileData.banner_url);
+
+  if (avatar) $("avatarImage").src = avatar;
+
+  if (banner) {
+    $("bannerImage").src = banner;
+    $("bannerImage").style.display = "block";
+  }
+
+  const isOwner = currentUser && currentUser.id === profileId;
+
+  $("ownerNotice").classList.toggle("hidden", !isOwner);
+  $("ownerButtons").classList.toggle("hidden", !isOwner);
+}
+
+function openEditor() {
+  editing = true;
+  $("editorPanel").classList.remove("hidden");
+  $("nameInput").value = profileData.display_name || "";
+  $("bioInput").value = profileData.bio || "";
+  $("themeInput").value = profileData.theme || "default";
+  $("editorStatus").textContent = "";
+  $("editorPanel").scrollIntoView({ behavior:"smooth",block:"start" });
+}
+
+function closeEditor() {
+  editing = false;
+  $("editorPanel").classList.add("hidden");
+  $("avatarFile").value = "";
+  $("bannerFile").value = "";
+}
+
+async function saveProfile() {
+  if (!currentUser || currentUser.id !== profileId) {
+    setStatus("You can only edit your own profile.");
+    return;
+  }
+
+  const displayName = $("nameInput").value.trim();
+  const bio = $("bioInput").value.trim();
+  const theme = $("themeInput").value;
+
+  if (displayName.length > 60 || bio.length > 1000) {
+    setStatus("One of the fields is too long.");
+    return;
+  }
+
+  $("saveButton").disabled = true;
+  setStatus("Saving...");
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        display_name: displayName,
+        bio,
+        theme,
+        updated_at: new Date().toISOString()
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    profileData = { ...profileData, ...data };
+    renderProfile();
+    closeEditor();
+
+  } catch (error) {
+    console.error(error);
+    setStatus("Couldn't save: " + error.message);
+  } finally {
+    $("saveButton").disabled = false;
+  }
+}
+
+async function uploadProfileImage(kind) {
+  if (!currentUser || currentUser.id !== profileId) {
+    setStatus("You can only upload images to your own profile.");
+    return;
+  }
+
+  const input = kind === "avatar" ? $("avatarFile") : $("bannerFile");
+  const file = input.files?.[0];
+
+  if (!file) {
+    setStatus("Choose an image first.");
+    return;
+  }
+
+  const allowedTypes = ["image/jpeg","image/png","image/webp","image/gif"];
+  if (!allowedTypes.includes(file.type)) {
+    setStatus("Please use a JPG, PNG, WebP or GIF image.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    setStatus("Images must be 5 MB or smaller.");
+    return;
+  }
+
+  const extension = ({
+    "image/jpeg":"jpg",
+    "image/png":"png",
+    "image/webp":"webp",
+    "image/gif":"gif"
+  })[file.type];
+
+  const path = `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+  const button = kind === "avatar"
+    ? $("uploadAvatarButton")
+    : $("uploadBannerButton");
+
+  button.disabled = true;
+  setStatus("Uploading image for moderation...");
+
+  try {
+    // Upload to the private quarantine bucket first.
+    const { error: uploadError } = await supabaseClient.storage
+      .from("profile-media-pending")
+      .upload(path, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    // The Edge Function checks the image before making it public.
+    const { data: result, error: moderationError } =
+      await supabaseClient.functions.invoke("moderate-profile-image", {
+        body: { path, kind }
+      });
+
+    if (moderationError) throw moderationError;
+
+    if (result?.status !== "approved" || !result.publicUrl) {
+      throw new Error(result?.message || "The image wasn't approved.");
+    }
+
+    const publicUrl = safeImageUrl(result.publicUrl);
+    if (!publicUrl) {
+      throw new Error("The moderation service returned an invalid image URL.");
+    }
+
+    const update = kind === "avatar"
+      ? { avatar_url: publicUrl }
+      : { banner_url: publicUrl };
+
+    const { data, error: updateError } = await supabaseClient
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        ...update,
+        updated_at: new Date().toISOString()
+      })
+      .select()
+      .single();
+
+    if (updateError) throw updateError;
+
+    profileData = { ...profileData, ...data };
+    renderProfile();
+    input.value = "";
+    setStatus("Image approved and uploaded!");
+
+  } catch (error) {
+    console.error(error);
+    setStatus("Upload failed: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+$("editButton").addEventListener("click", openEditor);
+$("cancelButton").addEventListener("click", closeEditor);
+$("saveButton").addEventListener("click", saveProfile);
+$("uploadAvatarButton").addEventListener("click", () => uploadProfileImage("avatar"));
+$("uploadBannerButton").addEventListener("click", () => uploadProfileImage("banner"));
+
+loadProfile();
+</script>
+
+</body>
+</html>
