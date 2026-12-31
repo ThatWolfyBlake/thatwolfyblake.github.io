@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -112,7 +111,64 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 .chat-bubble small{display:block;color:#6e8d9d;font-size:10px;margin-top:4px}
 .chat-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #c9e0eb}
 .chat-compose input{flex:1;min-width:0}
-.chat-empty{margin:auto;text-align:center;color:#7293a4;padding:25px;font-size:13px}
+.chat-empty{margin:auto;text-align:center;color:#7293a4;padding:25px}
+
+/* Paint Studio and BubbleChat */
+#paint-wrap{height:100%;display:flex;flex-direction:column;min-height:0;background:#dceef5}
+#paint-toolbar{gap:8px;padding:8px;box-shadow:0 1px 4px #31586e18}
+#paint-toolbar label{font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px}
+#paint-toolbar input[type=range]{width:75px;accent-color:var(--accent)}
+#paint-toolbar input[type=color]{width:27px;height:24px}
+#paint-workspace{display:grid;grid-template-columns:175px minmax(0,1fr);flex:1;min-height:0}
+#paint-tools{padding:9px;background:linear-gradient(#f8fdff,#dceef7);border-right:1px solid #bdd9e7;overflow:auto}
+.paint-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.paint-tool{min-height:39px;border:1px solid #b8d5e4;border-radius:6px;background:linear-gradient(#fff,#e8f5fb);color:#28546b;font-size:10px;padding:3px}
+.paint-tool.active{border-color:#328fc0;background:linear-gradient(#e8f8ff,#bde8fa)}
+.paint-panel-title{font-size:10px;font-weight:700;color:#7293a4;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+#paint-layers{display:flex;flex-direction:column;gap:4px}
+.paint-layer{display:flex;align-items:center;gap:5px;padding:5px;border:1px solid #c5dfeb;border-radius:5px;background:#f8fdff;font-size:11px}
+.paint-layer.active{border-color:#4c9fc7;background:#e2f5fc}
+.paint-layer span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.paint-layer button{border:0;background:transparent;color:#31586e;padding:2px}
+.paint-layer-actions{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.paint-check{font-size:11px}.paint-zoom-controls{display:flex;align-items:center;justify-content:space-between}
+#paint-canvas-wrap{flex:1;min-height:0;padding:14px;background-color:#cbdde6;display:flex;align-items:center;justify-content:center;overflow:auto}
+#paint-canvas-wrap.show-grid{background-image:linear-gradient(45deg,#dce8ed 25%,transparent 25%),linear-gradient(-45deg,#dce8ed 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dce8ed 75%),linear-gradient(-45deg,transparent 75%,#dce8ed 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+#paint-canvas{background:white;box-shadow:0 2px 12px #31586e33;max-width:none;max-height:none;cursor:crosshair;touch-action:none}
+#chat-shell{height:100%;display:grid;grid-template-columns:58px 220px minmax(0,1fr);min-height:0;background:linear-gradient(135deg,#f7fdff,#e2f3fa)}
+#chat-rail{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 7px;background:linear-gradient(#b8eaff,#65b2d7);border-right:1px solid white}
+.bubble-brand,.empty-orb{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#8bd8f6);border:1px solid white;box-shadow:0 3px 9px #327ba344;color:#1676a5;font-size:21px;font-weight:800}
+.rail-button{width:39px;height:39px;border:1px solid #ffffff8a;border-radius:13px;background:#ffffff40;color:#17638b;font-size:20px}
+.rail-button.active,.rail-button:hover{background:#ffffffb8}
+.rail-spacer{flex:1}
+.rail-status{width:11px;height:11px;border-radius:50%;background:#5be09a;border:2px solid white}
+#chat-side{display:flex;flex-direction:column;background:linear-gradient(#effaff,#dceef7);border-right:1px solid #c2dce8;padding:11px;overflow:auto}
+.bubble-top{display:flex;justify-content:space-between;align-items:center;padding:5px 2px 12px;color:#245875;font-size:15px}
+.bubble-presence{font-size:9px;color:#3caa79;font-weight:700}
+.bubble-search{display:flex;gap:4px}
+.bubble-search .field{min-width:0;padding:7px;font-size:11px}
+.chat-section{font-size:10px;font-weight:800;color:#7293a4;margin:15px 0 5px;letter-spacing:.08em;text-transform:uppercase}
+.chat-row{border:1px solid transparent;transition:background .12s,border-color .12s}
+.chat-row:hover,.chat-row.active{background:linear-gradient(#e8f8ff,#cceafa);border-color:#b5ddeb}
+.chat-head{display:flex;align-items:center;gap:10px;background:linear-gradient(#fff,#e8f6fc);box-shadow:0 1px 3px #31586e12;padding:12px}
+.chat-head-icon{width:34px;height:34px;border-radius:12px;background:linear-gradient(#fff,#c3eafa);display:grid;place-items:center;color:#277aa4;font-size:18px}
+.chat-head strong,.chat-head small{display:block}
+.chat-head small{font-size:10px;font-weight:400;color:#7293a4;margin-top:3px}
+.chat-messages{background:linear-gradient(145deg,#f9fdff,#eaf6fb)}
+.chat-bubble{box-shadow:0 1px 3px #31586e12;border:1px solid #c7e1ed}
+.chat-bubble.mine{border-color:#a9d8ed}
+.chat-compose{background:linear-gradient(#f5fbfe,#e3f2f8);align-items:center}
+.chat-compose .field{border-radius:18px;padding:10px 14px}
+.chat-compose .tool-button{border-radius:18px;background:linear-gradient(#fff,#cceafa);border:1px solid #b4d9e9}
+.bubble-foot{margin-top:auto;padding-top:15px;color:#91aab6;font-size:9px}
+.chat-empty{display:flex;flex-direction:column;align-items:center;gap:8px}
+.chat-empty .empty-orb{width:58px;height:58px;border-radius:20px;font-size:29px}
+.chat-empty p{margin:0;font-size:11px}
+@media(max-width:760px){
+ #paint-workspace{grid-template-columns:130px minmax(0,1fr)}
+ #chat-shell{grid-template-columns:1fr}
+ #chat-rail,#chat-side{display:none}
+}
 
 /* Control Panel */
 .settings-layout{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -285,7 +341,7 @@ setInterval(updateClock,10000);
 /* Desktop settings */
 
 const defaultSettings={
- wallpaper:"aero",
+ wallpaper:"bliss",
  accent:"#176eaa",
  icons:true,
  sounds:false,
@@ -294,6 +350,7 @@ const defaultSettings={
 let machineSettings={...defaultSettings};
 
 const wallpapers={
+ bliss:"url(https://upload.wikimedia.org/wikipedia/commons/a/a5/Windows_XP_Bliss.jpg) center center / cover no-repeat",
  aero:"radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-gradient(ellipse at 78% 30%,#ffffffb3,transparent 19%),linear-gradient(145deg,#b9efff,#63c6ed 42%,#3a9fd4 75%,#b5e9f7)",
  sunset:"radial-gradient(ellipse at 20% 15%,#fff7df,transparent 25%),linear-gradient(145deg,#ffe6bd,#f7a9a9 48%,#b38bd8 100%)",
  forest:"radial-gradient(ellipse at 20% 15%,#efffe8,transparent 25%),linear-gradient(145deg,#d3f3c9,#76c6a0 48%,#267d83 100%)",
@@ -312,7 +369,7 @@ function saveMachineSettings(){
  localStorage.setItem("sunnyside-pc-settings",JSON.stringify(machineSettings));
 }
 function applyMachineSettings(){
- document.body.style.background=wallpapers[machineSettings.wallpaper]||wallpapers.aero;
+ document.body.style.background=machineSettings.customWallpaper?"url("+machineSettings.customWallpaper+") center center / cover no-repeat":(wallpapers[machineSettings.wallpaper]||wallpapers.bliss);
  document.documentElement.style.setProperty("--accent",machineSettings.accent);
  $("desktop-icons").style.display=machineSettings.icons?"grid":"none";
  $("screen-dim").style.opacity=String(1-(machineSettings.brightness/100));
@@ -468,7 +525,7 @@ $("upload-input").addEventListener("change",async e=>{
 function createWindow(id){
  const app=apps[id];
  if(!app)return null;
- const old=document.querySelector(`.window[data-app="${id}"]`);
+ const old=document.querySelector(\`.window[data-app="\${id}"]\`);
  if(old){old.classList.remove("minimized");focusWindow(old);return old}
  const w=document.createElement("section");
  w.className="window";
@@ -477,17 +534,17 @@ function createWindow(id){
  w.style.top=Math.max(20,Math.min(innerHeight-520,45+windowCount*20))+"px";
  w.style.zIndex=++zIndex;
  windowCount++;
- w.innerHTML=`
+ w.innerHTML=\`
   <div class="titlebar">
-   <img src="${ICON}${app.icon}_24_regular.svg" alt="">
-   <div class="window-title">${app.title}</div>
+   <img src="\${ICON}\${app.icon}_24_regular.svg" alt="">
+   <div class="window-title">\${app.title}</div>
    <div class="win-controls">
     <button data-action="minimize">−</button>
     <button data-action="maximize">□</button>
     <button class="close" data-action="close">×</button>
    </div>
   </div>
-  <div class="window-content"></div>`;
+  <div class="window-content"></div>\`;
  $("window-layer").append(w);
  w.addEventListener("pointerdown",()=>focusWindow(w));
  w.querySelectorAll("[data-action]").forEach(b=>b.onclick=e=>{
@@ -512,7 +569,7 @@ function createWindow(id){
  const t=document.createElement("button");
  t.className="task-app active";
  t.dataset.app=id;
- t.innerHTML=`<img src="${ICON}${app.icon}_20_regular.svg" width="19"><span>${app.title}</span>`;
+ t.innerHTML=\`<img src="\${ICON}\${app.icon}_20_regular.svg" width="19"><span>\${app.title}</span>\`;
  t.onclick=()=>{w.classList.remove("minimized");focusWindow(w)};
  $("task-buttons").append(t);
  return w;
@@ -524,7 +581,7 @@ function focusWindow(w){
 function closeWindow(w){
  const id=w.dataset.app;
  w.remove();
- document.querySelector(`.task-app[data-app="${id}"]`)?.remove();
+ document.querySelector(\`.task-app[data-app="\${id}"]\`)?.remove();
  if(id==="bubble"&&chatPoll){clearInterval(chatPoll);chatPoll=null}
  if(id==="taskmgr"&&taskManagerTimer){clearInterval(taskManagerTimer);taskManagerTimer=null}
 }
@@ -561,7 +618,7 @@ function renderNotesList(){
  ns.forEach(n=>{
   const b=document.createElement("button");
   b.className="note-entry"+(selectedNote===n.id?" selected":"");
-  b.innerHTML=`<strong>${escapeHTML(n.name)}</strong><small>${new Date(n.updated_at||n.created_at||Date.now()).toLocaleDateString()}</small>`;
+  b.innerHTML=\`<strong>\${escapeHTML(n.name)}</strong><small>\${new Date(n.updated_at||n.created_at||Date.now()).toLocaleDateString()}</small>\`;
   b.onclick=()=>{selectedNote=n.id;renderNotesList();loadNoteEditor(n)};
   list.append(b);
  });
@@ -569,17 +626,17 @@ function renderNotesList(){
 function loadNoteEditor(n){
  const w=document.querySelector('.window[data-app="notes"]');
  if(!w)return;
- w.querySelector("#note-title").value=n.name.replace(/\.txt$/i,"");
+ w.querySelector("#note-title").value=n.name.replace(/\\.txt$/i,"");
  w.querySelector("#note-body").value=n.text_content||"";
  w.querySelector("#note-status").textContent="Opened";
 }
 function renderNotesApp(w){
  const c=w.querySelector(".window-content");
- c.innerHTML=`
+ c.innerHTML=\`
   <div class="toolbar">
-   <button class="tool-button" id="new-note">${ico("add",20)} New note</button>
-   <button class="tool-button" id="save-note">${ico("save",20)} Save</button>
-   <button class="tool-button" id="delete-note">${ico("delete",20)} Delete</button>
+   <button class="tool-button" id="new-note">\${ico("add",20)} New note</button>
+   <button class="tool-button" id="save-note">\${ico("save",20)} Save</button>
+   <button class="tool-button" id="delete-note">\${ico("delete",20)} Delete</button>
   </div>
   <div id="notes-layout">
    <div id="notes-list"></div>
@@ -588,7 +645,7 @@ function renderNotesApp(w){
     <textarea id="note-body" placeholder="Start writing..."></textarea>
     <div id="note-status">Ready</div>
    </div>
-  </div>`;
+  </div>\`;
  c.querySelector("#new-note").onclick=async()=>{
   const b=c.querySelector("#new-note");b.disabled=true;
   try{
@@ -603,7 +660,7 @@ function renderNotesApp(w){
   if(!selectedNote){showToast("Create a note first");return}
   const r=fileRecords.find(x=>x.id===selectedNote);
   if(!r)return;
-  r.name=(c.querySelector("#note-title").value.trim()||"Untitled note").replace(/\.txt$/i,"")+".txt";
+  r.name=(c.querySelector("#note-title").value.trim()||"Untitled note").replace(/\\.txt$/i,"")+".txt";
   r.text_content=c.querySelector("#note-body").value;
   r.size_bytes=new Blob([r.text_content]).size;
   try{await saveRecord(r);c.querySelector("#note-status").textContent="Saved";showToast("Note saved")}
@@ -612,7 +669,7 @@ function renderNotesApp(w){
  c.querySelector("#delete-note").onclick=async()=>{
   const r=fileRecords.find(x=>x.id===selectedNote);
   if(!r)return;
-  if(!confirm(`Delete "${r.name}"?`))return;
+  if(!confirm(\`Delete "\${r.name}"?\`))return;
   try{
    await removeRecord(r);selectedNote=null;
    c.querySelector("#note-title").value="";
@@ -627,7 +684,7 @@ function renderNotesApp(w){
 
 function renderFilesApp(w){
  const c=w.querySelector(".window-content");
- c.innerHTML=`
+ c.innerHTML=\`
   <div class="toolbar">
    <button class="tool-button" id="back-folder">Back</button>
    <input id="file-path" readonly value="This PC / Documents">
@@ -637,13 +694,13 @@ function renderFilesApp(w){
   <div id="file-layout">
    <aside id="file-sidebar">
     <div class="muted">FAVORITES</div>
-    ${FOLDERS.map(f=>`<button class="folder-link" data-folder="${f}">${ico("folder",18)}${f}</button>`).join("")}
+    \${FOLDERS.map(f=>\`<button class="folder-link" data-folder="\${f}">\${ico("folder",18)}\${f}</button>\`).join("")}
     <div class="muted" style="padding:15px 8px 5px">COMPUTER</div>
-    <button class="folder-link" data-folder="This PC">${ico("desktop",18)}This PC</button>
-    <button class="folder-link" data-folder="Recycle Bin">${ico("delete",18)}Recycle Bin</button>
+    <button class="folder-link" data-folder="This PC">\${ico("desktop",18)}This PC</button>
+    <button class="folder-link" data-folder="Recycle Bin">\${ico("delete",18)}Recycle Bin</button>
    </aside>
    <main id="file-main"><div id="file-list"></div><div id="file-footer">Ready</div></main>
-  </div>`;
+  </div>\`;
  c.querySelectorAll("[data-folder]").forEach(b=>b.onclick=()=>{currentFolder=b.dataset.folder;renderFileList()});
  c.querySelector("#back-folder").onclick=()=>{currentFolder="This PC";renderFileList()};
  c.querySelector("#upload-files").onclick=()=>{
@@ -656,42 +713,78 @@ function renderFilesApp(w){
   try{
    const r=await createNote(n,currentFolder==="This PC"?"Documents":currentFolder);
    currentFolder=r.folder;renderFileList();showToast("Note created");
-  }catch(e){showToast("Couldn't create note: "+e.message)}
+  }catch(e){showToast("Couldn't create note")}
  };
  renderFileList();
 }
-function updateFolderButtons(){
- document.querySelectorAll(".folder-link").forEach(b=>b.classList.toggle("selected",b.dataset.folder===currentFolder));
- const p=$("file-path");
- if(p)p.value=currentFolder==="This PC"?"This PC":"This PC / "+currentFolder;
-}
+/* File Browser rendering */
+
 function renderFileList(){
  const list=$("file-list");
  if(!list)return;
- updateFolderButtons();
+ const path=$("file-path");
+ if(path)path.value="This PC / "+currentFolder;
+ document.querySelectorAll(".folder-link").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.folder===currentFolder);
+ });
  list.innerHTML="";
  if(currentFolder==="This PC"){
-  list.innerHTML=FOLDERS.map(f=>`<button class="file-item" data-open-folder="${f}">${ico("folder",32)}<span>${f}</span></button>`).join("");
-  list.querySelectorAll("[data-open-folder]").forEach(b=>b.onclick=()=>{currentFolder=b.dataset.openFolder;renderFileList()});
-  $("file-footer").textContent="6 folders";return;
+  FOLDERS.forEach(folder=>{
+   const b=document.createElement("button");
+   b.className="file-item";
+   b.innerHTML=ico("folder",34)+`<span>${escapeHTML(folder)}</span>`;
+   b.onclick=()=>{currentFolder=folder;renderFileList()};
+   list.append(b);
+  });
+  $("file-footer").textContent=FOLDERS.length+" folders";
+  return;
  }
- const arr=fileRecords.filter(x=>x.folder===currentFolder);
- if(!arr.length)list.innerHTML='<div class="empty-folder">This folder is empty.<br><br>Upload a file or create a note to get started.</div>';
- arr.forEach(r=>{
+ const records=fileRecords.filter(r=>r.folder===currentFolder);
+ if(!records.length){
+  list.innerHTML='<div class="empty-folder">This folder is empty.</div>';
+ }else{
+  records.forEach(r=>{
+   const b=document.createElement("button");
+   b.className="file-item";
+   const icon=r.mime_type?.startsWith("image/")?"image":
+    r.mime_type?.startsWith("audio/")?"music_note_2":
+    r.mime_type?.startsWith("video/")?"video":
+    r.mime_type==="text/plain"?"document_text":"document";
+   b.innerHTML=ico(icon,34)+`<span>${escapeHTML(r.name)}</span>`;
+   b.onclick=()=>{selectedFile=r.id;openFile(r)};
+   b.oncontextmenu=e=>{
+    e.preventDefault();
+    if(confirm(`Delete "${r.name}"?`)){
+     removeRecord(r).then(()=>showToast("File deleted")).catch(()=>showToast("Delete failed"));
+    }
+   };
+   list.append(b);
+  });
+ }
+ $("file-footer").textContent=records.length+" item(s) · Right-click an item to delete";
+}
+
+function searchFiles(query){
+ const q=String(query||"").trim().toLowerCase();
+ if(!q)return;
+ openApp("files");
+ currentFolder="This PC";
+ renderFileList();
+ const list=$("file-list");
+ const matches=fileRecords.filter(r=>r.name.toLowerCase().includes(q));
+ list.innerHTML="";
+ if(!matches.length){
+  list.innerHTML='<div class="empty-folder">No matching files found.</div>';
+  return;
+ }
+ matches.forEach(r=>{
   const b=document.createElement("button");
   b.className="file-item";
-  const type=r.mime_type||"";
-  const icoName=type.startsWith("image/")?"image":type.startsWith("audio/")?"music_note_2":type.startsWith("video/")?"video":"document";
-  b.innerHTML=`${ico(icoName,32)}<span>${escapeHTML(r.name)}</span>`;
-  b.ondblclick=()=>openFile(r);
-  b.onclick=()=>{document.querySelectorAll(".file-item").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");selectedFile=r};
-  b.oncontextmenu=e=>{
-   e.preventDefault();
-   if(confirm(`Move "${r.name}" to Recycle Bin?`)){r.folder="Recycle Bin";saveRecord(r)}
-  };
+  b.innerHTML=ico("document",34)+`<span>${escapeHTML(r.name)}</span><small>${escapeHTML(r.folder)}</small>`;
+  b.onclick=()=>openFile(r);
   list.append(b);
  });
- $("file-footer").textContent=arr.length+" item(s)";
+ $("file-footer").textContent=matches.length+" search result(s)";
 }
 
 /* File Viewer */
@@ -700,132 +793,627 @@ function renderViewerApp(w){
  const c=w.querySelector(".window-content");
  c.innerHTML=`
   <div class="toolbar">
-   <button class="tool-button" id="viewer-open">Open file</button>
-   <button class="tool-button" id="viewer-download">Download</button>
+   <button class="tool-button" id="viewer-open">${ico("folder_open",18)} Open file</button>
+   <span class="muted">Images · Audio · Video · Text</span>
   </div>
   <div id="viewer-area">
-   <div id="viewer-stage"><div class="chat-empty">Choose a file in File Browser to view it.</div></div>
+   <div id="viewer-stage"><div class="muted">Choose a file from File Browser to preview it.</div></div>
    <div id="viewer-meta">No file selected</div>
   </div>`;
- c.querySelector("#viewer-open").onclick=()=>openApp("files");
- c.querySelector("#viewer-download").onclick=downloadSelectedFile;
+ c.querySelector("#viewer-open").onclick=()=>{
+  openApp("files");
+ };
 }
+
 async function openFile(r){
+ if(!r)return;
+ selectedFile=r.id;
+ if(r.mime_type==="text/plain"||r.name.toLowerCase().endsWith(".txt")){
+  openApp("notes");
+  selectedNote=r.id;
+  renderNotesList();
+  loadNoteEditor(r);
+  return;
+ }
  const w=openApp("viewer");
- const stage=w.querySelector("#viewer-stage"),meta=w.querySelector("#viewer-meta");
- if(viewerURL)URL.revokeObjectURL(viewerURL);
- stage.textContent="Loading...";
+ const stage=w.querySelector("#viewer-stage");
+ const meta=w.querySelector("#viewer-meta");
+ stage.innerHTML='<div class="muted">Loading preview...</div>';
  try{
   const blob=await getBlob(r);
+  if(viewerURL)URL.revokeObjectURL(viewerURL);
   viewerURL=URL.createObjectURL(blob);
-  const type=(r.mime_type||blob.type||"").toLowerCase();
-  if(type.startsWith("image/"))stage.innerHTML=`<img src="${viewerURL}" alt="${escapeHTML(r.name)}">`;
-  else if(type.startsWith("audio/"))stage.innerHTML=`<audio controls src="${viewerURL}"></audio>`;
-  else if(type.startsWith("video/"))stage.innerHTML=`<video controls src="${viewerURL}"></video>`;
-  else if(type.startsWith("text/")||r.name.endsWith(".txt"))stage.innerHTML=`<pre style="white-space:pre-wrap;overflow-wrap:anywhere;width:100%;height:100%;overflow:auto;padding:15px">${escapeHTML(r.text_content??await blob.text())}</pre>`;
-  else stage.textContent="This file type cannot be previewed.";
-  meta.textContent=r.name+" · "+formatBytes(r.size_bytes||blob.size);
-  selectedFile=r;
- }catch(e){stage.textContent="Unable to open file.";showToast("Couldn't open file")}
-}
-async function downloadSelectedFile(){
- if(!selectedFile){showToast("Select a file first");return}
- try{
-  const u=URL.createObjectURL(await getBlob(selectedFile));
-  const a=document.createElement("a");a.href=u;a.download=selectedFile.name;a.click();
-  setTimeout(()=>URL.revokeObjectURL(u),1500);
- }catch(e){showToast("Download failed")}
-}
-function formatBytes(n){
- if(!n)return"0 B";
- const u=["B","KB","MB","GB"],i=Math.min(3,Math.floor(Math.log(n)/Math.log(1024)));
- return(n/1024**i).toFixed(i?1:0)+" "+u[i];
-}
-function searchFiles(q){
- closeStart();
- if(!q.trim())return;
- openApp("files");
- const r=fileRecords.find(x=>x.name.toLowerCase().includes(q.toLowerCase()));
- if(!r){showToast("No matching files");return}
- currentFolder=r.folder;renderFileList();showToast("Showing "+r.name);
+  if(r.mime_type?.startsWith("image/")){
+   stage.innerHTML=`<img src="${viewerURL}" alt="${escapeHTML(r.name)}">`;
+  }else if(r.mime_type?.startsWith("audio/")){
+   stage.innerHTML=`<audio controls src="${viewerURL}"></audio>`;
+  }else if(r.mime_type?.startsWith("video/")){
+   stage.innerHTML=`<video controls src="${viewerURL}"></video>`;
+  }else{
+   const text=await blob.text();
+   stage.innerHTML=`<pre style="white-space:pre-wrap;max-width:100%;overflow-wrap:anywhere;color:#31586e">${escapeHTML(text.slice(0,30000))}</pre>`;
+  }
+  meta.textContent=r.name+" · "+(r.size_bytes||blob.size)+" bytes";
+ }catch(e){
+  console.error(e);
+  stage.innerHTML='<div class="muted">This file could not be previewed.</div>';
+  meta.textContent=r.name;
+ }
 }
 
-/* Paint */
+/* Paint Studio */
 
+let paintState={
+ tool:"pencil",color:"#1c6fa0",size:4,opacity:100,fill:false,
+ layers:[],active:0,undo:[],redo:[],drawing:false,start:null,last:null,
+ snapshot:null,grid:false,zoom:100
+};
+let paintCanvas=null,paintCtx=null;
+
+function newPaintLayer(name){
+ const canvas=document.createElement("canvas");
+ canvas.width=1000;canvas.height=650;
+ return {name,canvas,visible:true};
+}
+function paintComposite(){
+ if(!paintCanvas)return;
+ paintCanvas.width=1000;
+ paintCanvas.height=650;
+ paintCtx=paintCanvas.getContext("2d");
+ paintCtx.fillStyle="#ffffff";
+ paintCtx.fillRect(0,0,1000,650);
+ paintState.layers.forEach(layer=>{
+  if(layer.visible)paintCtx.drawImage(layer.canvas,0,0);
+ });
+}
+function paintSaveHistory(){
+ const state=paintState.layers.map(layer=>({
+  name:layer.name,visible:layer.visible,
+  image:layer.canvas.toDataURL("image/png")
+ }));
+ paintState.undo.push(state);
+ if(paintState.undo.length>30)paintState.undo.shift();
+ paintState.redo=[];
+}
+function paintRestore(state){
+ paintState.layers=[];
+ state.forEach(item=>{
+  const layer=newPaintLayer(item.name);
+  layer.visible=item.visible;
+  const img=new Image();
+  img.onload=()=>{
+   layer.canvas.getContext("2d").drawImage(img,0,0);
+   paintComposite();
+  };
+  img.src=item.image;
+  paintState.layers.push(layer);
+ });
+ paintState.active=Math.min(paintState.active,paintState.layers.length-1);
+ paintRenderLayers();
+ paintComposite();
+}
+function paintUndo(){
+ if(!paintState.undo.length)return;
+ const now=paintState.layers.map(layer=>({
+  name:layer.name,visible:layer.visible,image:layer.canvas.toDataURL()
+ }));
+ paintState.redo.push(now);
+ paintRestore(paintState.undo.pop());
+}
+function paintRedo(){
+ if(!paintState.redo.length)return;
+ const now=paintState.layers.map(layer=>({
+  name:layer.name,visible:layer.visible,image:layer.canvas.toDataURL()
+ }));
+ paintState.undo.push(now);
+ paintRestore(paintState.redo.pop());
+}
+function paintActiveLayer(){
+ return paintState.layers[paintState.active];
+}
+function paintRenderLayers(){
+ const el=$("paint-layers");
+ if(!el)return;
+ el.innerHTML="";
+ paintState.layers.forEach((layer,i)=>{
+  const row=document.createElement("div");
+  row.className="paint-layer"+(i===paintState.active?" active":"");
+  row.innerHTML=`
+   <button title="Toggle visibility">${layer.visible?"◉":"○"}</button>
+   <span title="Select layer">${escapeHTML(layer.name)}</span>
+   <button title="Move layer up">↑</button>`;
+  row.children[0].onclick=()=>{
+   layer.visible=!layer.visible;
+   paintRenderLayers();paintComposite();
+  };
+  row.children[1].onclick=()=>{
+   paintState.active=i;paintRenderLayers();
+  };
+  row.children[2].onclick=()=>{
+   if(i===0)return;
+   [paintState.layers[i-1],paintState.layers[i]]=[paintState.layers[i],paintState.layers[i-1]];
+   paintState.active=i-1;
+   paintRenderLayers();paintComposite();
+  };
+  el.append(row);
+ });
+}
+function paintSetTool(tool){
+ paintState.tool=tool;
+ document.querySelectorAll(".paint-tool").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tool===tool);
+ });
+}
+function paintPoint(e){
+ const rect=paintCanvas.getBoundingClientRect();
+ return {
+  x:(e.clientX-rect.left)*(paintCanvas.width/rect.width),
+  y:(e.clientY-rect.top)*(paintCanvas.height/rect.height)
+ };
+}
+function paintDrawSegment(ctx,a,b,preview=false){
+ const tool=paintState.tool;
+ ctx.save();
+ ctx.globalAlpha=paintState.opacity/100;
+ ctx.strokeStyle=paintState.color;
+ ctx.fillStyle=paintState.color;
+ ctx.lineWidth=paintState.size;
+ ctx.lineCap=tool==="pixel"?"square":"round";
+ ctx.lineJoin="round";
+ if(tool==="eraser"){
+  ctx.globalCompositeOperation="destination-out";
+  ctx.lineWidth=paintState.size*2;
+ }
+ if(tool==="marker"){
+  ctx.globalAlpha*=.28;
+  ctx.lineWidth=paintState.size*3;
+ }
+ if(tool==="airbrush"){
+  ctx.globalAlpha*=.18;
+  ctx.lineWidth=paintState.size*5;
+ }
+ if(["pencil","pen","marker","airbrush","eraser","pixel","calligraphy"].includes(tool)){
+  ctx.beginPath();
+  ctx.moveTo(a.x,a.y);
+  if(tool==="calligraphy")ctx.lineWidth=paintState.size*2;
+  ctx.lineTo(b.x,b.y);
+  ctx.stroke();
+ }else{
+  const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);
+  const width=Math.abs(b.x-a.x),height=Math.abs(b.y-a.y);
+  ctx.beginPath();
+  if(tool==="line"){
+   ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+  }else if(tool==="rectangle"||tool==="rounded"){
+   if(tool==="rounded"&&ctx.roundRect)ctx.roundRect(x,y,width,height,12);
+   else ctx.rect(x,y,width,height);
+  }else if(tool==="ellipse"){
+   ctx.ellipse(x+width/2,y+height/2,Math.max(1,width/2),Math.max(1,height/2),0,0,Math.PI*2);
+  }else if(tool==="triangle"){
+   ctx.moveTo(x+width/2,y);ctx.lineTo(x+width,y+height);ctx.lineTo(x,y+height);ctx.closePath();
+  }else if(tool==="star"){
+   for(let i=0;i<10;i++){
+    const radius=i%2===0?Math.min(width,height)/2:Math.min(width,height)/4;
+    const angle=-Math.PI/2+i*Math.PI/5;
+    const px=x+width/2+Math.cos(angle)*radius;
+    const py=y+height/2+Math.sin(angle)*radius;
+    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+   }
+   ctx.closePath();
+  }else if(tool==="arrow"){
+   const angle=Math.atan2(b.y-a.y,b.x-a.x);
+   const head=14+paintState.size;
+   ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+   ctx.moveTo(b.x,b.y);
+   ctx.lineTo(b.x-head*Math.cos(angle-.45),b.y-head*Math.sin(angle-.45));
+   ctx.moveTo(b.x,b.y);
+   ctx.lineTo(b.x-head*Math.cos(angle+.45),b.y-head*Math.sin(angle+.45));
+  }
+  if(paintState.fill&&["rectangle","rounded","ellipse","triangle","star"].includes(tool))ctx.fill();
+  else ctx.stroke();
+ }
+ ctx.restore();
+}
+function paintPointerDown(e){
+ const layer=paintActiveLayer();
+ if(!layer||!layer.visible)return;
+ paintCanvas.setPointerCapture(e.pointerId);
+ paintState.drawing=true;
+ paintState.start=paintPoint(e);
+ paintState.last=paintState.start;
+ paintSaveHistory();
+ if(["pencil","pen","marker","airbrush","eraser","pixel","calligraphy"].includes(paintState.tool)){
+  const ctx=layer.canvas.getContext("2d");
+  paintDrawSegment(ctx,paintState.start,paintState.start);
+  paintComposite();
+ }else{
+  paintState.snapshot=layer.canvas.toDataURL();
+ }
+}
+function paintPointerMove(e){
+ if(!paintState.drawing)return;
+ const point=paintPoint(e),layer=paintActiveLayer();
+ if(!layer)return;
+ const freehand=["pencil","pen","marker","airbrush","eraser","pixel","calligraphy"].includes(paintState.tool);
+ if(freehand){
+  paintDrawSegment(layer.canvas.getContext("2d"),paintState.last,point);
+  paintState.last=point;
+  paintComposite();
+ }else{
+  const img=new Image();
+  img.onload=()=>{
+   const ctx=layer.canvas.getContext("2d");
+   ctx.clearRect(0,0,1000,650);
+   ctx.drawImage(img,0,0);
+   paintDrawSegment(ctx,paintState.start,point);
+   paintComposite();
+  };
+  img.src=paintState.snapshot;
+ }
+}
+function paintPointerUp(){
+ if(!paintState.drawing)return;
+ paintState.drawing=false;
+ paintState.snapshot=null;
+}
+function paintAddLayer(){
+ paintState.layers.push(newPaintLayer("Layer "+(paintState.layers.length+1)));
+ paintState.active=paintState.layers.length-1;
+ paintRenderLayers();paintComposite();
+}
+function paintRemoveLayer(){
+ if(paintState.layers.length<=1){showToast("You need at least one layer");return}
+ paintState.layers.splice(paintState.active,1);
+ paintState.active=Math.max(0,paintState.active-1);
+ paintRenderLayers();paintComposite();
+}
+async function paintSaveImage(){
+ paintComposite();
+ paintCanvas.toBlob(async blob=>{
+  if(!blob)return;
+  const id=makeId();
+  const name="Painting "+new Date().toLocaleString().replace(/[/:]/g,"-")+".png";
+  const record={
+   id,name,folder:"Pictures",mime_type:"image/png",
+   size_bytes:blob.size,text_content:null,storage_path:null,
+   created_at:new Date().toISOString()
+  };
+  try{
+   if(currentUser){
+    const path=currentUser.id+"/"+id;
+    const {error}=await supa().storage.from("machine-files").upload(path,blob,{contentType:"image/png"});
+    if(error)throw error;
+    record.storage_path=path;
+    await saveRecord(record);
+   }else{
+    record.blob=blob;
+    await saveRecord(record);
+   }
+   showToast("Painting saved to Pictures");
+  }catch(e){console.error(e);showToast("Couldn't save painting")}
+ },"image/png");
+}
 function renderPaintApp(w){
  const c=w.querySelector(".window-content");
+ paintState={
+  tool:"pencil",color:"#1c6fa0",size:4,opacity:100,fill:false,
+  layers:[newPaintLayer("Background"),newPaintLayer("Layer 1")],
+  active:1,undo:[],redo:[],drawing:false,start:null,last:null,
+  snapshot:null,grid:false,zoom:100
+ };
  c.innerHTML=`
   <div id="paint-wrap">
    <div id="paint-toolbar">
-    <label>Tool
-     <select id="paint-tool">
-      <option value="pencil">Pencil</option>
-      <option value="eraser">Eraser</option>
-      <option value="line">Line</option>
-      <option value="rect">Rectangle</option>
-      <option value="circle">Circle</option>
-     </select>
-    </label>
-    <label>Color <input type="color" id="paint-color" value="#176eaa"></label>
-    <label>Brush <input type="range" id="paint-size" min="1" max="40" value="5"></label>
-    <button class="tool-button" id="paint-undo">Undo</button>
-    <button class="tool-button" id="paint-clear">Clear</button>
-    <button class="tool-button" id="paint-save">Save to Pictures</button>
+    <button class="tool-button" id="paint-undo">↶ Undo</button>
+    <button class="tool-button" id="paint-redo">↷ Redo</button>
+    <button class="tool-button" id="paint-save">${ico("save",18)} Save</button>
+    <label>Size <input id="paint-size" type="range" min="1" max="60" value="4"><span id="paint-size-value">4</span></label>
+    <label>Color <input id="paint-color" type="color" value="#1c6fa0"></label>
+    <label>Opacity <input id="paint-opacity" type="range" min="5" max="100" value="100"></label>
+    <label><input id="paint-fill" type="checkbox"> Fill</label>
    </div>
-   <div id="paint-canvas-wrap"><canvas id="paint-canvas" width="1000" height="620"></canvas></div>
+   <div id="paint-workspace">
+    <aside id="paint-tools">
+     <div class="paint-panel-title">Tools</div>
+     <div class="paint-tool-grid">
+      ${[
+       ["pencil","Pencil"],["pen","Pen"],["marker","Marker"],
+       ["airbrush","Airbrush"],["calligraphy","Calligraphy"],["pixel","Pixel"],
+       ["eraser","Eraser"],["line","Line"],["rectangle","Rectangle"],
+       ["rounded","Round rect"],["ellipse","Ellipse"],["triangle","Triangle"],
+       ["star","Star"],["arrow","Arrow"]
+      ].map(([tool,label])=>`<button class="paint-tool${tool==="pencil"?" active":""}" data-tool="${tool}">${label}</button>`).join("")}
+     </div>
+     <div class="paint-panel-title">Layers</div>
+     <div id="paint-layers"></div>
+     <div class="paint-layer-actions" style="margin-top:6px">
+      <button class="tool-button" id="layer-add">+ Add</button>
+      <button class="tool-button" id="layer-delete">− Delete</button>
+      <button class="tool-button" id="layer-rename">Rename</button>
+      <button class="tool-button" id="layer-down">Move down</button>
+     </div>
+     <div class="paint-panel-title">Canvas</div>
+     <label class="paint-check"><input type="checkbox" id="paint-grid"> Show grid</label>
+     <div class="paint-zoom-controls">
+      <button class="tool-button" id="paint-zoom-out">−</button>
+      <span id="paint-zoom-label" class="muted">100%</span>
+      <button class="tool-button" id="paint-zoom-in">+</button>
+     </div>
+     <button class="tool-button" id="paint-clear" style="margin-top:8px">Clear layer</button>
+    </aside>
+    <div id="paint-canvas-wrap">
+     <canvas id="paint-canvas" width="1000" height="650"></canvas>
+    </div>
+   </div>
   </div>`;
- const cv=c.querySelector("#paint-canvas"),ctx=cv.getContext("2d");
- let undo=[],drawing=false,start=null,snapshot=null;
- ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
- function remember(){
-  undo.push(ctx.getImageData(0,0,cv.width,cv.height));
-  if(undo.length>20)undo.shift();
- }
- function pos(e){
-  const r=cv.getBoundingClientRect();
-  return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};
- }
- function drawShape(p){
-  ctx.putImageData(snapshot,0,0);
-  ctx.lineWidth=+$("paint-size").value;
-  ctx.lineCap="round";ctx.strokeStyle=$("paint-color").value;
-  const t=$("paint-tool").value;
-  if(t==="line"){ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(p.x,p.y);ctx.stroke()}
-  if(t==="rect")ctx.strokeRect(start.x,start.y,p.x-start.x,p.y-start.y);
-  if(t==="circle"){
-   const dx=p.x-start.x,dy=p.y-start.y;
-   ctx.beginPath();ctx.ellipse(start.x,start.y,Math.abs(dx),Math.abs(dy),0,0,Math.PI*2);ctx.stroke();
-  }
- }
- cv.addEventListener("pointerdown",e=>{
-  drawing=true;cv.setPointerCapture(e.pointerId);start=pos(e);remember();
-  snapshot=ctx.getImageData(0,0,cv.width,cv.height);
-  if(["line","rect","circle"].includes($("paint-tool").value))return;
-  ctx.beginPath();ctx.moveTo(start.x,start.y);
-  ctx.lineWidth=+$("paint-size").value;ctx.lineCap="round";
-  ctx.strokeStyle=$("paint-tool").value==="eraser"?"#fff":$("paint-color").value;
- });
- cv.addEventListener("pointermove",e=>{
-  if(!drawing)return;
-  const p=pos(e),tool=$("paint-tool").value;
-  if(["line","rect","circle"].includes(tool)){drawShape(p);return}
-  ctx.lineTo(p.x,p.y);ctx.stroke();
- });
- cv.addEventListener("pointerup",()=>drawing=false);
- cv.addEventListener("pointercancel",()=>drawing=false);
- c.querySelector("#paint-undo").onclick=()=>{
-  if(undo.length)ctx.putImageData(undo.pop(),0,0);
-  else showToast("Nothing to undo");
+ paintCanvas=c.querySelector("#paint-canvas");
+ paintCtx=paintCanvas.getContext("2d");
+ paintRenderLayers();paintComposite();
+ c.querySelectorAll(".paint-tool").forEach(b=>b.onclick=()=>paintSetTool(b.dataset.tool));
+ c.querySelector("#paint-size").oninput=e=>{
+  paintState.size=Number(e.target.value);
+  c.querySelector("#paint-size-value").textContent=e.target.value;
+ };
+ c.querySelector("#paint-color").oninput=e=>paintState.color=e.target.value;
+ c.querySelector("#paint-opacity").oninput=e=>paintState.opacity=Number(e.target.value);
+ c.querySelector("#paint-fill").onchange=e=>paintState.fill=e.target.checked;
+ paintCanvas.addEventListener("pointerdown",paintPointerDown);
+ paintCanvas.addEventListener("pointermove",paintPointerMove);
+ paintCanvas.addEventListener("pointerup",paintPointerUp);
+ paintCanvas.addEventListener("pointercancel",paintPointerUp);
+ c.querySelector("#paint-undo").onclick=paintUndo;
+ c.querySelector("#paint-redo").onclick=paintRedo;
+ c.querySelector("#paint-save").onclick=paintSaveImage;
+ c.querySelector("#layer-add").onclick=paintAddLayer;
+ c.querySelector("#layer-delete").onclick=paintRemoveLayer;
+ c.querySelector("#layer-rename").onclick=()=>{
+  const layer=paintActiveLayer();if(!layer)return;
+  const name=prompt("Layer name:",layer.name);
+  if(name?.trim()){layer.name=name.trim();paintRenderLayers()}
+ };
+ c.querySelector("#layer-down").onclick=()=>{
+  const i=paintState.active;
+  if(i>=paintState.layers.length-1)return;
+  [paintState.layers[i],paintState.layers[i+1]]=[paintState.layers[i+1],paintState.layers[i]];
+  paintState.active=i+1;paintRenderLayers();paintComposite();
+ };
+ c.querySelector("#paint-grid").onchange=e=>{
+  c.querySelector("#paint-canvas-wrap").classList.toggle("show-grid",e.target.checked);
  };
  c.querySelector("#paint-clear").onclick=()=>{
-  remember();ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+  if(!confirm("Clear the active layer?"))return;
+  paintSaveHistory();
+  paintActiveLayer().canvas.getContext("2d").clearRect(0,0,1000,650);
+  paintComposite();
  };
- c.querySelector("#paint-save").onclick=()=>cv.toBlob(async blob=>{
-  if(!blob){showToast("Couldn't create image");return}
-  const f=new File([blob],"Painting-"+Date.now()+".png",{type:"image/png"});
-  try{await uploadFiles([f],"Pictures");showToast("Painting saved to Pictures")}
-  catch(e){showToast("Save failed: "+e.message)}
- },"image/png");
+ function setZoom(n){
+  paintState.zoom=Math.max(25,Math.min(200,n));
+  paintCanvas.style.width=(1000*paintState.zoom/100)+"px";
+  paintCanvas.style.height=(650*paintState.zoom/100)+"px";
+  c.querySelector("#paint-zoom-label").textContent=paintState.zoom+"%";
+ }
+ c.querySelector("#paint-zoom-in").onclick=()=>setZoom(paintState.zoom+25);
+ c.querySelector("#paint-zoom-out").onclick=()=>setZoom(paintState.zoom-25);
+}
+
+/* BubbleChat */
+
+function cleanForFilter(value){
+ return String(value||"").toLowerCase()
+  .normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .replace(/[0@]/g,"o").replace(/[1!|]/g,"i")
+  .replace(/[3]/g,"e").replace(/[4]/g,"a")
+  .replace(/[5$]/g,"s").replace(/[7]/g,"t")
+  .replace(/[^a-z]/g,"")
+  .replace(/(.)\1{2,}/g,"$1$1");
+}
+const blockedWords=["fuck","shit","bitch","asshole","bastard","dickhead","motherfucker","cunt","slut","whore"];
+function messageIsBlocked(value){
+ const cleaned=cleanForFilter(value);
+ return blockedWords.some(word=>cleaned.includes(word));
+}
+async function loadBubbleFriends(){
+ if(!currentUser)return;
+ const {data,error}=await supa().from("bubblechat_friend_requests")
+  .select("*")
+  .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`)
+  .eq("status","accepted");
+ if(error)throw error;
+ const ids=[...new Set((data||[]).map(r=>r.sender_id===currentUser.id?r.receiver_id:r.sender_id))];
+ friends=[];
+ chatProfiles={};
+ if(ids.length){
+  const {data:profiles,error:pError}=await supa().from("profiles")
+   .select("id,display_name")
+   .in("id",ids);
+  if(pError)throw pError;
+  (profiles||[]).forEach(p=>chatProfiles[p.id]=p);
+  friends=ids.map(id=>chatProfiles[id]||{id,display_name:"Unknown user"});
+ }
+ renderBubbleFriends();
+}
+function renderBubbleFriends(){
+ const el=$("bubble-friends");
+ if(!el)return;
+ el.innerHTML="";
+ if(!friends.length){
+  el.innerHTML='<div class="muted" style="padding:8px">No friends yet. Search for someone above.</div>';
+  return;
+ }
+ friends.forEach(friend=>{
+  const b=document.createElement("div");
+  b.className="chat-row"+(activeChat===friend.id?" active":"");
+  b.innerHTML=`<div class="chat-avatar">${escapeHTML((friend.display_name||"?").slice(0,1).toUpperCase())}</div><span>${escapeHTML(friend.display_name||"User")}</span>`;
+  b.onclick=()=>selectBubbleFriend(friend.id);
+  el.append(b);
+ });
+}
+async function selectBubbleFriend(id){
+ activeChat=id;
+ renderBubbleFriends();
+ const profile=chatProfiles[id]||{display_name:"User"};
+ $("bubble-chat-name").textContent=profile.display_name;
+ $("bubble-chat-status").textContent="Friend";
+ await loadBubbleMessages();
+}
+async function loadBubbleMessages(){
+ const el=$("bubble-messages");
+ if(!el||!currentUser||!activeChat)return;
+ const {data,error}=await supa().from("bubblechat_messages")
+  .select("*")
+  .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChat}),and(sender_id.eq.${activeChat},receiver_id.eq.${currentUser.id})`)
+  .order("created_at",{ascending:true})
+  .limit(150);
+ if(error){console.error(error);return}
+ el.innerHTML="";
+ if(!data?.length){
+  el.innerHTML='<div class="chat-empty"><div class="empty-orb">B</div><strong>No messages yet</strong><p>Say hello to start chatting.</p></div>';
+  return;
+ }
+ data.forEach(m=>{
+  const b=document.createElement("div");
+  b.className="chat-bubble"+(m.sender_id===currentUser.id?" mine":"");
+  b.innerHTML=`${escapeHTML(m.body)}<small>${new Date(m.created_at).toLocaleString()}</small>`;
+  el.append(b);
+ });
+ el.scrollTop=el.scrollHeight;
+}
+async function searchFriend(){
+ if(!currentUser){showToast("Sign in to use BubbleChat");return}
+ const input=$("friend-search");
+ const name=input.value.trim();
+ if(!name){showToast("Enter a display name");return}
+ const {data,error}=await supa().from("profiles")
+  .select("id,display_name")
+  .ilike("display_name",name)
+  .limit(5);
+ if(error){showToast("Search failed");return}
+ const target=(data||[]).find(p=>p.id!==currentUser.id);
+ const result=$("friend-search-result");
+ if(!target){result.textContent="No matching user found.";return}
+ const {data:existing}=await supa().from("bubblechat_friend_requests")
+  .select("*")
+  .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${target.id}),and(sender_id.eq.${target.id},receiver_id.eq.${currentUser.id})`)
+  .limit(1);
+ if(existing?.length){
+  result.textContent="A request or friendship already exists.";
+  return;
+ }
+ result.innerHTML=`<span>${escapeHTML(target.display_name)}</span> `;
+ const btn=document.createElement("button");
+ btn.className="tool-button";
+ btn.textContent="Send request";
+ btn.onclick=async()=>{
+  const {error:sendError}=await supa().from("bubblechat_friend_requests").insert({
+   sender_id:currentUser.id,receiver_id:target.id,status:"pending"
+  });
+  if(sendError){showToast("Couldn't send request");return}
+  result.textContent="Friend request sent!";
+ };
+ result.append(btn);
+}
+async function loadBubbleRequests(){
+ const el=$("bubble-requests");
+ if(!el||!currentUser)return;
+ const {data,error}=await supa().from("bubblechat_friend_requests")
+  .select("*").eq("receiver_id",currentUser.id).eq("status","pending");
+ if(error){console.error(error);return}
+ el.innerHTML="";
+ for(const request of data||[]){
+  const {data:profile}=await supa().from("profiles")
+   .select("display_name").eq("id",request.sender_id).maybeSingle();
+  const row=document.createElement("div");
+  row.className="chat-row";
+  row.innerHTML=`<span>${escapeHTML(profile?.display_name||"User")}</span>`;
+  const accept=document.createElement("button");
+  accept.className="tool-button";accept.textContent="Accept";
+  accept.onclick=async()=>{
+   const {error:e}=await supa().from("bubblechat_friend_requests")
+    .update({status:"accepted"}).eq("id",request.id);
+   if(e){showToast("Couldn't accept request");return}
+   await loadBubbleFriends();await loadBubbleRequests();
+  };
+  const reject=document.createElement("button");
+  reject.className="tool-button";reject.textContent="Decline";
+  reject.onclick=async()=>{
+   const {error:e}=await supa().from("bubblechat_friend_requests")
+    .update({status:"rejected"}).eq("id",request.id);
+   if(e){showToast("Couldn't decline request");return}
+   await loadBubbleRequests();
+  };
+  row.append(accept,reject);el.append(row);
+ }
+ if(!data?.length)el.innerHTML='<div class="muted">No pending requests.</div>';
+}
+async function sendBubbleMessage(){
+ if(!currentUser||!activeChat)return;
+ const input=$("bubble-message");
+ const body=input.value.trim();
+ if(!body)return;
+ if(body.length>1500){showToast("Messages must be 1,500 characters or less");return}
+ if(messageIsBlocked(body)){showToast("That message contains blocked language");return}
+ const {error}=await supa().from("bubblechat_messages").insert({
+  sender_id:currentUser.id,receiver_id:activeChat,body
+ });
+ if(error){showToast("Message could not be sent");console.error(error);return}
+ input.value="";
+ await loadBubbleMessages();
+}
+function renderBubbleApp(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
+  <div id="chat-shell">
+   <aside id="chat-rail">
+    <div class="bubble-brand">B</div>
+    <button class="rail-button active" title="Messages">✉</button>
+    <button class="rail-button" title="Friends">♧</button>
+    <div class="rail-spacer"></div>
+    <div class="rail-status" title="Online"></div>
+   </aside>
+   <aside id="chat-side">
+    <div class="bubble-top"><strong>BubbleChat</strong><span class="bubble-presence">● ONLINE</span></div>
+    <div class="bubble-search">
+     <input class="field" id="friend-search" placeholder="Find by display name">
+     <button class="tool-button" id="friend-search-button">+</button>
+    </div>
+    <div id="friend-search-result" class="muted" style="padding:7px 2px"></div>
+    <div class="chat-section">Friend requests</div>
+    <div id="bubble-requests"></div>
+    <div class="chat-section">Direct messages</div>
+    <div id="bubble-friends"></div>
+    <div class="bubble-foot">BubbleChat · SunnySide PC</div>
+   </aside>
+   <main id="chat-main">
+    <div class="chat-head">
+     <div class="chat-head-icon">✉</div>
+     <div><strong id="bubble-chat-name">Welcome to BubbleChat</strong><small id="bubble-chat-status">Choose a friend to chat</small></div>
+    </div>
+    <div class="chat-messages" id="bubble-messages">
+     <div class="chat-empty"><div class="empty-orb">B</div><strong>Your conversations</strong><p>Select a friend or send a request to get started.</p></div>
+    </div>
+    <form class="chat-compose" id="bubble-compose">
+     <input class="field" id="bubble-message" maxlength="1500" placeholder="Write a message..." autocomplete="off">
+     <button class="tool-button" type="submit">Send</button>
+    </form>
+   </main>
+  </div>`;
+ c.querySelector("#friend-search-button").onclick=searchFriend;
+ c.querySelector("#friend-search").onkeydown=e=>{if(e.key==="Enter")searchFriend()};
+ c.querySelector("#bubble-compose").onsubmit=e=>{e.preventDefault();sendBubbleMessage()};
+ if(!currentUser){
+  $("bubble-chat-name").textContent="Sign in required";
+  $("bubble-chat-status").textContent="Log in to use BubbleChat";
+  $("bubble-messages").innerHTML='<div class="chat-empty"><div class="empty-orb">B</div><strong>Sign in to BubbleChat</strong><p>You need an account to add friends and send messages.</p></div>';
+  return;
+ }
+ loadBubbleFriends().catch(console.error);
+ loadBubbleRequests().catch(console.error);
+ if(chatPoll)clearInterval(chatPoll);
+ chatPoll=setInterval(()=>{
+  loadBubbleMessages();
+  loadBubbleRequests();
+ },6000);
 }
 
 /* Control Panel */
@@ -833,508 +1421,223 @@ function renderPaintApp(w){
 function renderControlPanel(w){
  const c=w.querySelector(".window-content");
  c.innerHTML=`
-  <div class="toolbar"><span class="muted">Appearance and personalization · System settings</span></div>
   <div class="settings-layout">
-   <section class="settings-card">
-    <h3>${ico("image",18)} Desktop wallpaper</h3>
-    <label>Background
-     <select id="setting-wallpaper">
-      <option value="aero">Aero blue</option>
-      <option value="sunset">Warm sunset</option>
+   <section class="settings-card" style="grid-column:1/-1">
+    <h3>Personalization · Desktop wallpaper</h3>
+    <p class="settings-note">Choose a desktop background or upload your own picture.</p>
+    <div class="settings-preview" id="wallpaper-preview"></div>
+    <label>Wallpaper
+     <select id="wallpaper-choice">
+      <option value="bliss">Windows XP Bliss</option>
+      <option value="aero">Aero Blue</option>
+      <option value="sunset">Sunset</option>
       <option value="forest">Forest</option>
-      <option value="purple">Purple sky</option>
+      <option value="purple">Purple</option>
       <option value="ocean">Ocean</option>
      </select>
     </label>
-    <div class="settings-preview" id="wallpaper-preview"></div>
-    <p class="settings-note">Choose a background for your SunnySide PC desktop.</p>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+     <button class="tool-button" id="wallpaper-upload">Choose picture...</button>
+     <button class="tool-button" id="wallpaper-default">Use Bliss wallpaper</button>
+    </div>
+    <p class="settings-note">Custom wallpapers are stored in this browser. The Bliss background is loaded from Wikimedia Commons.</p>
    </section>
    <section class="settings-card">
-    <h3>${ico("color",18)} Personalization</h3>
-    <label>Accent color <input type="color" id="setting-accent"></label>
-    <label>Show desktop icons <input type="checkbox" id="setting-icons"></label>
-    <p class="settings-note">Your accent color is used on window titles and highlighted interface details.</p>
+    <h3>Appearance</h3>
+    <label>Accent color <input type="color" id="accent-choice"></label>
+    <label>Show desktop icons <input type="checkbox" id="icons-choice"></label>
+    <label>Brightness <input type="range" id="brightness-choice" min="35" max="100"></label>
    </section>
    <section class="settings-card">
-    <h3>${ico("brightness-high",18)} Display</h3>
-    <label>Brightness <input type="range" id="setting-brightness" min="35" max="100" value="100"></label>
-    <p class="settings-note" id="brightness-label">100% brightness</p>
-   </section>
-   <section class="settings-card">
-    <h3>${ico("speaker-2",18)} Sounds</h3>
-    <label>Enable interface sounds <input type="checkbox" id="setting-sounds"></label>
-    <p class="settings-note">Plays a small sound when opening an application.</p>
+    <h3>System</h3>
+    <label>System sounds <input type="checkbox" id="sounds-choice"></label>
+    <p class="settings-note">Your settings are saved locally in this browser.</p>
+    <button class="tool-button" id="reset-settings">Restore defaults</button>
    </section>
    <div class="settings-footer">
-    <button class="tool-button" id="settings-reset">Restore defaults</button>
-    <button class="tool-button" id="settings-done">Done</button>
+    <button class="tool-button" id="settings-save">Apply settings</button>
    </div>
   </div>`;
- const wallpaper=c.querySelector("#setting-wallpaper");
- const accent=c.querySelector("#setting-accent");
- const icons=c.querySelector("#setting-icons");
- const sounds=c.querySelector("#setting-sounds");
- const brightness=c.querySelector("#setting-brightness");
  const preview=c.querySelector("#wallpaper-preview");
- function sync(){
-  wallpaper.value=machineSettings.wallpaper;
-  accent.value=machineSettings.accent;
-  icons.checked=machineSettings.icons;
-  sounds.checked=machineSettings.sounds;
-  brightness.value=machineSettings.brightness;
-  preview.style.background=wallpapers[machineSettings.wallpaper];
-  c.querySelector("#brightness-label").textContent=machineSettings.brightness+"% brightness";
+ const choice=c.querySelector("#wallpaper-choice");
+ const accent=c.querySelector("#accent-choice");
+ const icons=c.querySelector("#icons-choice");
+ const brightness=c.querySelector("#brightness-choice");
+ const sounds=c.querySelector("#sounds-choice");
+ choice.value=machineSettings.wallpaper;
+ accent.value=machineSettings.accent;
+ icons.checked=machineSettings.icons;
+ brightness.value=machineSettings.brightness;
+ sounds.checked=machineSettings.sounds;
+ function previewWallpaper(){
+  preview.style.background=machineSettings.customWallpaper?
+   `url("${machineSettings.customWallpaper}") center / cover no-repeat`:
+   (wallpapers[choice.value]||wallpapers.bliss);
  }
- wallpaper.onchange=()=>{
-  machineSettings.wallpaper=wallpaper.value;
-  preview.style.background=wallpapers[wallpaper.value];
-  applyMachineSettings();saveMachineSettings();
+ previewWallpaper();
+ choice.onchange=()=>{
+  machineSettings.wallpaper=choice.value;
+  machineSettings.customWallpaper=null;
+  previewWallpaper();
  };
- accent.oninput=()=>{
+ c.querySelector("#wallpaper-upload").onclick=()=>{
+  const input=document.createElement("input");
+  input.type="file";input.accept="image/png,image/jpeg,image/webp";
+  input.onchange=()=>{
+   const file=input.files?.[0];
+   if(!file)return;
+   if(file.size>4*1024*1024){showToast("Please choose an image under 4 MB");return}
+   const reader=new FileReader();
+   reader.onload=()=>{
+    machineSettings.customWallpaper=reader.result;
+    previewWallpaper();
+   };
+   reader.readAsDataURL(file);
+  };
+  input.click();
+ };
+ c.querySelector("#wallpaper-default").onclick=()=>{
+  machineSettings.wallpaper="bliss";
+  machineSettings.customWallpaper=null;
+  choice.value="bliss";previewWallpaper();
+ };
+ c.querySelector("#settings-save").onclick=()=>{
   machineSettings.accent=accent.value;
-  applyMachineSettings();saveMachineSettings();
- };
- icons.onchange=()=>{
   machineSettings.icons=icons.checked;
-  applyMachineSettings();saveMachineSettings();
- };
- sounds.onchange=()=>{
+  machineSettings.brightness=Number(brightness.value);
   machineSettings.sounds=sounds.checked;
-  saveMachineSettings();
+  machineSettings.wallpaper=choice.value;
+  saveMachineSettings();applyMachineSettings();
+  showToast("Settings applied");
  };
- brightness.oninput=()=>{
-  machineSettings.brightness=+brightness.value;
-  c.querySelector("#brightness-label").textContent=brightness.value+"% brightness";
-  applyMachineSettings();saveMachineSettings();
- };
- c.querySelector("#settings-reset").onclick=()=>{
+ c.querySelector("#reset-settings").onclick=()=>{
   machineSettings={...defaultSettings};
-  sync();applyMachineSettings();saveMachineSettings();
+  saveMachineSettings();applyMachineSettings();
+  renderControlPanel(w);
   showToast("Settings restored");
  };
- c.querySelector("#settings-done").onclick=()=>w.querySelector('[data-action="close"]').click();
- sync();
 }
 
 /* Calculator */
 
-function tokenizeMath(s){
- const tokens=[];
- const re=/\s*(\d+(?:\.\d*)?|\.\d+|sin|cos|tan|sqrt|log|ln|abs|pi|e|[()+\-*/^%])/gy;
- let pos=0;
- while(pos<s.length){
-  re.lastIndex=pos;
-  const m=re.exec(s);
-  if(!m)throw new Error("Invalid expression");
-  tokens.push(m[1]);pos=re.lastIndex;
+let calcValue="0",calcPrevious=null,calcOperator=null,calcNewNumber=true;
+function calculatorInput(value){
+ if(value==="C"){calcValue="0";calcPrevious=null;calcOperator=null;calcNewNumber=true}
+ else if(value==="⌫"){calcValue=calcValue.length>1?calcValue.slice(0,-1):"0"}
+ else if(value==="."){
+  if(calcNewNumber){calcValue="0.";calcNewNumber=false}
+  else if(!calcValue.includes("."))calcValue+=".";
+ }else if(["+","−","×","÷"].includes(value)){
+  calcPrevious=Number(calcValue);calcOperator=value;calcNewNumber=true;
+ }else if(value==="="){
+  if(calcOperator!==null&&calcPrevious!==null){
+   const a=calcPrevious,b=Number(calcValue);
+   let result=b;
+   if(calcOperator==="+")result=a+b;
+   if(calcOperator==="−")result=a-b;
+   if(calcOperator==="×")result=a*b;
+   if(calcOperator==="÷")result=b===0?NaN:a/b;
+   calcValue=Number.isFinite(result)?String(Number(result.toPrecision(12))):"Error";
+   calcPrevious=null;calcOperator=null;calcNewNumber=true;
+  }
+ }else if(/^\d$/.test(value)){
+  if(calcNewNumber||calcValue==="0"||calcValue==="Error"){calcValue=value;calcNewNumber=false}
+  else if(calcValue.length<16)calcValue+=value;
  }
- return tokens;
+ const display=$("calc-display");
+ if(display)display.value=calcValue;
+ const expression=$("calc-expression");
+ if(expression)expression.textContent=calcPrevious!==null?calcPrevious+" "+calcOperator:"";
 }
-function calculateMath(source){
- const tokens=tokenizeMath(source);
- let i=0;
- const peek=()=>tokens[i];
- const take=()=>tokens[i++];
- function primary(){
-  const t=take();
-  if(t===undefined)throw new Error("Incomplete");
-  if(t==="+"||t==="-"){
-   const n=primary();return t==="-"?-n:n;
-  }
-  if(t==="("){
-   const n=expression();
-   if(take()!==")")throw new Error("Missing )");
-   return n;
-  }
-  if(["sin","cos","tan","sqrt","log","ln","abs"].includes(t)){
-   if(take()!=="(")throw new Error("Function needs parentheses");
-   const v=expression();
-   if(take()!==")")throw new Error("Missing )");
-   const a=(calculatorMode==="standard"||calculatorDegrees)?v*Math.PI/180:v;
-   if(t==="sin")return Math.sin(a);
-   if(t==="cos")return Math.cos(a);
-   if(t==="tan")return Math.tan(a);
-   if(t==="sqrt")return Math.sqrt(v);
-   if(t==="log")return Math.log10(v);
-   if(t==="ln")return Math.log(v);
-   return Math.abs(v);
-  }
-  if(t==="pi")return Math.PI;
-  if(t==="e")return Math.E;
-  const n=Number(t);
-  if(!Number.isFinite(n))throw new Error("Invalid number");
-  return n;
- }
- function power(){
-  let n=primary();
-  if(peek()==="^"){take();n=Math.pow(n,power())}
-  while(peek()==="%"){take();n/=100}
-  return n;
- }
- function term(){
-  let n=power();
-  while(peek()==="*"||peek()==="/"){
-   const op=take(),v=power();
-   n=op==="*"?n*v:n/v;
-  }
-  return n;
- }
- function expression(){
-  let n=term();
-  while(peek()==="+"||peek()==="-"){
-   const op=take(),v=term();
-   n=op==="+"?n+v:n-v;
-  }
-  return n;
- }
- const result=expression();
- if(i!==tokens.length||!Number.isFinite(result))throw new Error("Math error");
- return result;
-}
-let calculatorDegrees=true;
 function renderCalculator(w){
  const c=w.querySelector(".window-content");
  c.innerHTML=`
   <div id="calc-wrap">
-   <div class="calc-mode">
-    <button class="tool-button active" data-mode="standard">Standard</button>
-    <button class="tool-button" data-mode="scientific">Scientific</button>
+   <div><div id="calc-expression"></div><input id="calc-display" value="0" readonly></div>
+   <div id="calc-keys">
+    ${["C","⌫","÷","×","7","8","9","−","4","5","6","+","1","2","3","=","0",".","+/-"].map(k=>`<button class="calc-key${["÷","×","−","+"].includes(k)?" operator":""}${k==="="?" equals":""}" data-key="${k}">${k}</button>`).join("")}
    </div>
-   <input id="calc-display" value="0" aria-label="Calculator display">
-   <div id="calc-expression"></div>
-   <div id="calc-keys"></div>
   </div>`;
- const display=c.querySelector("#calc-display");
- const keys=c.querySelector("#calc-keys");
- const expressionLabel=c.querySelector("#calc-expression");
- function keySet(){
-  const standard=[
-   ["C","clear"],["⌫","back"],["%","%"],["÷","/"],["×","*"],
-   ["7","7"],["8","8"],["9","9"],["−","-"],["√","sqrt("],
-   ["4","4"],["5","5"],["6","6"],["+","+"],["(","("],
-   ["1","1"],["2","2"],["3","3"],[")",")"],[".","."],
-   ["0","0","wide"],["=","equals","equals"]
-  ];
-  const scientific=[
-   ["sin","sin("],["cos","cos("],["tan","tan("],["π","pi"],["e","e"],
-   ["√","sqrt("],["log","log("],["ln","ln("],["abs","abs("],["^","^"],
-   ...standard
-  ];
-  const set=calculatorMode==="standard"?standard:scientific;
-  keys.innerHTML=set.map(([label,value,extra])=>{
-   const cls=(value==="equals"?"equals ":["/","*","-","+","%","^"].includes(value)?"operator ":"")+(extra==="wide"?"wide ":"");
-   return `<button class="calc-key ${cls}" data-value="${value}">${label}</button>`;
-  }).join("");
-  c.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===calculatorMode));
- }
- function append(v){
-  if(display.value==="0"||display.value==="Error")display.value="";
-  if(v==="clear"){display.value="0";expressionLabel.textContent="";return}
-  if(v==="back"){display.value=display.value.slice(0,-1)||"0";return}
-  if(v==="equals"){
-   try{
-    const result=calculateMath(display.value);
-    expressionLabel.textContent=display.value+" =";
-    display.value=String(Number(result.toPrecision(12)));
-   }catch(e){display.value="Error"}
-   return;
-  }
-  display.value+=v;
- }
- keys.onclick=e=>{
-  const b=e.target.closest("[data-value]");
-  if(b)append(b.dataset.value);
- };
- c.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
-  calculatorMode=b.dataset.mode;keySet();
+ c.querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.key==="+/-"){
+   if(calcValue!=="0"&&calcValue!=="Error")calcValue=String(-Number(calcValue));
+   $("calc-display").value=calcValue;
+  }else calculatorInput(b.dataset.key);
  });
- display.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){e.preventDefault();append("equals")}
-  if(e.key==="Escape")append("clear");
- });
- keySet();
+ calcValue="0";calcPrevious=null;calcOperator=null;calcNewNumber=true;
 }
 
 /* Task Manager */
 
-function getRunningApps(){
- return [...document.querySelectorAll(".window")].map(w=>({
-  id:w.dataset.app,
-  title:apps[w.dataset.app]?.title||w.dataset.app,
-  minimized:w.classList.contains("minimized")
- }));
-}
 function renderTaskManager(w){
  const c=w.querySelector(".window-content");
  c.innerHTML=`
-  <div class="toolbar">
-   <span class="muted">Applications and simulated system performance</span>
-   <button class="tool-button" id="taskmgr-refresh">Refresh</button>
-  </div>
   <div id="taskmgr-wrap">
    <div class="taskmgr-stats">
-    <div class="taskmgr-stat"><strong id="tm-cpu">2%</strong><span>CPU usage (simulated)</span></div>
-    <div class="taskmgr-stat"><strong id="tm-memory">28%</strong><span>Memory usage (simulated)</span></div>
-    <div class="taskmgr-stat"><strong id="tm-apps">0</strong><span>Open applications</span></div>
+    <div class="taskmgr-stat"><strong id="tm-app-count">0</strong><span>Open windows</span></div>
+    <div class="taskmgr-stat"><strong id="tm-file-count">0</strong><span>Saved files</span></div>
+    <div class="taskmgr-stat"><strong id="tm-account">Guest</strong><span>Session</span></div>
    </div>
-   <div style="overflow:auto;max-height:250px">
-    <table class="taskmgr-table">
-     <thead><tr><th>Application</th><th>Status</th><th>Memory</th></tr></thead>
-     <tbody id="taskmgr-processes"></tbody>
-    </table>
-   </div>
+   <table class="taskmgr-table">
+    <thead><tr><th>Application</th><th>Status</th></tr></thead>
+    <tbody id="tm-processes"></tbody>
+   </table>
    <div class="taskmgr-bottom">
-    <span class="muted">Select an application to end its task.<br>System processes are simulated.</span>
-    <button class="tool-button" id="taskmgr-end">End Task</button>
+    <span class="muted">Select a window to close it.</span>
+    <button class="tool-button" id="tm-end">End task</button>
    </div>
   </div>`;
- const refresh=()=>{
-  const running=getRunningApps();
-  const body=c.querySelector("#taskmgr-processes");
+ function refresh(){
+  const body=c.querySelector("#tm-processes");
+  if(!body)return;
+  const windows=[...document.querySelectorAll(".window")].filter(x=>x!==w);
+  c.querySelector("#tm-app-count").textContent=windows.length;
+  c.querySelector("#tm-file-count").textContent=fileRecords.length;
+  c.querySelector("#tm-account").textContent=currentUser?"Signed in":"Guest";
   body.innerHTML="";
-  running.forEach((p,index)=>{
-   const row=document.createElement("tr");
-   row.className=selectedProcess===p.id?"selected":"";
-   const mem=(18+((p.id.length*7+index*11)%65))+" MB";
-   row.innerHTML=`<td>${escapeHTML(p.title)}</td><td>${p.minimized?"Suspended":"Running"}</td><td>${mem}</td>`;
-   row.onclick=()=>{
-    selectedProcess=p.id;
-    body.querySelectorAll("tr").forEach(x=>x.classList.remove("selected"));
-    row.classList.add("selected");
-   };
-   body.append(row);
+  windows.forEach(el=>{
+   const tr=document.createElement("tr");
+   tr.className=selectedProcess===el.dataset.app?"selected":"";
+   tr.innerHTML=`<td>${escapeHTML(apps[el.dataset.app]?.title||el.dataset.app)}</td><td>${el.classList.contains("minimized")?"Minimized":"Running"}</td>`;
+   tr.onclick=()=>{selectedProcess=el.dataset.app;refresh()};
+   body.append(tr);
   });
-  const count=running.length;
-  c.querySelector("#tm-apps").textContent=count;
-  c.querySelector("#tm-cpu").textContent=Math.min(92,2+count*4+Math.floor(Math.random()*5))+"%";
-  c.querySelector("#tm-memory").textContent=Math.min(90,28+count*6+Math.floor(Math.random()*4))+"%";
-  if(selectedProcess&&!running.some(p=>p.id===selectedProcess))selectedProcess=null;
- };
- c.querySelector("#taskmgr-refresh").onclick=refresh;
- c.querySelector("#taskmgr-end").onclick=()=>{
+ }
+ c.querySelector("#tm-end").onclick=()=>{
   if(!selectedProcess){showToast("Select an application first");return}
-  if(selectedProcess==="taskmgr"){showToast("Task Manager cannot end itself here.");return}
   const target=document.querySelector(`.window[data-app="${selectedProcess}"]`);
-  if(target){closeWindow(target);selectedProcess=null;refresh();showToast("Task ended")}
-  else showToast("Application is no longer running");
+  if(target)closeWindow(target);
+  selectedProcess=null;refresh();
  };
  refresh();
  if(taskManagerTimer)clearInterval(taskManagerTimer);
- taskManagerTimer=setInterval(()=>{
-  if(document.querySelector('.window[data-app="taskmgr"]'))refresh();
- },2500);
+ taskManagerTimer=setInterval(refresh,2000);
 }
 
-/* BubbleChat */
-
-const BAD_WORDS=["fuck","shit","bitch","asshole","bastard","dickhead","motherfucker","cunt","slut","whore"];
-function cleanForFilter(s){
- return String(s).toLowerCase().normalize("NFKD")
-  .replace(/[\u0300-\u036f]/g,"")
-  .replace(/[013457@$!]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s","!":"i"}[c]||c))
-  .replace(/[^a-z]/g,"");
-}
-function validChatText(s){
- const n=cleanForFilter(s);
- return s.trim().length>0&&s.length<=2000&&!BAD_WORDS.some(w=>n.includes(w));
-}
-function renderBubbleApp(w){
- const c=w.querySelector(".window-content");
- c.innerHTML=`
-  <div class="toolbar"><span class="muted" id="bubble-status">BubbleChat · Frutiger Aero Messenger</span></div>
-  <div id="chat-layout">
-   <aside id="chat-side">
-    <div class="chat-section">ADD A FRIEND</div>
-    <div style="display:flex;gap:4px">
-     <input class="field" id="friend-search" placeholder="Display name">
-     <button class="tool-button" id="friend-find">Find</button>
-    </div>
-    <div id="friend-results"></div>
-    <div class="chat-section">FRIEND REQUESTS</div>
-    <div id="friend-requests"></div>
-    <div class="chat-section">FRIENDS</div>
-    <div id="friend-list"></div>
-   </aside>
-   <main id="chat-main">
-    <div class="chat-head" id="chat-head">Welcome to BubbleChat</div>
-    <div class="chat-messages" id="chat-messages"><div class="chat-empty">Add a friend to start chatting.</div></div>
-    <form class="chat-compose" id="chat-form">
-     <input class="field" id="chat-input" maxlength="2000" placeholder="Write a message..." autocomplete="off">
-     <button class="tool-button" type="submit">Send</button>
-    </form>
-   </main>
-  </div>`;
- if(!currentUser){
-  c.querySelector("#bubble-status").textContent="Sign in to use BubbleChat.";
-  c.querySelector("#chat-form").onsubmit=e=>{e.preventDefault();showToast("Please sign in first")};
-  return;
- }
- c.querySelector("#friend-find").onclick=searchFriend;
- c.querySelector("#friend-search").onkeydown=e=>{
-  if(e.key==="Enter"){e.preventDefault();searchFriend()}
- };
- c.querySelector("#chat-form").onsubmit=sendChatMessage;
- refreshBubble();
- if(chatPoll)clearInterval(chatPoll);
- chatPoll=setInterval(()=>refreshBubble(true),6000);
-}
-async function searchFriend(){
- const c=document.querySelector('.window[data-app="bubble"]');
- const q=c?.querySelector("#friend-search").value.trim();
- if(!q)return;
- const box=c.querySelector("#friend-results");
- box.textContent="Searching...";
- try{
-  const {data,error}=await supa().from("profiles").select("id,display_name").ilike("display_name",q).neq("id",currentUser.id).limit(8);
-  if(error)throw error;
-  box.innerHTML="";
-  if(!data?.length){box.textContent="No matching users.";return}
-  data.forEach(p=>{
-   const row=document.createElement("div");row.className="chat-row";
-   const name=document.createElement("span");name.textContent=p.display_name||"Unnamed user";
-   const btn=document.createElement("button");btn.className="tool-button";btn.textContent="Add";
-   btn.onclick=async()=>{
-    try{
-     const {error}=await supa().from("bubblechat_friend_requests").insert({sender_id:currentUser.id,receiver_id:p.id,status:"pending"});
-     if(error)throw error;
-     showToast("Friend request sent");row.remove();refreshBubble();
-    }catch(e){showToast(e.message||"Couldn't send request")}
-   };
-   row.append(name,btn);box.append(row);
-  });
- }catch(e){console.error(e);box.textContent="Search failed: "+e.message}
-}
-async function refreshBubble(silent=false){
- if(!currentUser)return;
- const c=document.querySelector('.window[data-app="bubble"]');
- if(!c)return;
- try{
-  const {data:req,error}=await supa().from("bubblechat_friend_requests").select("*").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
-  if(error)throw error;
-  const accepted=(req||[]).filter(x=>x.status==="accepted");
-  const inc=(req||[]).filter(x=>x.receiver_id===currentUser.id&&x.status==="pending");
-  const out=(req||[]).filter(x=>x.sender_id===currentUser.id&&x.status==="pending");
-  friends=accepted.map(x=>x.sender_id===currentUser.id?x.receiver_id:x.sender_id);
-  const ids=[...new Set([...friends,...inc.map(x=>x.sender_id),...out.map(x=>x.receiver_id)])];
-  chatProfiles={};
-  if(ids.length){
-   const {data:p,error:pe}=await supa().from("profiles").select("id,display_name").in("id",ids);
-   if(pe)throw pe;
-   (p||[]).forEach(x=>chatProfiles[x.id]=x.display_name||"User");
-  }
-  const requestBox=c.querySelector("#friend-requests");
-  requestBox.innerHTML="";
-  if(!inc.length&&!out.length)requestBox.innerHTML='<div class="muted">No pending requests.</div>';
-  inc.forEach(r=>{
-   const row=document.createElement("div");row.className="chat-row";
-   const name=document.createElement("span");name.textContent=chatProfiles[r.sender_id]||"User";
-   ["Accept","Reject"].forEach((label,i)=>{
-    const b=document.createElement("button");b.className="tool-button";b.textContent=label;
-    b.onclick=()=>respondRequest(r.id,i?"rejected":"accepted");
-    row.append(b);
-   });
-   row.prepend(name);requestBox.append(row);
-  });
-  out.forEach(r=>{
-   const row=document.createElement("div");row.className="muted";
-   row.textContent="Sent to "+(chatProfiles[r.receiver_id]||"User")+" · pending";
-   requestBox.append(row);
-  });
-  const friendBox=c.querySelector("#friend-list");
-  friendBox.innerHTML="";
-  if(!friends.length)friendBox.innerHTML='<div class="muted">No friends yet.</div>';
-  friends.forEach(id=>{
-   const row=document.createElement("div");
-   row.className="chat-row"+(activeChat===id?" active":"");
-   const avatar=document.createElement("span");avatar.className="chat-avatar";
-   avatar.textContent=(chatProfiles[id]||"U").slice(0,1).toUpperCase();
-   const name=document.createElement("span");name.textContent=chatProfiles[id]||"User";
-   row.append(avatar,name);
-   row.onclick=()=>{activeChat=id;renderFriendSelection();loadMessages()};
-   friendBox.append(row);
-  });
-  if(activeChat&&!friends.includes(activeChat))activeChat=null;
-  if(!silent&&activeChat)await loadMessages();
- }catch(e){console.error(e);if(!silent)showToast("BubbleChat couldn't load: "+e.message)}
-}
-function renderFriendSelection(){
- const c=document.querySelector('.window[data-app="bubble"]');
- if(!c)return;
- c.querySelectorAll("#friend-list .chat-row").forEach(row=>row.classList.toggle("active",row.textContent===(chatProfiles[activeChat]||"User")));
- c.querySelector("#chat-head").textContent=activeChat?chatProfiles[activeChat]||"Friend":"Welcome to BubbleChat";
-}
-async function respondRequest(id,status){
- try{
-  const {error}=await supa().from("bubblechat_friend_requests").update({status}).eq("id",id);
-  if(error)throw error;
-  showToast(status==="accepted"?"Friend request accepted":"Request rejected");
-  await refreshBubble();
- }catch(e){showToast("Couldn't update request: "+e.message)}
-}
-async function loadMessages(){
- const c=document.querySelector('.window[data-app="bubble"]');
- if(!c||!activeChat)return;
- try{
-  const {data,error}=await supa().from("bubblechat_messages").select("*")
-   .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChat}),and(sender_id.eq.${activeChat},receiver_id.eq.${currentUser.id})`)
-   .order("created_at",{ascending:true}).limit(150);
-  if(error)throw error;
-  const box=c.querySelector("#chat-messages");
-  box.innerHTML="";
-  if(!data?.length){box.innerHTML='<div class="chat-empty">Say hello and start the conversation.</div>';return}
-  data.forEach(m=>{
-   const b=document.createElement("div");
-   b.className="chat-bubble"+(m.sender_id===currentUser.id?" mine":"");
-   b.textContent=m.body;
-   const time=document.createElement("small");
-   time.textContent=new Date(m.created_at||Date.now()).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-   b.append(time);box.append(b);
-  });
-  box.scrollTop=box.scrollHeight;
- }catch(e){
-  console.error(e);
-  c.querySelector("#chat-messages").innerHTML='<div class="chat-empty">Unable to load messages. Check your BubbleChat database policies.</div>';
- }
-}
-async function sendChatMessage(e){
- e.preventDefault();
- const c=document.querySelector('.window[data-app="bubble"]');
- const input=c?.querySelector("#chat-input");
- const body=input?.value.trim();
- if(!activeChat){showToast("Choose a friend first");return}
- if(!body)return;
- if(!validChatText(body)){showToast("Please keep messages respectful and avoid profanity.");return}
- try{
-  const {error}=await supa().from("bubblechat_messages").insert({sender_id:currentUser.id,receiver_id:activeChat,body});
-  if(error)throw error;
-  input.value="";
-  await loadMessages();
- }catch(e){console.error(e);showToast(e.message||"Message could not be sent")}
-}
-
-/* Start */
+/* Startup */
 
 async function initializeMachine(){
  loadMachineSettings();
  try{
   currentUser=await getAccount();
   await loadFiles();
-  showToast(currentUser?"Welcome back! Account storage is ready.":"Welcome! Files are saved in this browser.");
- }catch(e){console.error(e);showToast("Started in offline mode")}
+ }catch(e){
+  console.error("Machine storage:",e);
+  currentUser=null;
+  try{fileRecords=await localAll()}catch(err){fileRecords=[]}
+ }
+ if(currentUser)showToast("Welcome back!");
+ else showToast("Welcome to SunnySide PC");
 }
 initializeMachine();
 
 if(supa()){
- supa().auth.onAuthStateChange(async(_,session)=>{
-  const u=session?.user||null;
-  if((u?.id||null)!==(currentUser?.id||null)){
-   currentUser=u;
-   try{await loadFiles()}catch(e){showToast("Storage connection failed")}
-   const bw=document.querySelector('.window[data-app="bubble"]');
-   if(bw){bw.remove();document.querySelector('.task-app[data-app="bubble"]')?.remove();openApp("bubble")}
-  }
+ supa().auth.onAuthStateChange(async()=>{
+  currentUser=await getAccount();
+  try{await loadFiles()}catch(e){console.error(e)}
  });
 }
+
 window.addEventListener("beforeunload",()=>{
  if(viewerURL)URL.revokeObjectURL(viewerURL);
  if(chatPoll)clearInterval(chatPoll);
