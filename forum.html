@@ -10,403 +10,370 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg: #06152F;
-    --panel: rgba(9,29,65,.94);
-    --panel-light: rgba(20,48,91,.75);
-    --blue: #2475E8;
-    --bright: #48A5FF;
-    --text: #F1F6FF;
-    --muted: #9DB2D1;
-    --border: rgba(100,160,255,.18);
+    --bg:#06152F;
+    --panel:rgba(9,29,65,.94);
+    --panel-light:rgba(20,48,91,.75);
+    --blue:#2475E8;
+    --bright:#48A5FF;
+    --text:#F1F6FF;
+    --muted:#9DB2D1;
+    --border:rgba(100,160,255,.18);
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Inter, sans-serif;
-    color: var(--text);
+    margin:0;
+    min-height:100vh;
+    font-family:Inter,sans-serif;
+    color:var(--text);
     background:
-        radial-gradient(circle at 15% 10%, rgba(36,117,232,.22), transparent 35%),
-        radial-gradient(circle at 90% 80%, rgba(72,165,255,.12), transparent 35%),
-        radial-gradient(rgba(120,170,255,.08) 1px, transparent 1px),
+        radial-gradient(circle at 15% 10%,rgba(36,117,232,.22),transparent 35%),
+        radial-gradient(circle at 90% 80%,rgba(72,165,255,.12),transparent 35%),
+        radial-gradient(rgba(120,170,255,.08) 1px,transparent 1px),
         var(--bg);
-    background-size: auto, auto, 22px 22px, auto;
+    background-size:auto,auto,22px 22px,auto;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
+a { color:inherit;text-decoration:none; }
 
 .page {
-    width: min(850px, calc(100% - 28px));
-    margin: 35px auto;
+    width:min(850px,calc(100% - 28px));
+    margin:35px auto;
 }
 
-/* HEADER */
-
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    padding: 20px;
-    margin-bottom: 22px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--panel);
-    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:20px;
+    margin-bottom:22px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:var(--panel);
+    box-shadow:0 12px 35px rgba(0,0,0,.2);
 }
 
 .header-title {
-    font-size: 23px;
-    font-weight: 800;
+    font-size:23px;
+    font-weight:800;
 }
 
 .header-subtitle {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 5px;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
 }
 
 .header-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
 }
 
 .nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 700;
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:13px;
+    font-weight:700;
 }
 
-.nav a {
-    color: var(--muted);
-}
-
-.nav a:hover {
-    color: var(--bright);
-}
-
-.nav span {
-    color: rgba(157,178,209,.45);
-}
+.nav a { color:var(--muted); }
+.nav a:hover { color:var(--bright); }
+.nav span { color:rgba(157,178,209,.45); }
 
 .header-secondary {
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
+    display:flex;
+    gap:10px;
+    margin-top:12px;
 }
 
-.profile-link,
-.login-link {
-    padding: 9px 13px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 700;
-    border: 1px solid var(--border);
-    background: var(--panel-light);
+.profile-link,.login-link {
+    padding:9px 13px;
+    border-radius:9px;
+    font-size:12px;
+    font-weight:700;
+    border:1px solid var(--border);
+    background:var(--panel-light);
 }
 
-.profile-link:hover,
-.login-link:hover {
-    background: var(--blue);
-    border-color: var(--bright);
+.profile-link:hover,.login-link:hover {
+    background:var(--blue);
+    border-color:var(--bright);
 }
 
-[hidden] {
-    display: none !important;
-}
-
-/* PANELS */
+[hidden] { display:none !important; }
 
 .panel {
-    padding: 20px;
-    margin-bottom: 18px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--panel);
-    box-shadow: 0 12px 35px rgba(0,0,0,.18);
+    padding:20px;
+    margin-bottom:18px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:var(--panel);
+    box-shadow:0 12px 35px rgba(0,0,0,.18);
 }
 
 .forum-name {
-    font-size: 24px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
+    font-size:24px;
+    font-weight:800;
+    overflow-wrap:anywhere;
 }
 
 .forum-description {
-    margin-top: 10px;
-    color: #D1E0F5;
-    font-size: 14px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    margin-top:10px;
+    color:#D1E0F5;
+    font-size:14px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
 
 .forum-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 14px;
-    color: var(--muted);
-    font-size: 11px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:14px;
+    color:var(--muted);
+    font-size:11px;
 }
 
 .section-title {
-    font-size: 18px;
-    font-weight: 800;
-    margin-bottom: 7px;
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:7px;
 }
 
 .section-description {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
 }
 
-/* INPUTS */
-
-input,
-textarea {
-    width: 100%;
-    padding: 12px 13px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    outline: none;
-    background: #0B2146;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 13px;
+input,textarea {
+    width:100%;
+    padding:12px 13px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    outline:none;
+    background:#0B2146;
+    color:var(--text);
+    font-family:inherit;
+    font-size:13px;
 }
 
-input:focus,
-textarea:focus {
-    border-color: var(--bright);
-}
+input:focus,textarea:focus { border-color:var(--bright); }
 
 textarea {
-    min-height: 110px;
-    resize: vertical;
-    line-height: 1.6;
+    min-height:110px;
+    resize:vertical;
+    line-height:1.6;
 }
 
-input::placeholder,
-textarea::placeholder {
-    color: #8198BA;
-}
-
-/* BUTTONS */
+input::placeholder,textarea::placeholder { color:#8198BA; }
 
 .primary-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 15px;
-    border-radius: 9px;
-    border: 1px solid var(--bright);
-    background: var(--blue);
-    color: white;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: .2s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:11px 15px;
+    border-radius:9px;
+    border:1px solid var(--bright);
+    background:var(--blue);
+    color:white;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
 }
 
-.primary-button:hover {
-    background: var(--bright);
-}
+.primary-button:hover { background:var(--bright); }
 
 .primary-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+    opacity:.5;
+    cursor:not-allowed;
 }
 
 .secondary-button {
-    padding: 10px 14px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--panel-light);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
+    padding:10px 14px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--panel-light);
+    color:var(--text);
+    font-family:inherit;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
 }
 
-/* THREADS */
+.delete-button {
+    padding:7px 10px;
+    border-radius:8px;
+    border:1px solid rgba(255,110,125,.3);
+    background:rgba(170,45,60,.16);
+    color:#FFB8C1;
+    font:700 11px Inter,sans-serif;
+    cursor:pointer;
+}
+
+.delete-button:hover {
+    background:rgba(190,55,70,.35);
+    border-color:rgba(255,130,145,.6);
+}
+
+.delete-button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.content-actions {
+    display:flex;
+    justify-content:flex-end;
+    margin-top:12px;
+}
 
 .thread-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
 }
 
 .thread {
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--panel);
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--panel);
 }
 
 .thread-title {
-    font-size: 18px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
+    font-size:18px;
+    font-weight:800;
+    overflow-wrap:anywhere;
 }
 
 .thread-body {
-    margin-top: 11px;
-    color: #D1E0F5;
-    font-size: 13px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    margin-top:11px;
+    color:#D1E0F5;
+    font-size:13px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
 
 .author-line {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 12px;
-    color: var(--muted);
-    font-size: 11px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-top:12px;
+    color:var(--muted);
+    font-size:11px;
 }
 
 .author-avatar {
-    width: 30px;
-    height: 30px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 1px solid rgba(72,165,255,.4);
-    background: #102B55;
+    width:30px;
+    height:30px;
+    object-fit:cover;
+    border-radius:50%;
+    border:1px solid rgba(72,165,255,.4);
+    background:#102B55;
 }
 
 .author-name {
-    color: var(--bright);
-    font-weight: 800;
+    color:var(--bright);
+    font-weight:800;
 }
 
 .hammer {
-    color: #F4C96A;
-    font-weight: 800;
+    color:#F4C96A;
+    font-weight:800;
 }
 
-/* REPLIES */
-
 .replies {
-    margin-top: 18px;
-    padding-top: 15px;
-    border-top: 1px solid var(--border);
+    margin-top:18px;
+    padding-top:15px;
+    border-top:1px solid var(--border);
 }
 
 .replies-title {
-    margin-bottom: 12px;
-    font-size: 12px;
-    font-weight: 800;
+    margin-bottom:12px;
+    font-size:12px;
+    font-weight:800;
 }
 
 .reply {
-    padding: 12px;
-    margin-bottom: 9px;
-    border-radius: 10px;
-    background: var(--panel-light);
+    padding:12px;
+    margin-bottom:9px;
+    border-radius:10px;
+    background:var(--panel-light);
 }
 
 .reply-body {
-    margin-top: 8px;
-    color: #D1E0F5;
-    font-size: 12px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    margin-top:8px;
+    color:#D1E0F5;
+    font-size:12px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
 
 .reply-form {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-top: 13px;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    margin-top:13px;
 }
 
-.reply-form textarea {
-    min-height: 75px;
-}
-
-.reply-form button {
-    align-self: flex-start;
-}
+.reply-form textarea { min-height:75px; }
+.reply-form button { align-self:flex-start; }
 
 .form-message {
-    min-height: 16px;
-    font-size: 12px;
-    color: var(--muted);
+    min-height:16px;
+    font-size:12px;
+    color:var(--muted);
 }
 
-.form-message.error {
-    color: #FF8585;
-}
+.form-message.error { color:#FF8585; }
 
 .empty-state {
-    padding: 35px 15px;
-    color: var(--muted);
-    font-size: 13px;
-    text-align: center;
-    border: 1px dashed var(--border);
-    border-radius: 14px;
-    background: var(--panel);
+    padding:35px 15px;
+    color:var(--muted);
+    font-size:13px;
+    text-align:center;
+    border:1px dashed var(--border);
+    border-radius:14px;
+    background:var(--panel);
 }
 
 .back-link {
-    display: inline-block;
-    margin-bottom: 15px;
-    color: var(--bright);
-    font-size: 12px;
-    font-weight: 700;
+    display:inline-block;
+    margin-bottom:15px;
+    color:var(--bright);
+    font-size:12px;
+    font-weight:700;
 }
 
 .footer {
-    margin-top: 25px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
+    margin-top:25px;
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
 }
 
 @media(max-width:600px) {
-    .page { margin: 15px auto; }
-
-    .header {
-        padding: 16px;
-    }
-
-    .header-title {
-        font-size: 20px;
-    }
-
+    .page { margin:15px auto; }
+    .header { padding:16px; }
+    .header-title { font-size:20px; }
     .header-actions {
-        width: 100%;
-        align-items: flex-start;
+        width:100%;
+        align-items:flex-start;
     }
-
-    .panel {
-        padding: 16px;
-    }
-
-    .forum-name {
-        font-size: 21px;
-    }
-
-    .thread {
-        padding: 14px;
-    }
+    .panel { padding:16px; }
+    .forum-name { font-size:21px; }
+    .thread { padding:14px; }
 }
 </style>
 </head>
@@ -499,6 +466,7 @@ const newThreadPanel = document.getElementById("newThreadPanel");
 
 let currentUser = null;
 let currentForum = null;
+let isModerator = false;
 
 function makeProfileLink(userId, profile) {
     const link = document.createElement("a");
@@ -525,6 +493,7 @@ function makeAuthor(userId, profile) {
     avatar.src = profile?.avatar_url || "assets/pfp.png";
     avatar.alt = "";
     avatar.onerror = () => {
+        avatar.onerror = null;
         avatar.src = "assets/pfp.png";
     };
 
@@ -542,6 +511,20 @@ function showMessage(element, message, error = false) {
     element.className = "form-message" + (error ? " error" : "");
 }
 
+function canDelete(userId) {
+    return !!currentUser &&
+        (currentUser.id === userId || isModerator);
+}
+
+function createDeleteButton(label, handler) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "delete-button";
+    button.textContent = label;
+    button.addEventListener("click", handler);
+    return button;
+}
+
 async function checkLogin() {
     const profileButton = document.getElementById("profileButton");
     const loginButton = document.getElementById("loginButton");
@@ -551,12 +534,18 @@ async function checkLogin() {
         if (error) throw error;
 
         currentUser = data.user;
+        isModerator = false;
 
         if (currentUser) {
             profileButton.href =
                 "user-profile.html?userid=" + encodeURIComponent(currentUser.id);
             profileButton.hidden = false;
             newThreadPanel.hidden = false;
+
+            const adminResult = await supabaseClient.rpc("is_wolfy_admin");
+            if (!adminResult.error) {
+                isModerator = adminResult.data === true;
+            }
         } else {
             loginButton.hidden = false;
         }
@@ -566,10 +555,89 @@ async function checkLogin() {
     }
 }
 
+async function deleteForum() {
+    if (!currentForum) return;
+
+    const confirmed = confirm(
+        "Delete the forum \"" + currentForum.name + "\"?\n\n" +
+        "All discussions and replies inside it will also be deleted."
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await supabaseClient
+        .from("forums")
+        .delete()
+        .eq("id", currentForum.id);
+
+    if (error) {
+        console.error(error);
+        alert("Couldn't delete this forum. Your permissions may have changed.");
+        return;
+    }
+
+    location.href = "forums.html";
+}
+
+async function deleteThread(thread, button) {
+    const confirmed = confirm(
+        "Delete this discussion and all its replies? This cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    const { error } = await supabaseClient
+        .from("forum_threads")
+        .delete()
+        .eq("id", thread.id);
+
+    if (error) {
+        console.error(error);
+        alert("Couldn't delete this discussion.");
+        button.disabled = false;
+        button.textContent = "Delete Discussion";
+        return;
+    }
+
+    await loadThreads();
+}
+
+async function deleteReply(reply, button) {
+    const confirmed = confirm(
+        "Delete this reply? This cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    const { error } = await supabaseClient
+        .from("forum_replies")
+        .delete()
+        .eq("id", reply.id);
+
+    if (error) {
+        console.error(error);
+        alert("Couldn't delete this reply.");
+        button.disabled = false;
+        button.textContent = "Delete Reply";
+        return;
+    }
+
+    await loadThreads();
+}
+
 async function loadForum() {
     if (!forumId) {
-        forumHeader.innerHTML =
-            '<div class="empty-state">No forum ID was provided.</div>';
+        forumHeader.replaceChildren();
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No forum ID was provided.";
+        forumHeader.appendChild(empty);
         threadList.replaceChildren();
         return;
     }
@@ -584,8 +652,11 @@ async function loadForum() {
         if (error) throw error;
 
         if (!forum) {
-            forumHeader.innerHTML =
-                '<div class="empty-state">This forum could not be found.</div>';
+            forumHeader.replaceChildren();
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = "This forum could not be found.";
+            forumHeader.appendChild(empty);
             threadList.replaceChildren();
             return;
         }
@@ -603,8 +674,11 @@ async function loadForum() {
 
     } catch (error) {
         console.error(error);
-        forumHeader.innerHTML =
-            '<div class="empty-state">Could not load this forum.</div>';
+        forumHeader.replaceChildren();
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Could not load this forum.";
+        forumHeader.appendChild(empty);
     }
 }
 
@@ -634,49 +708,63 @@ function renderForumHeader(forum, creator) {
         "Created by " + (creator?.display_name || "Community member");
 
     const date = document.createElement("span");
-    date.textContent =
-        new Date(forum.created_at).toLocaleDateString();
+    date.textContent = new Date(forum.created_at).toLocaleDateString();
 
     meta.append(creatorText, date);
     forumHeader.append(category, name, description, meta);
+
+    if (canDelete(forum.creator_id)) {
+        const actions = document.createElement("div");
+        actions.className = "content-actions";
+
+        const button = createDeleteButton("Delete Forum", deleteForum);
+        actions.appendChild(button);
+        forumHeader.appendChild(actions);
+    }
 }
 
 async function loadThreads() {
-    threadList.innerHTML =
-        '<div class="empty-state">Loading discussions...</div>';
+    threadList.replaceChildren();
+
+    const loading = document.createElement("div");
+    loading.className = "empty-state";
+    loading.textContent = "Loading discussions...";
+    threadList.appendChild(loading);
 
     try {
         const { data: threads, error } = await supabaseClient
             .from("forum_threads")
             .select("id, forum_id, author_id, title, body, created_at")
             .eq("forum_id", forumId)
-            .order("created_at", { ascending: false });
+            .order("created_at", { ascending:false });
 
         if (error) throw error;
 
         const threadRows = threads || [];
 
         if (!threadRows.length) {
-            threadList.innerHTML =
-                '<div class="empty-state">No discussions yet. Start the first one!</div>';
+            threadList.replaceChildren();
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = "No discussions yet. Start the first one!";
+            threadList.appendChild(empty);
             return;
         }
 
-        const threadIds = threadRows.map(t => t.id);
-        const userIds = [...new Set(threadRows.map(t => t.author_id))];
+        const threadIds = threadRows.map(thread => thread.id);
+        const userIds = [...new Set(threadRows.map(thread => thread.author_id))];
 
         const { data: replies, error: replyError } = await supabaseClient
             .from("forum_replies")
             .select("id, thread_id, author_id, body, created_at")
             .in("thread_id", threadIds)
-            .order("created_at", { ascending: true });
+            .order("created_at", { ascending:true });
 
         if (replyError) throw replyError;
 
         (replies || []).forEach(reply => userIds.push(reply.author_id));
 
         const uniqueUserIds = [...new Set(userIds)];
-
         let profiles = [];
 
         if (uniqueUserIds.length) {
@@ -725,8 +813,22 @@ async function loadThreads() {
             date.style.color = "var(--muted)";
             date.style.fontSize = "11px";
             date.style.marginTop = "8px";
-            date.textContent =
-                new Date(thread.created_at).toLocaleString();
+            date.textContent = new Date(thread.created_at).toLocaleString();
+
+            card.append(title, author, date, body);
+
+            if (canDelete(thread.author_id)) {
+                const actions = document.createElement("div");
+                actions.className = "content-actions";
+
+                const button = createDeleteButton(
+                    "Delete Discussion",
+                    () => deleteThread(thread, button)
+                );
+
+                actions.appendChild(button);
+                card.appendChild(actions);
+            }
 
             const repliesSection = document.createElement("div");
             repliesSection.className = "replies";
@@ -769,6 +871,20 @@ async function loadThreads() {
                     new Date(reply.created_at).toLocaleString();
 
                 replyCard.append(replyAuthor, replyBody, replyDate);
+
+                if (canDelete(reply.author_id)) {
+                    const actions = document.createElement("div");
+                    actions.className = "content-actions";
+
+                    const button = createDeleteButton(
+                        "Delete Reply",
+                        () => deleteReply(reply, button)
+                    );
+
+                    actions.appendChild(button);
+                    replyCard.appendChild(actions);
+                }
+
                 repliesSection.appendChild(replyCard);
             });
 
@@ -803,9 +919,9 @@ async function loadThreads() {
                                 "create-forum-content",
                                 {
                                     body: {
-                                        action: "create_reply",
-                                        thread_id: thread.id,
-                                        body: replyInput.value
+                                        action:"create_reply",
+                                        thread_id:thread.id,
+                                        body:replyInput.value
                                     }
                                 }
                             );
@@ -830,14 +946,18 @@ async function loadThreads() {
                 repliesSection.appendChild(replyForm);
             }
 
-            card.append(title, author, date, body, repliesSection);
+            card.appendChild(repliesSection);
             threadList.appendChild(card);
         });
 
     } catch (error) {
         console.error(error);
-        threadList.innerHTML =
-            '<div class="empty-state">Discussions could not be loaded.</div>';
+        threadList.replaceChildren();
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Discussions could not be loaded.";
+        threadList.appendChild(empty);
     }
 }
 
@@ -864,10 +984,10 @@ document.getElementById("threadForm").addEventListener("submit", async event => 
                 "create-forum-content",
                 {
                     body: {
-                        action: "create_thread",
-                        forum_id: forumId,
-                        title: document.getElementById("threadTitle").value,
-                        body: document.getElementById("threadBody").value
+                        action:"create_thread",
+                        forum_id:forumId,
+                        title:document.getElementById("threadTitle").value,
+                        body:document.getElementById("threadBody").value
                     }
                 }
             );
@@ -894,12 +1014,24 @@ document.getElementById("threadForm").addEventListener("submit", async event => 
 
 /* START */
 
+async function initializePage() {
+    await checkLogin();
+    await loadForum();
+
+    supabaseClient.auth.onAuthStateChange(async () => {
+        await checkLogin();
+        await loadForum();
+    });
+}
+
 if (supabaseClient) {
-    checkLogin();
-    loadForum();
+    initializePage();
 } else {
-    forumHeader.innerHTML =
-        '<div class="empty-state">Supabase could not be loaded.</div>';
+    forumHeader.replaceChildren();
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "Supabase could not be loaded.";
+    forumHeader.appendChild(empty);
 }
 </script>
 
