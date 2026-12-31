@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Posts | Wolfy's Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #06152F;
+    --panel: rgba(9,29,65,.94);
+    --blue: #2475E8;
+    --bright: #48A5FF;
+    --text: #F1F6FF;
+    --muted: #9DB2D1;
+    --border: rgba(100,160,255,.18);
+    --danger: #e45b68;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 16px;
+    font-family: Inter, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 0%, #12366b 0, transparent 35%),
+        radial-gradient(circle at 90% 20%, #102957 0, transparent 30%),
+        var(--bg);
+}
+
+button, input, textarea { font: inherit; }
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.15);
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 18px;
+}
+
+.field { margin-bottom: 15px; }
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: #071b3b;
+    color: var(--text);
+    transition: border .2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--bright);
+}
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.help {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+button, .link-button {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+button:hover, .link-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.primary {
+    color: white;
+    background: var(--blue);
+}
+
+.secondary, .link-button {
+    color: var(--text);
+    background: #17345e;
+    border: 1px solid var(--border);
+}
+
+.danger {
+    color: white;
+    background: #8e2939;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: wait;
+    transform: none;
+}
+
+#status {
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 20px;
+    margin-top: 12px;
+}
+
+.post-item {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(5,20,45,.7);
+    margin-bottom: 12px;
+}
+
+.post-item h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+}
+
+.post-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-meta {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.post-actions button {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    padding: 25px 5px;
+}
+
+#dashboard { display: none; }
+
+#loadingScreen {
+    max-width: 500px;
+    margin: 100px auto;
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (max-width: 550px) {
+    body { padding: 20px 12px; }
+    .panel { padding: 17px; }
+    h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen">
+    <h2>Checking access...</h2>
+    <p>Please wait.</p>
+</div>
+
+<main class="container" id="dashboard">
+
+    <header>
+        <div>
+            <h1>Manage Posts</h1>
+            <div class="subtitle">Wolfy's Website administration</div>
+        </div>
+
+        <div class="actions">
+            <a class="link-button" href="index.html">← Website</a>
+            <button class="secondary" id="logoutButton">Log out</button>
+        </div>
+    </header>
+
+    <section class="panel">
+        <h2 id="editorTitle">Create a new post</h2>
+
+        <form id="postForm">
+            <div class="field">
+                <label for="postTitle">Post title</label>
+                <input id="postTitle" maxlength="120"
+                    placeholder="My new post..." required>
+            </div>
+
+            <div class="field">
+                <label for="postBody">Post text</label>
+                <textarea id="postBody" maxlength="10000"
+                    placeholder="Write something..." ></textarea>
+            </div>
+
+            <div class="field">
+                <label for="postImages">Image URLs</label>
+                <textarea id="postImages"
+                    placeholder="https://example.com/image.png&#10;https://example.com/another-image.png"></textarea>
+                <div class="help">Put each image URL on a separate line.</div>
+            </div>
+
+            <div class="field">
+                <label for="postButtons">Post buttons</label>
+                <textarea id="postButtons"
+                    placeholder="Visit my project | https://example.com&#10;Read more | https://example.org"></textarea>
+                <div class="help">
+                    One button per line. Format:
+                    Button label | URL
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="primary" id="saveButton" type="submit">
+                    Publish post
+                </button>
+                <button class="secondary" id="cancelButton"
+                    type="button" hidden>
+                    Cancel editing
+                </button>
+            </div>
+
+            <div id="status" role="status"></div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Your posts</h2>
+        <div id="postsList">
+            <div class="empty">Loading posts...</div>
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const ADMIN_EMAIL = "wolfmineplayer@gmail.com";
+
+const dashboard = document.getElementById("dashboard");
+const loadingScreen = document.getElementById("loadingScreen");
+const form = document.getElementById("postForm");
+const postsList = document.getElementById("postsList");
+const statusBox = document.getElementById("status");
+const saveButton = document.getElementById("saveButton");
+
+let editingId = null;
+let supabaseClient = null;
+
+function redirectHome() {
+    window.location.replace("index.html");
+}
+
+async function checkAccess() {
+    try {
+        supabaseClient = window.supabaseClient;
+
+        if (!supabaseClient) {
+            redirectHome();
+            return;
+        }
+
+        const { data: { user }, error } =
+            await supabaseClient.auth.getUser();
+
+        if (error || !user) {
+            redirectHome();
+            return;
+        }
+
+        if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+            redirectHome();
+            return;
+        }
+
+        const { data: isAdmin, error: adminError } =
+            await supabaseClient.rpc("is_wolfy_admin");
+
+        if (adminError || isAdmin !== true) {
+            redirectHome();
+            return;
+        }
+
+        loadingScreen.style.display = "none";
+        dashboard.style.display = "block";
+
+        await loadPosts();
+
+    } catch (error) {
+        console.error(error);
+        redirectHome();
+    }
+}
+
+function safeUrl(value) {
+    try {
+        const url = new URL(value.trim());
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+            return null;
+        }
+        return url.href;
+    } catch {
+        return null;
+    }
+}
+
+function parseImages(value) {
+    return value
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+            const url = safeUrl(line);
+            if (!url) throw new Error("One of the image URLs is invalid.");
+            return url;
+        });
+}
+
+function parseButtons(value) {
+    return value
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+            const separator = line.indexOf("|");
+
+            if (separator === -1) {
+                throw new Error("A button needs a label and a URL separated by |.");
+            }
+
+            const label = line.slice(0, separator).trim();
+            const url = safeUrl(line.slice(separator + 1));
+
+            if (!label || !url) {
+                throw new Error("Check your button labels and URLs.");
+            }
+
+            return { label, url };
+        });
+}
+
+function showStatus(message, isError = false) {
+    statusBox.textContent = message;
+    statusBox.style.color = isError ? "#ff929c" : "#9DB2D1";
+}
+
+async function loadPosts() {
+    postsList.textContent = "Loading posts...";
+
+    const { data, error } = await supabaseClient
+        .from("posts")
+        .select("id, title, body, images, buttons, created_at")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        postsList.textContent = "Couldn't load posts: " + error.message;
+        return;
+    }
+
+    postsList.replaceChildren();
+
+    if (!data || data.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No posts yet. Create your first one!";
+        postsList.appendChild(empty);
+        return;
+    }
+
+    for (const post of data) {
+        const item = document.createElement("article");
+        item.className = "post-item";
+
+        const title = document.createElement("h3");
+        title.textContent = post.title;
+
+        const body = document.createElement("p");
+        body.textContent = post.body || "(No text)";
+
+        const meta = document.createElement("div");
+        meta.className = "post-meta";
+        meta.textContent =
+            new Date(post.created_at).toLocaleString();
+
+        const actions = document.createElement("div");
+        actions.className = "post-actions";
+
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "Edit";
+        edit.addEventListener("click", () => editPost(post));
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => deletePost(post.id));
+
+        actions.append(edit, remove);
+        item.append(title, body, meta, actions);
+        postsList.appendChild(item);
+    }
+}
+
+function editPost(post) {
+    editingId = post.id;
+
+    document.getElementById("postTitle").value = post.title || "";
+    document.getElementById("postBody").value = post.body || "";
+
+    document.getElementById("postImages").value =
+        (post.images || []).join("\n");
+
+    document.getElementById("postButtons").value =
+        (post.buttons || [])
+            .map(button => `${button.label} | ${button.url}`)
+            .join("\n");
+
+    document.getElementById("editorTitle").textContent = "Edit post";
+    saveButton.textContent = "Save changes";
+    document.getElementById("cancelButton").hidden = false;
+
+    showStatus("Editing: " + post.title);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetEditor() {
+    editingId = null;
+    form.reset();
+
+    document.getElementById("editorTitle").textContent =
+        "Create a new post";
+
+    saveButton.textContent = "Publish post";
+    document.getElementById("cancelButton").hidden = true;
+
+    showStatus("");
+}
+
+document.getElementById("cancelButton").addEventListener("click", resetEditor);
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    saveButton.disabled = true;
+    showStatus("Saving...");
+
+    try {
+        const title = document.getElementById("postTitle").value.trim();
+        const body = document.getElementById("postBody").value.trim();
+        const images = parseImages(
+            document.getElementById("postImages").value
+        );
+        const buttons = parseButtons(
+            document.getElementById("postButtons").value
+        );
+
+        if (!title) throw new Error("Please enter a post title.");
+
+        const postData = { title, body, images, buttons };
+
+        let result;
+
+        if (editingId) {
+            result = await supabaseClient
+                .from("posts")
+                .update({
+                    ...postData,
+                    updated_at: new Date().toISOString()
+                })
+                .eq("id", editingId);
+        } else {
+            result = await supabaseClient
+                .from("posts")
+                .insert(postData);
+        }
+
+        if (result.error) throw result.error;
+
+        resetEditor();
+        await loadPosts();
+        showStatus(editingId ? "Post updated!" : "Post published!");
+
+    } catch (error) {
+        showStatus(error.message || "Something went wrong.", true);
+    } finally {
+        saveButton.disabled = false;
+    }
+});
+
+async function deletePost(id) {
+    if (!confirm("Are you sure you want to delete this post?")) return;
+
+    const { error } = await supabaseClient
+        .from("posts")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        showStatus("Couldn't delete post: " + error.message, true);
+        return;
+    }
+
+    showStatus("Post deleted.");
+    await loadPosts();
+}
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    await supabaseClient.auth.signOut({ scope: "local" });
+    redirectHome();
+});
+
+checkAccess();
+</script>
+
+</body>
+</html>
