@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06152F">
+<title>Community Posts</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#06152F;
+  --panel:rgba(9,29,65,.94);
+  --panel-light:rgba(20,48,91,.75);
+  --blue:#2475E8;
+  --bright:#48A5FF;
+  --text:#F1F6FF;
+  --muted:#9DB2D1;
+  --border:rgba(100,160,255,.18);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 10%,rgba(36,117,232,.22),transparent 35%),
+    radial-gradient(circle at 90% 80%,rgba(72,165,255,.12),transparent 35%),
+    radial-gradient(rgba(120,170,255,.08) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,auto,22px 22px,auto;
+}
+
+a { color:inherit;text-decoration:none; }
+
+.page {
+  width:min(760px,calc(100% - 28px));
+  margin:30px auto;
+}
+
+.header,.composer,.post,.notice {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 12px 35px rgba(0,0,0,.18);
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.header-title {
+  font-size:23px;
+  font-weight:800;
+}
+
+.header-subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+/* Plain-text navigation */
+.nav {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.nav a {
+  color:var(--muted);
+  transition:color .2s;
+}
+
+.nav a:hover {
+  color:var(--bright);
+}
+
+.nav span {
+  color:rgba(157,178,209,.45);
+}
+
+.composer {
+  padding:19px;
+  margin-bottom:20px;
+}
+
+.section-title {
+  font-size:15px;
+  font-weight:800;
+  margin-bottom:13px;
+}
+
+textarea {
+  width:100%;
+  min-height:120px;
+  resize:vertical;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  outline:none;
+  background:#071B3A;
+  color:var(--text);
+  font:14px Inter,sans-serif;
+  line-height:1.6;
+}
+
+textarea:focus {
+  border-color:var(--bright);
+}
+
+textarea::placeholder {
+  color:#7188AA;
+}
+
+.composer-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:12px;
+}
+
+.character-count {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.action-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 14px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+  background:#183F78;
+  border:1px solid var(--border);
+  color:white;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.action-button:hover {
+  background:var(--blue);
+  border-color:var(--bright);
+  transform:translateY(-2px);
+}
+
+.action-button.primary {
+  background:var(--blue);
+  border-color:var(--bright);
+}
+
+.action-button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.message {
+  display:none;
+  margin-top:12px;
+  padding:11px 13px;
+  border-radius:9px;
+  background:rgba(36,117,232,.13);
+  border:1px solid var(--border);
+  color:#C8E0FF;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.message.show { display:block; }
+
+.message.error {
+  background:rgba(190,55,70,.12);
+  border-color:rgba(255,100,120,.25);
+  color:#FFB8C1;
+}
+
+.message.success {
+  background:rgba(50,170,110,.12);
+  border-color:rgba(80,220,150,.25);
+  color:#A9F0C9;
+}
+
+.login-prompt {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.login-prompt a {
+  color:var(--bright);
+  font-weight:700;
+}
+
+.feed {
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.post {
+  padding:19px;
+  transition:border-color .2s;
+}
+
+.post:hover {
+  border-color:rgba(72,165,255,.4);
+}
+
+.post-author {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:14px;
+}
+
+.avatar {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#183F78;
+  border:2px solid rgba(72,165,255,.35);
+}
+
+.author-name {
+  font-size:13px;
+  font-weight:800;
+}
+
+.owner-hammer {
+  display:inline-block;
+  margin-left:5px;
+  font-size:13px;
+  vertical-align:middle;
+  cursor:help;
+}
+
+.post-date {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.post-body {
+  font-size:14px;
+  line-height:1.75;
+  color:#D1E0F5;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.empty,.loading {
+  padding:32px 15px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+  border:1px dashed var(--border);
+  border-radius:14px;
+  background:var(--panel);
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin:25px 0;
+}
+
+@media(max-width:600px) {
+  .page { margin:15px auto; }
+  .header { padding:16px; }
+  .header-title { font-size:20px; }
+  .nav { width:100%; }
+  .composer,.post { padding:15px; }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <header class="header">
+    <div>
+      <div class="header-title">Community Posts</div>
+      <div class="header-subtitle">See what everyone has to say!</div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <span>|</span>
+      <a href="posts.html">Posts</a>
+      <span>|</span>
+      <a href="forums.html">Forums</a>
+    </nav>
+  </header>
+
+  <section class="composer" id="composer" hidden>
+    <div class="section-title">Create a post</div>
+
+    <textarea
+      id="postBody"
+      maxlength="5000"
+      placeholder="What's on your mind?"
+    ></textarea>
+
+    <div class="composer-bottom">
+      <span class="character-count" id="characterCount">
+        0 / 5000
+      </span>
+
+      <button class="action-button primary" id="publishButton">
+        Publish post
+      </button>
+    </div>
+
+    <div class="message" id="composerMessage"></div>
+  </section>
+
+  <section class="notice" id="loginNotice" hidden style="padding:17px;margin-bottom:20px">
+    <div class="login-prompt">
+      Want to publish something?
+      <a href="login.html">Log in</a> or
+      <a href="signup.html">create an account</a>.
+    </div>
+  </section>
+
+  <div class="section-title">Latest posts</div>
+
+  <section class="feed" id="postsFeed">
+    <div class="loading">Loading community posts...</div>
+  </section>
+
+  <footer class="footer">
+    Community posts · Made by Wolfy
+  </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase.js"></script>
+
+<script>
+const OWNER_ID = "7eb4d237-db01-4b55-9e2b-23b0c0f47b92";
+
+const feed = document.getElementById("postsFeed");
+const composer = document.getElementById("composer");
+const loginNotice = document.getElementById("loginNotice");
+const postBody = document.getElementById("postBody");
+const publishButton = document.getElementById("publishButton");
+const characterCount = document.getElementById("characterCount");
+const composerMessage = document.getElementById("composerMessage");
+
+let currentUser = null;
+
+function safeImageURL(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol)
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function showMessage(text, type = "") {
+  composerMessage.textContent = text;
+  composerMessage.className = "message show " + type;
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  return date.toLocaleString(undefined, {
+    dateStyle:"medium",
+    timeStyle:"short"
+  });
+}
+
+async function loadPosts() {
+  feed.replaceChildren();
+
+  const loading = document.createElement("div");
+  loading.className = "loading";
+  loading.textContent = "Loading community posts...";
+  feed.appendChild(loading);
+
+  const { data: posts, error } = await supabaseClient
+    .from("user_posts")
+    .select("id, author_id, body, created_at")
+    .order("created_at", { ascending:false })
+    .limit(50);
+
+  if (error) {
+    feed.replaceChildren();
+    const errorBox = document.createElement("div");
+    errorBox.className = "empty";
+    errorBox.textContent = "Couldn't load posts. Please refresh the page.";
+    feed.appendChild(errorBox);
+    console.error(error);
+    return;
+  }
+
+  if (!posts || posts.length === 0) {
+    feed.replaceChildren();
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No community posts yet. Be the first to publish!";
+    feed.appendChild(empty);
+    return;
+  }
+
+  const authorIds = [...new Set(posts.map(post => post.author_id))];
+
+  const { data: profiles, error: profileError } = await supabaseClient
+    .from("profiles")
+    .select("id, display_name, avatar_url")
+    .in("id", authorIds);
+
+  if (profileError) console.warn(profileError);
+
+  const profileMap = new Map(
+    (profiles || []).map(profile => [profile.id, profile])
+  );
+
+  feed.replaceChildren();
+
+  posts.forEach(post => {
+    const profile = profileMap.get(post.author_id);
+
+    const card = document.createElement("article");
+    card.className = "post";
+
+    const author = document.createElement("div");
+    author.className = "post-author";
+
+    const avatar = document.createElement("img");
+    avatar.className = "avatar";
+    avatar.alt = "Profile picture";
+    avatar.src = safeImageURL(profile?.avatar_url) || "/assets/pfp.png";
+    avatar.onerror = () => {
+      avatar.onerror = null;
+      avatar.src = "/assets/pfp.png";
+    };
+
+    const info = document.createElement("div");
+
+    const nameLink = document.createElement("a");
+    nameLink.href = "user-profile.html?userid=" +
+      encodeURIComponent(post.author_id);
+    nameLink.className = "author-name";
+
+    nameLink.textContent =
+      profile?.display_name?.trim() || "Community member";
+
+    // Public owner badge: visible to every visitor.
+    if (post.author_id === OWNER_ID) {
+      const hammer = document.createElement("span");
+      hammer.className = "owner-hammer";
+      hammer.textContent = "🔨";
+      hammer.title = "Site owner";
+      hammer.setAttribute("aria-label", "Site owner");
+
+      nameLink.appendChild(hammer);
+    }
+
+    const date = document.createElement("div");
+    date.className = "post-date";
+    date.textContent = formatDate(post.created_at);
+
+    info.append(nameLink, date);
+    author.append(avatar, info);
+
+    const body = document.createElement("div");
+    body.className = "post-body";
+    body.textContent = post.body;
+
+    card.append(author, body);
+    feed.appendChild(card);
+  });
+}
+
+async function checkLogin() {
+  const { data, error } = await supabaseClient.auth.getUser();
+
+  currentUser = error ? null : data.user;
+
+  composer.hidden = !currentUser;
+  loginNotice.hidden = !!currentUser;
+}
+
+postBody.addEventListener("input", () => {
+  characterCount.textContent =
+    postBody.value.length + " / 5000";
+});
+
+publishButton.addEventListener("click", async () => {
+  if (!currentUser) {
+    showMessage("Please log in before posting.", "error");
+    return;
+  }
+
+  const body = postBody.value.trim();
+
+  if (!body) {
+    showMessage("Write something before publishing.", "error");
+    return;
+  }
+
+  if (body.length > 5000) {
+    showMessage("Your post is too long.", "error");
+    return;
+  }
+
+  publishButton.disabled = true;
+  publishButton.textContent = "Checking post...";
+  composerMessage.className = "message";
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke(
+      "create-community-post",
+      {
+        body: { body }
+      }
+    );
+
+    if (error) {
+      let message = error.message || "Couldn't publish your post.";
+
+      if (error.context) {
+        try {
+          const details = await error.context.json();
+          if (details.error) message = details.error;
+        } catch {}
+      }
+
+      showMessage(message, "error");
+      return;
+    }
+
+    if (!data?.post) {
+      showMessage(data?.error || "The post wasn't published.", "error");
+      return;
+    }
+
+    postBody.value = "";
+    characterCount.textContent = "0 / 5000";
+    showMessage("Your post has been published!", "success");
+
+    await loadPosts();
+
+  } catch (error) {
+    console.error(error);
+    showMessage("Something went wrong. Please try again.", "error");
+  } finally {
+    publishButton.disabled = false;
+    publishButton.textContent = "Publish post";
+  }
+});
+
+async function initializePage() {
+  await checkLogin();
+  await loadPosts();
+
+  supabaseClient.auth.onAuthStateChange(async () => {
+    await checkLogin();
+    await loadPosts();
+  });
+}
+
+initializePage();
+</script>
+
+</body>
+</html>
