@@ -19,9 +19,7 @@
   --border: #FF8C42;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -55,9 +53,7 @@ header {
   text-shadow: 0 0 22px #ff8c4238;
 }
 
-.brand:hover {
-  color: var(--gold);
-}
+.brand:hover { color: var(--gold); }
 
 .subtitle {
   color: var(--beige);
@@ -111,6 +107,61 @@ nav button.active {
   box-shadow: 0 0 18px #ff9b3233;
 }
 
+/* FAVORITE STAR */
+
+.toon-card { position: relative; }
+
+.toon-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.favorite-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 17px;
+  right: 17px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffcf8a88;
+  border-radius: 50%;
+  background: #1b0c07ef;
+  color: #d7b99f;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 12px #0008;
+  transition: transform .18s, color .18s, background .18s, border-color .18s;
+}
+
+.favorite-toggle:hover {
+  transform: scale(1.09);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.favorite-toggle.is-favorite {
+  color: #ffbd45;
+  background: #4b260d;
+  border-color: #ffbd45;
+  text-shadow: 0 0 12px #ffbd4588;
+}
+
+.favorite-toggle:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.favorites-note {
+  grid-column: 1 / -1;
+  margin: -7px 0 5px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
 /* CLASS SUBFILTERS */
 
 .subfilter-wrap {
@@ -118,9 +169,7 @@ nav button.active {
   padding: 8px 0 2px;
 }
 
-.subfilter-wrap.visible {
-  display: block;
-}
+.subfilter-wrap.visible { display: block; }
 
 .subfilter-label {
   color: var(--muted);
@@ -181,12 +230,7 @@ nav button.active {
 .section-head .line {
   height: 1px;
   flex: 1;
-  background: linear-gradient(
-    90deg,
-    #9b542a,
-    #482312 75%,
-    transparent
-  );
+  background: linear-gradient(90deg, #9b542a, #482312 75%, transparent);
 }
 
 .description {
@@ -246,20 +290,13 @@ nav button.active {
   background: linear-gradient(160deg, #3b1d0d99, #241006d9);
   box-shadow: 0 8px 24px #00000020;
   transition: transform .2s, border-color .2s;
-  text-decoration: none;
   color: inherit;
-  cursor: pointer;
 }
 
 .toon-card:hover {
   transform: translateY(-4px);
   border-color: var(--orange);
   box-shadow: 0 8px 28px #ff9b3220;
-}
-
-.toon-card:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
 }
 
 .portrait {
@@ -269,11 +306,7 @@ nav button.active {
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: radial-gradient(
-    circle at 50% 35%,
-    #6c3518,
-    #2b1408 70%
-  );
+  background: radial-gradient(circle at 50% 35%, #6c3518, #2b1408 70%);
   border: 1px solid #a85a2b55;
   position: relative;
 }
@@ -297,11 +330,7 @@ nav button.active {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    transparent 65%,
-    #160a0540
-  );
+  background: linear-gradient(180deg, transparent 65%, #160a0540);
 }
 
 .toon-name {
@@ -350,12 +379,7 @@ nav button.active {
   color: #a4e7bd;
 }
 
-.class-badge.summertides {
-  border-color: #4c9a9c;
-  background: #153c40;
-  color: #a8e9e8;
-}
-
+.class-badge.summertides,
 .class-badge.hm,
 .class-badge.hr,
 .class-badge.huc,
@@ -405,6 +429,8 @@ footer {
   margin-top: 42px;
 }
 
+/* PHONE LAYOUT */
+
 @media(max-width:520px) {
   .page {
     width: min(100% - 22px, 760px);
@@ -416,28 +442,40 @@ footer {
     gap: 11px;
   }
 
-  .toon-card {
-    padding: 9px;
-  }
+  .toon-card { padding: 9px; }
 
-  nav {
-    justify-content: flex-start;
-  }
+  nav { justify-content: flex-start; }
 
   nav button {
     padding: 9px 12px;
     font-size: .82rem;
   }
 
-  .section-head h1 {
-    font-size: 1.65rem;
+  .section-head h1 { font-size: 1.65rem; }
+
+  .favorite-toggle {
+    top: 13px;
+    right: 13px;
+    width: 35px;
+    height: 35px;
   }
 }
 
-@media(min-width:680px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* DESKTOP: WRAP THE CATEGORY BAR INSTEAD OF CLIPPING IT */
+
+@media(min-width:521px) {
+  nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    justify-content: center;
+    padding: 4px 0 8px;
   }
+
+  nav button { white-space: nowrap; }
+}
+
+@media(min-width:680px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -447,19 +485,12 @@ footer {
 <div class="page">
 
   <header>
-    <a class="brand" href="/lirons-museum/">
-      Liron's Museum
-    </a>
-
-    <p class="subtitle">
-      A little collection of extraordinary toons.
-    </p>
+    <a class="brand" href="/lirons-museum/">Liron's Museum</a>
+    <p class="subtitle">A little collection of extraordinary toons.</p>
   </header>
 
   <div class="nav-wrap">
-
     <nav id="categoryNav" aria-label="Museum categories">
-
       <button class="active" data-category="Primary">Primary</button>
       <button data-category="Leads">Leads</button>
       <button data-category="Mains">Mains</button>
@@ -467,52 +498,43 @@ footer {
       <button data-category="Uncommons">Uncommons</button>
       <button data-category="Commons">Commons</button>
       <button data-category="EX">EX</button>
-
       <button data-category="Hallow">Hallow</button>
       <button data-category="EggHunter">EggHunter</button>
       <button data-category="Gifter">Gifter</button>
       <button data-category="SummerTides">Summer Tides</button>
-
+      <button data-category="Favorites">★ Favorites</button>
       <button data-category="All">All</button>
       <button data-category="Humans">Humans</button>
-
     </nav>
 
     <div class="subfilter-wrap" id="subfilterWrap">
       <p class="subfilter-label" id="subfilterLabel">Class filters</p>
       <div class="subfilter-nav" id="subfilterNav"></div>
     </div>
-
   </div>
 
   <main>
-
     <div class="section-head">
       <h1 id="categoryTitle">Primary</h1>
       <span class="line"></span>
     </div>
 
     <p class="description" id="categoryDescription"></p>
-
     <section class="grid" id="toonGrid" aria-live="polite"></section>
-
   </main>
 
-  <footer>
-    © Liron's Museum · Every toon has a story.
-  </footer>
-
+  <footer>© Liron's Museum · Every toon has a story.</footer>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase.js"></script>
 
 <script>
 
 /* MAIN TOON CATEGORIES */
 
 const categories = {
-
-  Primary: [
-    "Liron FireBloom"
-  ],
+  Primary: ["Liron FireBloom"],
 
   Leads: [
     "Don",
@@ -588,22 +610,9 @@ const categories = {
   ],
 
   Humans: {
-    Founders: [
-      "Kevin",
-      "Mary",
-      "John"
-    ],
-
-    Handlers: [
-      "Noah",
-      "Stella",
-      "Alan",
-      "Eliza",
-      "Charlie",
-      "Aubrey"
-    ]
+    Founders: ["Kevin", "Mary", "John"],
+    Handlers: ["Noah", "Stella", "Alan", "Eliza", "Charlie", "Aubrey"]
   }
-
 };
 
 /*
@@ -618,80 +627,40 @@ const categories = {
 */
 
 const characterClasses = {
-
-  /* A Hallow */
-
   "Batly": ["HC", "Hallow"],
   "Billy": ["HUC", "Hallow"],
   "Harley": ["HR", "Hallow"],
   "Candy SugarTooth": ["HM", "Hallow"],
-
-  /* The Great EggHunt */
 
   "Eggsley": ["HC", "EggHunter"],
   "Carrol Bluefield": ["HUC", "EggHunter"],
   "Basley": ["HR", "EggHunter"],
   "Choccy Vanilloa": ["HM", "EggHunter"],
 
-  /* Winter Gifting */
-
   "Henry": ["HC", "Gifter"],
   "Frostey": ["HUC", "Gifter"],
   "Cappy": ["HR", "Gifter"],
   "Fiona Starling": ["HM", "Gifter"],
 
-  /* Summer Tides */
-
   "Kooler Kyle": ["HR", "SummerTides"]
-
 };
 
 /* HOLIDAY CLASS INFORMATION */
 
 const holidayClasses = {
-  HM: {
-    name: "Holiday Main",
-    group: "Mains"
-  },
-
-  HR: {
-    name: "Holiday Rare",
-    group: "Rares"
-  },
-
-  HUC: {
-    name: "Holiday Uncommon",
-    group: "Uncommons"
-  },
-
-  HC: {
-    name: "Holiday Common",
-    group: "Commons"
-  }
+  HM: { name: "Holiday Main", group: "Mains" },
+  HR: { name: "Holiday Rare", group: "Rares" },
+  HUC: { name: "Holiday Uncommon", group: "Uncommons" },
+  HC: { name: "Holiday Common", group: "Commons" }
 };
 
 /* NORMAL CLASS INFORMATION */
 
 const normalClasses = {
-  Mains: {
-    label: "Main",
-    holidayCode: "HM"
-  },
-
-  Rares: {
-    label: "Rare",
-    holidayCode: "HR"
-  },
-
-  Uncommons: {
-    label: "Uncommon",
-    holidayCode: "HUC"
-  },
-
-  Commons: {
-    label: "Common",
-    holidayCode: "HC"
-  }
+  Mains: { label: "Main", holidayCode: "HM" },
+  Rares: { label: "Rare", holidayCode: "HR" },
+  Uncommons: { label: "Uncommon", holidayCode: "HUC" },
+  Commons: { label: "Common", holidayCode: "HC" }
 };
 
 /* SHORT IMAGE FILENAMES */
@@ -719,26 +688,20 @@ const toonNicknames = {
 /* CATEGORY DESCRIPTIONS */
 
 const descriptions = {
-
   Primary: "Meet the museum's one-of-a-kind toon.",
   Leads: "The faces guiding the museum's story.",
-
   Mains: "Meet the museum's Main Toons.",
   Rares: "Meet the museum's Rare Toons.",
   Uncommons: "Discover the museum's Uncommon Toons.",
   Commons: "Meet the museum's Common Toons.",
-
   EX: "Extraordinary exhibits and experimental toons.",
-
   Hallow: "Meet the toons of A Hallow.",
   EggHunter: "Meet the toons of The Great EggHunt.",
   Gifter: "Meet the toons of Winter Gifting.",
   SummerTides: "Meet the toon of the Summer Tides event.",
-
   All: "Every toon in Liron's Museum, all in one place.",
-
+  Favorites: "Your personally saved Toons and Humans.",
   Humans: "Meet the humans who founded and help run the museum."
-
 };
 
 /* EVENT PAGE LINKS */
@@ -765,6 +728,233 @@ const subfilterLabel = document.getElementById("subfilterLabel");
 
 let currentCategory = "Primary";
 let currentSubfilter = null;
+
+/* FAVORITES SYSTEM */
+
+const FAVORITES_STORAGE_KEY = "lironsMuseumFavorites";
+
+let favoriteNames = new Set();
+let favoriteUser = null;
+let favoritesClient = null;
+
+let favoritesStatus =
+  "Favorites are saved on this device when you're logged out.";
+
+function readLocalFavorites() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(FAVORITES_STORAGE_KEY) || "[]"
+    );
+
+    return Array.isArray(saved)
+      ? saved.filter(item =>
+          item &&
+          typeof item.name === "string" &&
+          (item.type === "toon" || item.type === "human")
+        )
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function getAllHumans() {
+  return [
+    ...categories.Humans.Founders,
+    ...categories.Humans.Handlers
+  ];
+}
+
+function writeLocalFavorites() {
+  const values = [...favoriteNames].map(name => ({
+    name,
+    type: getAllHumans().includes(name) ? "human" : "toon"
+  }));
+
+  localStorage.setItem(
+    FAVORITES_STORAGE_KEY,
+    JSON.stringify(values)
+  );
+}
+
+function isFavorite(name) {
+  return favoriteNames.has(name);
+}
+
+/*
+  When someone signs in, their guest favorites are imported.
+  Account favorites are then loaded from Supabase.
+*/
+
+async function loadAccountFavorites() {
+  if (!favoritesClient || !favoriteUser) return;
+
+  const { data, error } = await favoritesClient
+    .from("lirons_museum_favorites")
+    .select("character_name, character_type")
+    .eq("user_id", favoriteUser.id);
+
+  if (error) {
+    console.error("Could not load Liron's Museum favorites:", error);
+    favoritesStatus =
+      "Couldn't sync favorites. Your browser copy is still available.";
+    return;
+  }
+
+  const accountNames = new Set(
+    (data || []).map(item => item.character_name)
+  );
+
+  const guestFavorites = readLocalFavorites();
+
+  const imports = guestFavorites.filter(
+    item => !accountNames.has(item.name)
+  );
+
+  if (imports.length) {
+    const rows = imports.map(item => ({
+      user_id: favoriteUser.id,
+      character_name: item.name,
+      character_type: item.type
+    }));
+
+    const { error: importError } = await favoritesClient
+      .from("lirons_museum_favorites")
+      .insert(rows);
+
+    if (importError) {
+      console.error("Could not import guest favorites:", importError);
+    }
+  }
+
+  const { data: refreshed, error: refreshError } = await favoritesClient
+    .from("lirons_museum_favorites")
+    .select("character_name")
+    .eq("user_id", favoriteUser.id);
+
+  if (!refreshError) {
+    favoriteNames = new Set(
+      (refreshed || []).map(item => item.character_name)
+    );
+
+    localStorage.removeItem(FAVORITES_STORAGE_KEY);
+    favoritesStatus = "Favorites are saved to your account.";
+  }
+}
+
+async function initializeFavorites() {
+  favoriteNames = new Set(
+    readLocalFavorites().map(item => item.name)
+  );
+
+  favoritesClient = window.supabaseClient || null;
+
+  if (!favoritesClient) return;
+
+  const { data, error } = await favoritesClient.auth.getUser();
+
+  if (!error && data && data.user) {
+    favoriteUser = data.user;
+    await loadAccountFavorites();
+  }
+
+  favoritesClient.auth.onAuthStateChange(
+    async (_event, session) => {
+      const nextUser =
+        session && session.user ? session.user : null;
+
+      if (
+        (nextUser && favoriteUser && nextUser.id === favoriteUser.id) ||
+        (!nextUser && !favoriteUser)
+      ) {
+        return;
+      }
+
+      favoriteUser = nextUser;
+
+      if (favoriteUser) {
+        await loadAccountFavorites();
+      } else {
+        favoriteNames = new Set(
+          readLocalFavorites().map(item => item.name)
+        );
+
+        favoritesStatus =
+          "Favorites are saved on this device when you're logged out.";
+      }
+
+      render(currentCategory, currentSubfilter);
+    }
+  );
+}
+
+async function toggleFavorite(name, type, button) {
+  const wasFavorite = favoriteNames.has(name);
+
+  if (wasFavorite) {
+    favoriteNames.delete(name);
+  } else {
+    favoriteNames.add(name);
+  }
+
+  button.classList.toggle("is-favorite", !wasFavorite);
+  button.textContent = wasFavorite ? "☆" : "★";
+
+  button.setAttribute(
+    "aria-pressed",
+    String(!wasFavorite)
+  );
+
+  button.setAttribute(
+    "aria-label",
+    (wasFavorite ? "Add " : "Remove ") +
+    name +
+    " from favorites"
+  );
+
+  if (favoriteUser && favoritesClient) {
+    const request = wasFavorite
+      ? favoritesClient
+          .from("lirons_museum_favorites")
+          .delete()
+          .eq("user_id", favoriteUser.id)
+          .eq("character_name", name)
+      : favoritesClient
+          .from("lirons_museum_favorites")
+          .insert({
+            user_id: favoriteUser.id,
+            character_name: name,
+            character_type: type
+          });
+
+    const { error } = await request;
+
+    if (error) {
+      console.error("Could not save favorite:", error);
+
+      if (wasFavorite) {
+        favoriteNames.add(name);
+      } else {
+        favoriteNames.delete(name);
+      }
+
+      favoritesStatus =
+        "Couldn't save that favorite. Please try again.";
+
+      render(currentCategory, currentSubfilter);
+      return;
+    }
+
+    favoritesStatus = "Favorites are saved to your account.";
+  } else {
+    writeLocalFavorites();
+    favoritesStatus = "Favorites are saved on this device.";
+  }
+
+  if (currentCategory === "Favorites") {
+    render("Favorites");
+  }
+}
 
 /* HELPERS */
 
@@ -808,7 +998,6 @@ function isHolidayToon(name) {
 /* GET BADGES */
 
 function getCharacterClasses(name, category) {
-
   if (characterClasses[name]) {
     return characterClasses[name].slice(0, 3);
   }
@@ -829,7 +1018,6 @@ function getCharacterClasses(name, category) {
 /* CREATE EVENT BUTTON */
 
 function createEventButton(category) {
-
   const eventName = eventLinks[category];
 
   if (!eventName) return null;
@@ -842,83 +1030,188 @@ function createEventButton(category) {
   button.textContent = "Check Event";
 
   button.href =
-    "https://thatwolfyblake.github.io/lirons-museum/event-page.html?="
-    + encodeURIComponent(eventName);
+    "https://thatwolfyblake.github.io/lirons-museum/event-page.html?=" +
+    encodeURIComponent(eventName);
 
   wrapper.appendChild(button);
-
   return wrapper;
 }
 
-/* CREATE TOON CARD */
+/* CREATE TOON / HUMAN CARD */
 
-function createCard(name, category, role = "") {
-
-  const card = document.createElement("a");
+function createCard(name, category, role = "", type = null) {
+  const card = document.createElement("article");
   card.className = "toon-card";
 
+  const characterType = type || (role ? "human" : "toon");
   const slug = toonImageNames[name] || slugify(name);
   const cardName = toonNicknames[name] || name;
+  const saved = isFavorite(name);
 
-  card.href =
-    "/lirons-museum/toon-card.html?="
-    + encodeURIComponent(cardName);
+  const link = document.createElement("a");
+  link.className = "toon-card-link";
 
-  card.setAttribute("aria-label", "View " + name);
+  link.href =
+    "/lirons-museum/toon-card.html?=" +
+    encodeURIComponent(cardName);
 
-  const classes = role
-    ? []
-    : getCharacterClasses(name, category);
+  link.setAttribute("aria-label", "View " + name);
 
-  const classHTML = classes.map(className => {
+  const portrait = document.createElement("div");
+  portrait.className = "portrait";
 
-    const classSlug = className.toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-");
+  const img = document.createElement("img");
+  img.src = "/lirons-museum/assets/" + slug + ".png";
+  img.alt = name;
+  img.loading = "lazy";
 
-    return `
-      <span class="class-badge ${classSlug}">
-        ${className}
-      </span>
-    `;
+  const placeholder = document.createElement("span");
+  placeholder.className = "placeholder";
+  placeholder.textContent = name.charAt(0);
+  placeholder.style.display = "none";
+  placeholder.setAttribute("aria-hidden", "true");
 
-  }).join("");
+  img.addEventListener("error", () => {
+    img.style.display = "none";
+    placeholder.style.display = "grid";
+  });
 
-  card.innerHTML = `
-    <div class="portrait">
+  portrait.append(img, placeholder);
+  link.appendChild(portrait);
 
-      <img
-        src="/lirons-museum/assets/${slug}.png"
-        alt="${name}"
-        loading="lazy"
-        onerror="
-          this.style.display='none';
-          this.nextElementSibling.style.display='grid';
-        "
-      >
+  const nameElement = document.createElement("div");
+  nameElement.className = "toon-name";
+  nameElement.textContent = name;
+  link.appendChild(nameElement);
 
-      <span
-        class="placeholder"
-        style="display:none"
-        aria-hidden="true"
-      >${name.charAt(0)}</span>
+  if (role) {
+    const roleElement = document.createElement("div");
+    roleElement.className = "human-role";
+    roleElement.textContent = role;
+    link.appendChild(roleElement);
+  } else {
+    const classList = document.createElement("div");
+    classList.className = "class-list";
 
-    </div>
+    getCharacterClasses(name, category).forEach(className => {
+      const badge = document.createElement("span");
 
-    <div class="toon-name">${name}</div>
+      badge.className =
+        "class-badge " +
+        className.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-    ${role
-      ? `<div class="human-role">${role}</div>`
-      : `<div class="class-list">${classHTML}</div>`
-    }
-  `;
+      badge.textContent = className;
+      classList.appendChild(badge);
+    });
 
+    link.appendChild(classList);
+  }
+
+  const favoriteButton = document.createElement("button");
+  favoriteButton.type = "button";
+
+  favoriteButton.className =
+    "favorite-toggle" + (saved ? " is-favorite" : "");
+
+  favoriteButton.textContent = saved ? "★" : "☆";
+
+  favoriteButton.setAttribute(
+    "aria-pressed",
+    String(saved)
+  );
+
+  favoriteButton.setAttribute(
+    "aria-label",
+    (saved ? "Remove " : "Add ") + name + " from favorites"
+  );
+
+  favoriteButton.title =
+    saved ? "Remove from favorites" : "Add to favorites";
+
+  favoriteButton.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    toggleFavorite(name, characterType, favoriteButton);
+  });
+
+  card.append(link, favoriteButton);
   return card;
+}
+
+/* FAVORITES FILTER */
+
+function renderFavorites() {
+  const toonFavorites = getAllToons().filter(name =>
+    favoriteNames.has(name)
+  );
+
+  const humanFavorites = getAllHumans().filter(name =>
+    favoriteNames.has(name)
+  );
+
+  const note = document.createElement("p");
+  note.className = "favorites-note";
+  note.textContent = favoritesStatus;
+  grid.appendChild(note);
+
+  if (!toonFavorites.length && !humanFavorites.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+
+    const strong = document.createElement("strong");
+    strong.textContent = "No favorites yet!";
+
+    empty.appendChild(strong);
+    empty.append(
+      "Tap the ☆ star on any Toon or Human card to save it here."
+    );
+
+    grid.appendChild(empty);
+    return;
+  }
+
+  if (toonFavorites.length) {
+    const heading = document.createElement("h2");
+    heading.className = "subsection-title";
+    heading.style.gridColumn = "1 / -1";
+    heading.textContent = "Favorite Toons";
+    grid.appendChild(heading);
+
+    toonFavorites.forEach(name => {
+      grid.appendChild(
+        createCard(
+          name,
+          getOriginalCategory(name) || "All",
+          "",
+          "toon"
+        )
+      );
+    });
+  }
+
+  if (humanFavorites.length) {
+    const heading = document.createElement("h2");
+    heading.className = "subsection-title";
+    heading.style.gridColumn = "1 / -1";
+    heading.textContent = "Favorite Humans";
+    grid.appendChild(heading);
+
+    humanFavorites.forEach(name => {
+      const role = categories.Humans.Founders.includes(name)
+        ? "Founder"
+        : "Handler";
+
+      grid.appendChild(
+        createCard(name, "Humans", role, "human")
+      );
+    });
+  }
 }
 
 /* SUBFILTER BUTTONS */
 
 function showSubfilters(category) {
-
   const settings = normalClasses[category];
 
   if (!settings) {
@@ -945,7 +1238,6 @@ function showSubfilters(category) {
   subfilterNav.innerHTML = "";
 
   options.forEach(option => {
-
     const button = document.createElement("button");
 
     button.type = "button";
@@ -958,15 +1250,12 @@ function showSubfilters(category) {
     );
 
     subfilterNav.appendChild(button);
-
   });
-
 }
 
 /* FILTER TOONS BY CLASS SUBFILTER */
 
 function getClassSubfilterToons(category, subfilter) {
-
   const settings = normalClasses[category];
 
   if (!settings) return [];
@@ -974,17 +1263,13 @@ function getClassSubfilterToons(category, subfilter) {
   const toons = categories[category] || [];
 
   if (subfilter === "Regular") {
-
     return toons.filter(name => !isHolidayToon(name));
-
   }
 
   if (subfilter === "Holiday") {
-
     return toons.filter(name =>
       getHolidayCode(name) === settings.holidayCode
     );
-
   }
 
   return [];
@@ -993,7 +1278,6 @@ function getClassSubfilterToons(category, subfilter) {
 /* HUMANS */
 
 function renderHumans() {
-
   const humans = categories.Humans;
 
   const foundersTitle = document.createElement("h2");
@@ -1015,13 +1299,11 @@ function renderHumans() {
   humans.Handlers.forEach(name => {
     grid.appendChild(createCard(name, "Humans", "Handler"));
   });
-
 }
 
 /* MAIN RENDER FUNCTION */
 
 function render(category, subfilter = null) {
-
   currentCategory = category;
   currentSubfilter = subfilter;
 
@@ -1030,34 +1312,19 @@ function render(category, subfilter = null) {
 
   grid.innerHTML = "";
 
-  /* REMOVE OLD EVENT BUTTON */
+  const oldEventButton =
+    document.querySelector(".event-button-wrap");
 
-  const oldEventButton = document.querySelector(".event-button-wrap");
-
-  if (oldEventButton) {
-    oldEventButton.remove();
-  }
-
-  /* SHOW OR HIDE CLASS SUBFILTERS */
+  if (oldEventButton) oldEventButton.remove();
 
   if (normalClasses[category]) {
-
-    if (!currentSubfilter) {
-      currentSubfilter = "Regular";
-    }
-
+    if (!currentSubfilter) currentSubfilter = "Regular";
     showSubfilters(category);
-
   } else {
-
     showSubfilters(null);
-
   }
 
-  /* UPDATE DESCRIPTION */
-
   if (normalClasses[category] && currentSubfilter) {
-
     const settings = normalClasses[category];
 
     description.textContent =
@@ -1069,19 +1336,21 @@ function render(category, subfilter = null) {
       currentSubfilter === "Holiday"
         ? holidayClasses[settings.holidayCode].name
         : "Regular " + settings.label + "s";
-
   } else {
-
     description.textContent = descriptions[category] || "";
-
   }
-
-  /* ADD EVENT BUTTON */
 
   const eventButton = createEventButton(category);
 
   if (eventButton) {
     grid.before(eventButton);
+  }
+
+  /* FAVORITES FILTER */
+
+  if (category === "Favorites") {
+    renderFavorites();
+    return;
   }
 
   /* HUMANS FILTER */
@@ -1093,15 +1362,9 @@ function render(category, subfilter = null) {
 
   let toons = [];
 
-  /* ALL TOONS */
-
   if (category === "All") {
-
     toons = getAllToons();
-
   }
-
-  /* EVENT FILTERS */
 
   else if (
     category === "Hallow" ||
@@ -1109,64 +1372,44 @@ function render(category, subfilter = null) {
     category === "Gifter" ||
     category === "SummerTides"
   ) {
-
     toons = getAllToons().filter(name =>
       characterClasses[name]?.includes(category)
     );
-
   }
 
-  /* CLASS SUBFILTERS */
-
   else if (normalClasses[category]) {
-
     toons = getClassSubfilterToons(
       category,
       currentSubfilter
     );
-
   }
-
-  /* OTHER CATEGORIES */
 
   else {
-
     toons = categories[category] || [];
-
   }
 
-  /* EMPTY STATE */
-
   if (!toons.length) {
-
     grid.innerHTML = `
       <div class="empty">
         <strong>Exhibits coming soon...</strong>
         This section is still being prepared for visitors.
       </div>
     `;
-
     return;
   }
 
-  /* DISPLAY CARDS */
-
   toons.forEach(name => {
-
     const originalCategory = getOriginalCategory(name);
 
     grid.appendChild(
       createCard(name, originalCategory || category)
     );
-
   });
-
 }
 
 /* MAIN CATEGORY NAVIGATION */
 
 nav.addEventListener("click", event => {
-
   const button = event.target.closest("button[data-category]");
 
   if (!button) return;
@@ -1176,13 +1419,11 @@ nav.addEventListener("click", event => {
   });
 
   render(button.dataset.category);
-
 });
 
 /* SUBFILTER NAVIGATION */
 
 subfilterNav.addEventListener("click", event => {
-
   const button = event.target.closest("button[data-subfilter]");
 
   if (!button) return;
@@ -1194,14 +1435,16 @@ subfilterNav.addEventListener("click", event => {
   });
 
   render(currentCategory, subfilter);
-
 });
 
 /* INITIAL PAGE */
 
 render("Primary");
 
-</script>
+initializeFavorites().then(() => {
+  render(currentCategory, currentSubfilter);
+});
 
+</script>
 </body>
 </html>
