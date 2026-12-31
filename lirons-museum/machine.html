@@ -5,28 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#5bb9e9">
 <title>SunnySide PC</title>
-
 <script>
 const ICON="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/";
 function ico(name,size=24){
- return `<img src="${ICON}${name}_${size}_regular.svg" width="${size}" height="${size}" alt="" draggable="false">`;
+ const file=size<=20?20:24;
+ return `<img src="${ICON}${name}_${file}_regular.svg" width="${size}" height="${size}" alt="" draggable="false">`;
 }
 </script>
-
 <style>
 *{box-sizing:border-box}
 :root{--accent:#176eaa}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#173b52}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-gradient(ellipse at 78% 30%,#ffffffb3,transparent 19%),linear-gradient(145deg,#b9efff,#63c6ed 42%,#3a9fd4 75%,#b5e9f7)}
+body{background:linear-gradient(145deg,#b9efff,#63c6ed 42%,#3a9fd4 75%,#b5e9f7)}
 #desktop{position:absolute;inset:0 0 48px;overflow:hidden}
 #desktop:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 35%,#ffffff19 50%,transparent 65%)}
-.desktop-icons{position:absolute;z-index:2;top:15px;left:13px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,88px);grid-auto-columns:90px;gap:5px}
+.desktop-icons{position:absolute;z-index:2;top:15px;left:13px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,88px);grid-auto-columns:90px;gap:5px;height:calc(100% - 20px)}
 .desktop-icon{width:82px;height:82px;border:1px solid transparent;border-radius:5px;background:transparent;color:white;text-shadow:0 1px 4px #14516e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;text-align:center;padding:5px}
 .desktop-icon:hover{background:#cdf4ff47;border-color:#ffffffb3}
 .desktop-icon img{width:38px;height:38px;filter:drop-shadow(0 2px 2px #00325040)}
-.desktop-icon span{max-width:78px;overflow-wrap:anywhere}
 #taskbar{position:absolute;z-index:1000;bottom:0;left:0;right:0;height:48px;display:flex;align-items:center;gap:8px;padding:4px 9px;background:linear-gradient(#e1f9ffc2,#49a1cfd1 48%,#1a69a1e0);border-top:1px solid white;box-shadow:0 -3px 15px #0c456e33;backdrop-filter:blur(18px)}
 #start-button{width:42px;height:40px;border-radius:50%;border:1px solid white;background:radial-gradient(circle at 35% 25%,#e9fff9,#77e8a7 40%,#078a56 75%,#075a47);box-shadow:0 0 8px white,inset 0 1px 4px white,0 2px 5px #17536c;color:white;font-weight:bold}
 #task-buttons{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
@@ -35,18 +33,17 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 .task-app span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
 #tray{height:37px;padding:0 11px;display:flex;align-items:center;gap:12px;border:1px solid #ffffff80;border-radius:5px;background:#e0f7ff40;font-size:11px;color:#063e5b}
 #clock{text-align:center;min-width:65px;line-height:1.3}
-#start-menu{display:none;position:absolute;z-index:1100;bottom:52px;left:8px;width:365px;height:450px;border:1px solid white;border-radius:9px;background:linear-gradient(135deg,#f5fdfff7,#b7e2f7f0);box-shadow:0 12px 35px #00305266;backdrop-filter:blur(20px);overflow:hidden}
+#start-menu{display:none;position:absolute;z-index:1100;bottom:52px;left:8px;width:365px;height:450px;max-height:calc(100% - 60px);border:1px solid white;border-radius:9px;background:linear-gradient(135deg,#f5fdfff7,#b7e2f7f0);box-shadow:0 12px 35px #00305266;overflow:hidden}
 #start-menu.open{display:flex}
 .start-left{flex:1;padding:15px;overflow:auto}
-.start-right{width:125px;background:#3f92c226;padding:15px 10px}
+.start-right{width:125px;background:#3f92c226;padding:15px 10px;overflow:auto}
 .start-title{font-size:19px;font-weight:600;color:var(--accent);margin:4px 0 16px}
 .start-link{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:8px 7px;text-align:left;color:#17445f;border-radius:5px;font-size:13px}
 .start-link:hover,.start-right button:hover{background:#ffffffa6}
-.start-link img{width:20px;height:20px}
 .start-search{width:100%;padding:8px;border:1px solid #9fc9dd;border-radius:4px;background:white;margin-top:10px}
 .start-right button{display:block;width:100%;padding:9px 5px;border:0;background:transparent;text-align:left;color:#17445f;font-size:12px}
 #window-layer{position:absolute;inset:0 0 48px;z-index:10;pointer-events:none}
-.window{position:absolute;pointer-events:auto;min-width:320px;min-height:210px;width:680px;height:470px;max-width:calc(100vw - 30px);max-height:calc(100vh - 75px);display:flex;flex-direction:column;overflow:hidden;border:1px solid white;border-radius:8px;background:#effaffeb;box-shadow:0 12px 35px #0c426447,inset 0 0 0 1px #46a0cf2e;backdrop-filter:blur(20px)}
+.window{position:absolute;pointer-events:auto;min-width:320px;min-height:210px;width:680px;height:470px;max-width:calc(100vw - 30px);max-height:calc(100vh - 75px);display:flex;flex-direction:column;overflow:hidden;border:1px solid white;border-radius:8px;background:#effaffeb;box-shadow:0 12px 35px #0c426447;backdrop-filter:blur(20px)}
 .window.maximized{left:5px!important;top:5px!important;width:calc(100% - 10px)!important;height:calc(100% - 10px)!important;max-width:none;max-height:none}
 .window.minimized{display:none}
 .titlebar{height:37px;flex-shrink:0;display:flex;align-items:center;gap:9px;padding:0 7px 0 11px;background:linear-gradient(#fffffff2,#cfeedfc0 50%,#a4d7f0ad);border-bottom:1px solid #67b1d480;cursor:move;user-select:none}
@@ -59,11 +56,10 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 .toolbar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:linear-gradient(#f7fcff,#dceef7);border-bottom:1px solid #c5dfeb;flex-wrap:wrap}
 .tool-button{border:1px solid transparent;border-radius:4px;background:transparent;padding:6px 9px;color:#225875;font-size:12px;display:inline-flex;align-items:center;gap:6px}
 .tool-button:hover{background:linear-gradient(white,#d4effb);border-color:#a4d0e5}
-.tool-button img{width:17px;height:17px}
 .muted{color:#6d8b9b;font-size:12px}
 .field{width:100%;border:1px solid #a9cbdc;border-radius:4px;background:white;padding:8px;color:#244d63;outline:none}
 .field:focus{border-color:#4ba7d5;box-shadow:0 0 0 2px #4ba7d526}
-#notes-layout{height:calc(100% - 1px);display:flex;min-height:0}
+#notes-layout{height:calc(100% - 46px);display:flex;min-height:0}
 #notes-list{width:190px;flex-shrink:0;background:#e8f4f9;border-right:1px solid #c9e0eb;overflow:auto;padding:8px}
 .note-entry{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:4px;background:transparent;color:#244e65;margin-bottom:3px}
 .note-entry.selected,.note-entry:hover{background:#d0eaf6}
@@ -73,69 +69,47 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 #note-title{font-size:17px;font-weight:600;border:0;border-bottom:1px solid #c6dce7;background:transparent;padding:8px 3px;outline:none;color:#244e65}
 #note-body{flex:1;resize:none;border:1px solid #c6dce7;border-radius:4px;padding:10px;background:white;color:#244e65;line-height:1.5;outline:none}
 #note-status{font-size:11px;color:#7293a4;min-height:15px}
-#file-layout{display:flex;height:calc(100% - 1px);min-height:0}
+#file-layout{display:flex;height:calc(100% - 46px);min-height:0}
 #file-sidebar{width:170px;flex-shrink:0;background:#eaf5fa;border-right:1px solid #c9e0eb;padding:10px 7px;overflow:auto}
 .folder-link{width:100%;border:0;background:transparent;padding:9px 8px;display:flex;align-items:center;gap:8px;text-align:left;color:#28546b;border-radius:4px;font-size:12px}
-.folder-link img{width:18px;height:18px}
 .folder-link:hover,.folder-link.selected{background:#d1eaf6}
 #file-main{flex:1;min-width:0;display:flex;flex-direction:column}
 #file-path{flex:1;min-width:0;border:1px solid #b5d3e1;border-radius:3px;background:white;padding:6px 9px;font-size:12px}
 #file-list{flex:1;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));align-content:start;gap:8px}
 .file-item{border:1px solid transparent;border-radius:5px;background:transparent;padding:10px 5px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:#31586e;min-height:95px;font-size:11px;overflow-wrap:anywhere}
-.file-item img{width:34px;height:34px}
-.file-item:hover,.file-item.selected{background:#d9f0fb;border-color:#a9d5e8}
+.file-item:hover{background:#d9f0fb;border-color:#a9d5e8}
 .empty-folder{grid-column:1/-1;text-align:center;color:#7897a7;padding:45px 10px;font-size:13px}
 #file-footer{border-top:1px solid #c9e0eb;background:#f0f8fc;padding:6px 11px;font-size:11px;color:#6b8999}
-#viewer-area{height:calc(100% - 1px);display:flex;flex-direction:column}
+#viewer-area{height:calc(100% - 46px);display:flex;flex-direction:column}
 #viewer-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:15px;overflow:auto;background:linear-gradient(135deg,#eaf7fc,#d8edf6)}
 #viewer-stage img{max-width:100%;max-height:100%;object-fit:contain}
 #viewer-stage video{max-width:100%;max-height:100%;width:100%;background:#102b3a}
 #viewer-stage audio{width:min(500px,100%)}
+#viewer-stage pre{align-self:flex-start;white-space:pre-wrap;max-width:100%;overflow-wrap:anywhere;color:#31586e}
 #viewer-meta{padding:7px 12px;background:#f5fbfe;border-top:1px solid #c7e0eb;font-size:11px;color:#6a8999}
-#paint-wrap{height:100%;display:flex;flex-direction:column;min-height:0}
-#paint-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px;background:linear-gradient(#f7fcff,#dceef7);border-bottom:1px solid #c5dfeb}
-#paint-toolbar label{font-size:12px;color:#28546b;display:flex;align-items:center;gap:5px}
-#paint-canvas-wrap{flex:1;min-height:0;padding:12px;background:#dceef5;display:flex;align-items:center;justify-content:center;overflow:auto}
-#paint-canvas{background:white;box-shadow:0 2px 12px #31586e33;max-width:100%;max-height:100%;cursor:crosshair;touch-action:none}
-#chat-layout{height:100%;display:grid;grid-template-columns:210px 1fr;min-height:0}
-#chat-side{background:#e8f4f9;border-right:1px solid #c9e0eb;padding:10px;overflow:auto}
-#chat-main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.chat-section{font-size:11px;font-weight:700;color:#7293a4;margin:9px 0 5px}
-.chat-row{display:flex;align-items:center;gap:7px;padding:7px;border-radius:5px;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
-.chat-row:hover,.chat-row.active{background:#d0eaf6}
-.chat-avatar{width:27px;height:27px;border-radius:50%;background:linear-gradient(#a9e8ff,#4aa7d5);display:grid;place-items:center;color:white;font-weight:bold;flex-shrink:0}
-.chat-head{padding:12px;border-bottom:1px solid #c9e0eb;font-weight:600;color:#225875}
-.chat-messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.chat-bubble{max-width:78%;padding:8px 11px;border-radius:12px;background:#e1f1f8;font-size:13px;overflow-wrap:anywhere;align-self:flex-start}
-.chat-bubble.mine{align-self:flex-end;background:#c8eafa}
-.chat-bubble small{display:block;color:#6e8d9d;font-size:10px;margin-top:4px}
-.chat-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #c9e0eb}
-.chat-compose input{flex:1;min-width:0}
-.chat-empty{margin:auto;text-align:center;color:#7293a4;padding:25px}
-
-/* Paint Studio and BubbleChat */
 #paint-wrap{height:100%;display:flex;flex-direction:column;min-height:0;background:#dceef5}
-#paint-toolbar{gap:8px;padding:8px;box-shadow:0 1px 4px #31586e18}
-#paint-toolbar label{font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px}
+#paint-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px;background:linear-gradient(#f7fcff,#dceef7);border-bottom:1px solid #c5dfeb}
+#paint-toolbar label{font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;color:#28546b}
 #paint-toolbar input[type=range]{width:75px;accent-color:var(--accent)}
 #paint-toolbar input[type=color]{width:27px;height:24px}
-#paint-workspace{display:grid;grid-template-columns:175px minmax(0,1fr);flex:1;min-height:0}
+#paint-workspace{display:grid;grid-template-columns:175px minmax(0,1fr);grid-template-rows:minmax(0,1fr);flex:1;min-height:0}
 #paint-tools{padding:9px;background:linear-gradient(#f8fdff,#dceef7);border-right:1px solid #bdd9e7;overflow:auto}
 .paint-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .paint-tool{min-height:39px;border:1px solid #b8d5e4;border-radius:6px;background:linear-gradient(#fff,#e8f5fb);color:#28546b;font-size:10px;padding:3px}
 .paint-tool.active{border-color:#328fc0;background:linear-gradient(#e8f8ff,#bde8fa)}
-.paint-panel-title{font-size:10px;font-weight:700;color:#7293a4;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.paint-panel-title{font-size:10px;font-weight:700;color:#7293a4;margin:12px 0 6px;text-transform:uppercase}
 #paint-layers{display:flex;flex-direction:column;gap:4px}
 .paint-layer{display:flex;align-items:center;gap:5px;padding:5px;border:1px solid #c5dfeb;border-radius:5px;background:#f8fdff;font-size:11px}
 .paint-layer.active{border-color:#4c9fc7;background:#e2f5fc}
 .paint-layer span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .paint-layer button{border:0;background:transparent;color:#31586e;padding:2px}
-.paint-layer-actions{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.paint-check{font-size:11px}.paint-zoom-controls{display:flex;align-items:center;justify-content:space-between}
-#paint-canvas-wrap{flex:1;min-height:0;padding:14px;background-color:#cbdde6;display:flex;align-items:center;justify-content:center;overflow:auto}
+.paint-layer-actions{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:6px}
+.paint-check{font-size:11px}
+.paint-zoom-controls{display:flex;align-items:center;justify-content:space-between}
+#paint-canvas-wrap{min-width:0;min-height:0;padding:14px;background-color:#cbdde6;display:flex;overflow:auto}
 #paint-canvas-wrap.show-grid{background-image:linear-gradient(45deg,#dce8ed 25%,transparent 25%),linear-gradient(-45deg,#dce8ed 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dce8ed 75%),linear-gradient(-45deg,transparent 75%,#dce8ed 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
-#paint-canvas{background:white;box-shadow:0 2px 12px #31586e33;max-width:none;max-height:none;cursor:crosshair;touch-action:none}
-#chat-shell{height:100%;display:grid;grid-template-columns:58px 220px minmax(0,1fr);min-height:0;background:linear-gradient(135deg,#f7fdff,#e2f3fa)}
+#paint-canvas{margin:auto;flex-shrink:0;width:1000px;height:650px;background:white;box-shadow:0 2px 12px #31586e33;cursor:crosshair;touch-action:none}
+#chat-shell{height:100%;display:grid;grid-template-columns:58px 220px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;background:linear-gradient(135deg,#f7fdff,#e2f3fa)}
 #chat-rail{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 7px;background:linear-gradient(#b8eaff,#65b2d7);border-right:1px solid white}
 .bubble-brand,.empty-orb{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#8bd8f6);border:1px solid white;box-shadow:0 3px 9px #327ba344;color:#1676a5;font-size:21px;font-weight:800}
 .rail-button{width:39px;height:39px;border:1px solid #ffffff8a;border-radius:13px;background:#ffffff40;color:#17638b;font-size:20px}
@@ -147,57 +121,46 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 .bubble-presence{font-size:9px;color:#3caa79;font-weight:700}
 .bubble-search{display:flex;gap:4px}
 .bubble-search .field{min-width:0;padding:7px;font-size:11px}
-.chat-section{font-size:10px;font-weight:800;color:#7293a4;margin:15px 0 5px;letter-spacing:.08em;text-transform:uppercase}
-.chat-row{border:1px solid transparent;transition:background .12s,border-color .12s}
+.chat-section{font-size:10px;font-weight:800;color:#7293a4;margin:15px 0 5px;text-transform:uppercase}
+.chat-row{display:flex;align-items:center;gap:7px;padding:7px;border:1px solid transparent;border-radius:5px;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
 .chat-row:hover,.chat-row.active{background:linear-gradient(#e8f8ff,#cceafa);border-color:#b5ddeb}
-.chat-head{display:flex;align-items:center;gap:10px;background:linear-gradient(#fff,#e8f6fc);box-shadow:0 1px 3px #31586e12;padding:12px}
+.chat-avatar{width:27px;height:27px;border-radius:50%;background:linear-gradient(#a9e8ff,#4aa7d5);display:grid;place-items:center;color:white;font-weight:bold;flex-shrink:0}
+#chat-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chat-head{display:flex;align-items:center;gap:10px;background:linear-gradient(#fff,#e8f6fc);border-bottom:1px solid #c9e0eb;color:#225875;padding:12px}
 .chat-head-icon{width:34px;height:34px;border-radius:12px;background:linear-gradient(#fff,#c3eafa);display:grid;place-items:center;color:#277aa4;font-size:18px}
 .chat-head strong,.chat-head small{display:block}
-.chat-head small{font-size:10px;font-weight:400;color:#7293a4;margin-top:3px}
-.chat-messages{background:linear-gradient(145deg,#f9fdff,#eaf6fb)}
-.chat-bubble{box-shadow:0 1px 3px #31586e12;border:1px solid #c7e1ed}
-.chat-bubble.mine{border-color:#a9d8ed}
-.chat-compose{background:linear-gradient(#f5fbfe,#e3f2f8);align-items:center}
-.chat-compose .field{border-radius:18px;padding:10px 14px}
-.chat-compose .tool-button{border-radius:18px;background:linear-gradient(#fff,#cceafa);border:1px solid #b4d9e9}
+.chat-head small{font-size:10px;color:#7293a4;margin-top:3px}
+.chat-messages{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(145deg,#f9fdff,#eaf6fb)}
+.chat-bubble{max-width:78%;padding:8px 11px;border-radius:12px;background:#e1f1f8;border:1px solid #c7e1ed;font-size:13px;overflow-wrap:anywhere;align-self:flex-start;flex-shrink:0}
+.chat-bubble.mine{align-self:flex-end;background:#c8eafa;border-color:#a9d8ed}
+.chat-bubble small{display:block;color:#6e8d9d;font-size:10px;margin-top:4px}
+.chat-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #c9e0eb;background:linear-gradient(#f5fbfe,#e3f2f8);align-items:center}
+.chat-compose .field{flex:1;min-width:0;border-radius:18px;padding:10px 14px}
+.chat-compose .tool-button{border-radius:18px;background:linear-gradient(#fff,#cceafa);border-color:#b4d9e9}
 .bubble-foot{margin-top:auto;padding-top:15px;color:#91aab6;font-size:9px}
-.chat-empty{display:flex;flex-direction:column;align-items:center;gap:8px}
+.chat-empty{margin:auto;text-align:center;color:#7293a4;padding:25px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .chat-empty .empty-orb{width:58px;height:58px;border-radius:20px;font-size:29px}
 .chat-empty p{margin:0;font-size:11px}
-@media(max-width:760px){
- #paint-workspace{grid-template-columns:130px minmax(0,1fr)}
- #chat-shell{grid-template-columns:1fr}
- #chat-rail,#chat-side{display:none}
-}
-
-/* Control Panel */
 .settings-layout{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.settings-card{padding:14px;border:1px solid #c8e1ec;border-radius:7px;background:linear-gradient(#fff,#edf8fc);box-shadow:0 2px 6px #397da00b}
+.settings-card{padding:14px;border:1px solid #c8e1ec;border-radius:7px;background:linear-gradient(#fff,#edf8fc)}
 .settings-card h3{margin:0 0 12px;color:var(--accent);font-size:14px}
 .settings-card label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:12px;color:#31586e}
 .settings-card select{max-width:150px;border:1px solid #a9cbdc;border-radius:4px;padding:6px;background:white;color:#244d63}
-.settings-card input[type=color]{width:42px;height:28px;border:1px solid #a9cbdc;background:white;border-radius:4px}
+.settings-card input[type=color]{width:42px;height:28px}
 .settings-card input[type=range]{width:115px}
 .settings-card input[type=checkbox]{accent-color:var(--accent)}
-.settings-preview{height:65px;border:1px solid #b7d7e6;border-radius:5px;background:linear-gradient(135deg,#b9efff,#3a9fd4);margin-top:8px;box-shadow:inset 0 1px 5px #fff}
+.settings-preview{height:65px;border:1px solid #b7d7e6;border-radius:5px;margin-top:8px}
 .settings-footer{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
 .settings-note{font-size:11px;color:#7895a4;line-height:1.5}
-
-/* Calculator */
 #calc-wrap{height:100%;display:flex;flex-direction:column;padding:12px;gap:10px}
-#calc-display{width:100%;height:65px;flex-shrink:0;border:1px solid #b7d5e3;border-radius:5px;background:linear-gradient(#fff,#f0f9fc);padding:10px;text-align:right;font-size:27px;color:#24546e;outline:none}
+#calc-display{width:100%;height:65px;border:1px solid #b7d5e3;border-radius:5px;background:linear-gradient(#fff,#f0f9fc);padding:10px;text-align:right;font-size:27px;color:#24546e;outline:none}
 #calc-expression{height:16px;text-align:right;color:#7895a4;font-size:11px;overflow:hidden}
-#calc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;flex:1}
-.calc-key{border:1px solid #b9d9e7;border-radius:5px;background:linear-gradient(#fff,#e1f2f9);color:#24546e;font-size:15px;box-shadow:0 1px 2px #397da01a}
+#calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;flex:1}
+.calc-key{border:1px solid #b9d9e7;border-radius:5px;background:linear-gradient(#fff,#e1f2f9);color:#24546e;font-size:15px}
 .calc-key:hover{background:linear-gradient(#fff,#cceaf7);border-color:#75b6d3}
 .calc-key.operator{background:linear-gradient(#f5fcff,#cde9f5)}
 .calc-key.equals{background:linear-gradient(#c8f1ff,#73c6e9);font-weight:700}
 .calc-key.wide{grid-column:span 2}
-.calc-mode{display:flex;gap:6px}
-.calc-mode button{flex:1}
-.calc-mode button.active{background:linear-gradient(#fff,#bfe7f7);border-color:#7bbbd5}
-
-/* Task Manager */
 #taskmgr-wrap{padding:12px;display:flex;flex-direction:column;gap:10px}
 .taskmgr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .taskmgr-stat{padding:10px;border:1px solid #c7e0eb;border-radius:5px;background:linear-gradient(#fff,#eaf7fc)}
@@ -205,32 +168,23 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 .taskmgr-stat span{font-size:10px;color:#7895a4}
 .taskmgr-table{width:100%;border-collapse:collapse;font-size:12px}
 .taskmgr-table th,.taskmgr-table td{padding:9px 7px;border-bottom:1px solid #d5e7ef;text-align:left}
-.taskmgr-table th{background:#eaf5fa;color:#527589;font-weight:600}
-.taskmgr-table tr.selected{background:#d9f0fb}
+.taskmgr-table th{background:#eaf5fa;color:#527589}
 .taskmgr-table tbody tr{cursor:pointer}
-.taskmgr-table tbody tr:hover{background:#edf8fc}
+.taskmgr-table tbody tr:hover,.taskmgr-table tr.selected{background:#d9f0fb}
 .taskmgr-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.taskmgr-bottom .muted{line-height:1.5}
 #toast{position:absolute;z-index:2000;right:15px;bottom:60px;padding:11px 17px;border:1px solid white;border-radius:6px;background:#ecfafff0;box-shadow:0 12px 35px #0c426447;font-size:12px;color:#24566f;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 #toast.show{opacity:1;transform:translateY(0)}
 #upload-input{display:none}
 #screen-dim{position:fixed;inset:0;z-index:999;background:#000;opacity:0;pointer-events:none}
 #mobile-block{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(145deg,#d8f7ff,#64bce3,#268bbf);color:#174c6a}
-#mobile-block .block-card{max-width:440px;padding:30px;border:1px solid white;border-radius:15px;background:#f5fdffd1;box-shadow:0 15px 40px #17658b55}
-#mobile-block h1{font-size:24px}
-#mobile-block p{line-height:1.6;font-size:14px}
-#mobile-block img{width:55px;height:55px}
+.block-card{max-width:440px;padding:30px;border:1px solid white;border-radius:15px;background:#f5fdffd1}
+.block-card img{width:55px;height:55px}
 @media(max-width:850px),(pointer:coarse){
  #mobile-block{display:flex}
  #desktop,#taskbar,#window-layer,#start-menu,#toast,#screen-dim{display:none!important}
 }
-@media(max-width:600px){
- .settings-layout{grid-template-columns:1fr}
- .settings-footer{grid-column:1}
-}
 </style>
 </head>
-
 <body>
 
 <div id="mobile-block">
@@ -242,34 +196,13 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
  </div>
 </div>
 
-<div id="desktop">
- <div class="desktop-icons" id="desktop-icons">
-  <button class="desktop-icon" onclick="openApp('files')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/folder_32_regular.svg"><span>File Browser</span></button>
-  <button class="desktop-icon" onclick="openApp('notes')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/notepad_32_regular.svg"><span>Notes</span></button>
-  <button class="desktop-icon" onclick="openApp('viewer')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/image_32_regular.svg"><span>File Viewer</span></button>
-  <button class="desktop-icon" onclick="openApp('paint')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/paint_brush_32_regular.svg"><span>Paint</span></button>
-  <button class="desktop-icon" onclick="openApp('bubble')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/chat_32_regular.svg"><span>BubbleChat</span></button>
-  <button class="desktop-icon" onclick="openApp('control')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/settings_32_regular.svg"><span>Control Panel</span></button>
-  <button class="desktop-icon" onclick="openApp('calculator')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/calculator_32_regular.svg"><span>Calculator</span></button>
-  <button class="desktop-icon" onclick="openApp('taskmgr')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/task_list_square_32_regular.svg"><span>Task Manager</span></button>
-  <button class="desktop-icon" onclick="openFolder('Documents')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/document_folder_32_regular.svg"><span>Documents</span></button>
-  <button class="desktop-icon" onclick="openFolder('Pictures')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/picture_32_regular.svg"><span>Pictures</span></button>
- </div>
-</div>
-
+<div id="desktop"><div class="desktop-icons" id="desktop-icons"></div></div>
 <div id="window-layer"></div>
 
 <div id="start-menu">
  <div class="start-left">
   <div class="start-title">SunnySide PC</div>
-  <button class="start-link" onclick="openApp('files')">${ico("folder",20)} File Browser</button>
-  <button class="start-link" onclick="openApp('notes')">${ico("notepad",20)} Notes</button>
-  <button class="start-link" onclick="openApp('viewer')">${ico("image",20)} File Viewer</button>
-  <button class="start-link" onclick="openApp('paint')">${ico("paint_brush",20)} Paint</button>
-  <button class="start-link" onclick="openApp('bubble')">${ico("chat",20)} BubbleChat</button>
-  <button class="start-link" onclick="openApp('control')">${ico("settings",20)} Control Panel</button>
-  <button class="start-link" onclick="openApp('calculator')">${ico("calculator",20)} Calculator</button>
-  <button class="start-link" onclick="openApp('taskmgr')">${ico("task_list_square",20)} Task Manager</button>
+  <div id="start-apps"></div>
   <input class="start-search" id="start-search" placeholder="Search files..." onkeydown="if(event.key==='Enter')searchFiles(this.value)">
  </div>
  <div class="start-right">
@@ -295,13 +228,12 @@ body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/supabase.js"></script>
-
 <script>
 const $=id=>document.getElementById(id);
 const FOLDERS=["Desktop","Documents","Downloads","Pictures","Music","Videos"];
 const apps={
- notes:{title:"Notes",icon:"notepad"},
  files:{title:"File Browser",icon:"folder"},
+ notes:{title:"Notes",icon:"notepad"},
  viewer:{title:"File Viewer",icon:"image"},
  paint:{title:"Paint",icon:"paint_brush"},
  bubble:{title:"BubbleChat",icon:"chat"},
@@ -309,14 +241,12 @@ const apps={
  calculator:{title:"Calculator",icon:"calculator"},
  taskmgr:{title:"Task Manager",icon:"task_list_square"}
 };
-
-let currentUser=null,fileRecords=[],selectedNote=null,currentFolder="Documents",selectedFile=null;
+let currentUser=null,fileRecords=[],selectedNote=null,currentFolder="Documents";
 let zIndex=20,windowCount=0,viewerURL=null,uploadTargetFolder="Downloads",toastTimer=null;
-let activeChat=null,chatPoll=null,friends=[],chatProfiles={};
-let taskManagerTimer=null,selectedProcess=null,calculatorMode="standard",calcExpression="";
+let activeChat=null,chatPoll=null,friends=[],chatProfiles={},renderedChat="";
+let taskManagerTimer=null,selectedProcess=null;
 
 const supa=()=>window.supabaseClient||null;
-
 function escapeHTML(v=""){
  return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -338,63 +268,68 @@ function updateClock(){
 updateClock();
 setInterval(updateClock,10000);
 
-/* Desktop settings */
+function buildLaunchers(){
+ const add=(parent,cls,html,action)=>{
+  const b=document.createElement("button");
+  b.className=cls;b.innerHTML=html;b.onclick=action;
+  $(parent).append(b);
+ };
+ Object.entries(apps).forEach(([id,a])=>{
+  add("desktop-icons","desktop-icon",ico(a.icon,38)+`<span>${a.title}</span>`,()=>openApp(id));
+  add("start-apps","start-link",ico(a.icon,20)+a.title,()=>openApp(id));
+ });
+ [["Documents","document_folder"],["Pictures","picture"]].forEach(([f,i])=>
+  add("desktop-icons","desktop-icon",ico(i,38)+`<span>${f}</span>`,()=>openFolder(f)));
+}
+buildLaunchers();
 
-const defaultSettings={
- wallpaper:"bliss",
- accent:"#176eaa",
- icons:true,
- sounds:false,
- brightness:100
-};
+/* Settings */
+const defaultSettings={wallpaper:"bliss",accent:"#176eaa",icons:true,sounds:false,brightness:100};
 let machineSettings={...defaultSettings};
-
 const wallpapers={
  bliss:"url(https://upload.wikimedia.org/wikipedia/commons/a/a5/Windows_XP_Bliss.jpg) center center / cover no-repeat",
- aero:"radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-gradient(ellipse at 78% 30%,#ffffffb3,transparent 19%),linear-gradient(145deg,#b9efff,#63c6ed 42%,#3a9fd4 75%,#b5e9f7)",
- sunset:"radial-gradient(ellipse at 20% 15%,#fff7df,transparent 25%),linear-gradient(145deg,#ffe6bd,#f7a9a9 48%,#b38bd8 100%)",
- forest:"radial-gradient(ellipse at 20% 15%,#efffe8,transparent 25%),linear-gradient(145deg,#d3f3c9,#76c6a0 48%,#267d83 100%)",
- purple:"radial-gradient(ellipse at 20% 15%,#fff,transparent 25%),linear-gradient(145deg,#e8d9ff,#a6a1ee 48%,#5a82bb 100%)",
- ocean:"radial-gradient(ellipse at 20% 15%,#fff,transparent 25%),linear-gradient(145deg,#d4faff,#64b9d9 48%,#28699d 100%)"
+ aero:"radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),linear-gradient(145deg,#b9efff,#63c6ed 42%,#3a9fd4 75%,#b5e9f7)",
+ sunset:"radial-gradient(ellipse at 20% 15%,#fff7df,transparent 25%),linear-gradient(145deg,#ffe6bd,#f7a9a9 48%,#b38bd8)",
+ forest:"radial-gradient(ellipse at 20% 15%,#efffe8,transparent 25%),linear-gradient(145deg,#d3f3c9,#76c6a0 48%,#267d83)",
+ purple:"radial-gradient(ellipse at 20% 15%,#fff,transparent 25%),linear-gradient(145deg,#e8d9ff,#a6a1ee 48%,#5a82bb)",
+ ocean:"radial-gradient(ellipse at 20% 15%,#fff,transparent 25%),linear-gradient(145deg,#d4faff,#64b9d9 48%,#28699d)"
 };
-
 function loadMachineSettings(){
  try{
-  const saved=JSON.parse(localStorage.getItem("sunnyside-pc-settings")||"{}");
-  machineSettings={...defaultSettings,...saved};
+  machineSettings={...defaultSettings,...JSON.parse(localStorage.getItem("sunnyside-pc-settings")||"{}")};
  }catch(e){machineSettings={...defaultSettings}}
  applyMachineSettings();
 }
 function saveMachineSettings(){
- localStorage.setItem("sunnyside-pc-settings",JSON.stringify(machineSettings));
+ try{localStorage.setItem("sunnyside-pc-settings",JSON.stringify(machineSettings));return true}
+ catch(e){console.error(e);return false}
 }
 function applyMachineSettings(){
- document.body.style.background=machineSettings.customWallpaper?"url("+machineSettings.customWallpaper+") center center / cover no-repeat":(wallpapers[machineSettings.wallpaper]||wallpapers.bliss);
+ document.body.style.background=machineSettings.customWallpaper?
+  `url("${machineSettings.customWallpaper}") center center / cover no-repeat`:
+  (wallpapers[machineSettings.wallpaper]||wallpapers.bliss);
  document.documentElement.style.setProperty("--accent",machineSettings.accent);
  $("desktop-icons").style.display=machineSettings.icons?"grid":"none";
- $("screen-dim").style.opacity=String(1-(machineSettings.brightness/100));
+ $("screen-dim").style.opacity=String(1-machineSettings.brightness/100);
 }
 function systemBeep(){
  if(!machineSettings.sounds)return;
  try{
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  const ctx=new AudioContext(),osc=ctx.createOscillator(),gain=ctx.createGain();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();
   osc.frequency.value=660;gain.gain.value=.035;
   osc.connect(gain);gain.connect(ctx.destination);
-  osc.start();osc.stop(ctx.currentTime+.055);
   osc.onended=()=>ctx.close();
+  osc.start();osc.stop(ctx.currentTime+.055);
  }catch(e){}
 }
 
-/* Local guest storage */
-
-const DB="SunnySidePC_DB";
+/* Storage */
 let dbPromise;
-
 function localDB(){
  if(dbPromise)return dbPromise;
  dbPromise=new Promise((resolve,reject)=>{
-  const r=indexedDB.open(DB,1);
+  const r=indexedDB.open("SunnySidePC_DB",1);
   r.onupgradeneeded=()=>{
    if(!r.result.objectStoreNames.contains("files"))r.result.createObjectStore("files",{keyPath:"id"});
   };
@@ -403,32 +338,18 @@ function localDB(){
  });
  return dbPromise;
 }
-async function localAll(){
+async function localRequest(mode,run){
  const d=await localDB();
  return new Promise((resolve,reject)=>{
-  const r=d.transaction("files","readonly").objectStore("files").getAll();
-  r.onsuccess=()=>resolve(r.result||[]);
-  r.onerror=()=>reject(r.error);
+  const tx=d.transaction("files",mode);
+  const r=run(tx.objectStore("files"));
+  tx.oncomplete=()=>resolve(r.result);
+  tx.onerror=tx.onabort=()=>reject(tx.error);
  });
 }
-async function localPut(x){
- const d=await localDB();
- return new Promise((resolve,reject)=>{
-  const r=d.transaction("files","readwrite").objectStore("files").put(x);
-  r.onsuccess=()=>resolve(x);
-  r.onerror=()=>reject(r.error);
- });
-}
-async function localDel(id){
- const d=await localDB();
- return new Promise((resolve,reject)=>{
-  const r=d.transaction("files","readwrite").objectStore("files").delete(id);
-  r.onsuccess=()=>resolve();
-  r.onerror=()=>reject(r.error);
- });
-}
-
-/* Account and file storage */
+const localAll=()=>localRequest("readonly",s=>s.getAll());
+const localPut=x=>localRequest("readwrite",s=>s.put(x));
+const localDel=id=>localRequest("readwrite",s=>s.delete(id));
 
 async function getAccount(){
  if(!supa())return null;
@@ -443,109 +364,116 @@ async function loadFiles(){
   const {data,error}=await supa().from("machine_files").select("*").order("updated_at",{ascending:false});
   if(error)throw error;
   fileRecords=data||[];
- }else fileRecords=await localAll();
+ }else{
+  fileRecords=(await localAll()).sort((a,b)=>String(b.updated_at||b.created_at).localeCompare(String(a.updated_at||a.created_at)));
+ }
  renderFileList();
  renderNotesList();
 }
 async function saveRecord(r){
+ r.updated_at=new Date().toISOString();
  if(currentUser){
-  const p={
+  const {error}=await supa().from("machine_files").upsert({
    id:r.id,user_id:currentUser.id,name:r.name,folder:r.folder,
    mime_type:r.mime_type||"text/plain",size_bytes:r.size_bytes||0,
    text_content:r.text_content??null,storage_path:r.storage_path??null,
-   updated_at:new Date().toISOString()
-  };
-  const {error}=await supa().from("machine_files").upsert(p);
+   updated_at:r.updated_at
+  });
   if(error)throw error;
  }else await localPut(r);
  await loadFiles();
 }
 async function removeRecord(r){
  if(currentUser){
-  if(r.storage_path){
-   const {error:storageError}=await supa().storage.from("machine-files").remove([r.storage_path]);
-   if(storageError)console.warn(storageError);
-  }
   const {error}=await supa().from("machine_files").delete().eq("id",r.id);
   if(error)throw error;
+  if(r.storage_path){
+   const {error:e}=await supa().storage.from("machine-files").remove([r.storage_path]);
+   if(e)console.warn(e);
+  }
  }else await localDel(r.id);
  await loadFiles();
 }
 async function getBlob(r){
+ if(r.text_content!=null)return new Blob([r.text_content],{type:r.mime_type||"text/plain"});
  if(r.blob)return r.blob;
  if(currentUser&&r.storage_path){
   const {data,error}=await supa().storage.from("machine-files").download(r.storage_path);
   if(error)throw error;
   return data;
  }
- return new Blob([r.text_content||""],{type:r.mime_type||"text/plain"});
+ return new Blob([""],{type:r.mime_type||"text/plain"});
 }
 function makeId(){
- return crypto.randomUUID?crypto.randomUUID():"f-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+ if(crypto.randomUUID)return crypto.randomUUID();
+ return "10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 }
-async function createNote(name="Untitled note",folder="Documents",content=""){
- name=String(name||"Untitled note").trim().slice(0,170)||"Untitled note";
+async function createNote(name="Untitled note",folder="Documents"){
+ name=String(name||"").trim().slice(0,170)||"Untitled note";
  const r={
   id:makeId(),name:name.toLowerCase().endsWith(".txt")?name:name+".txt",
-  folder,mime_type:"text/plain",size_bytes:new Blob([content]).size,
-  text_content:content,storage_path:null,
-  created_at:new Date().toISOString(),updated_at:new Date().toISOString()
+  folder,mime_type:"text/plain",size_bytes:0,text_content:"",storage_path:null,
+  created_at:new Date().toISOString()
  };
  await saveRecord(r);
  return r;
 }
-async function uploadFiles(files,folder){
- for(const f of files){
-  const id=makeId();
-  const r={id,name:f.name,folder,mime_type:f.type||"application/octet-stream",size_bytes:f.size,text_content:null,storage_path:null,created_at:new Date().toISOString()};
-  if(currentUser){
-   const path=currentUser.id+"/"+id;
-   const {error}=await supa().storage.from("machine-files").upload(path,f,{contentType:r.mime_type});
-   if(error)throw error;
-   r.storage_path=path;
-   try{await saveRecord(r)}
-   catch(e){await supa().storage.from("machine-files").remove([path]);throw e}
-  }else{
-   r.blob=f;
-   await saveRecord(r);
-  }
+async function addBinaryFile(blob,name,folder){
+ const id=makeId();
+ const r={id,name,folder,mime_type:blob.type||"application/octet-stream",size_bytes:blob.size,text_content:null,storage_path:null,created_at:new Date().toISOString()};
+ if(currentUser){
+  const path=currentUser.id+"/"+id;
+  const {error}=await supa().storage.from("machine-files").upload(path,blob,{contentType:r.mime_type});
+  if(error)throw error;
+  r.storage_path=path;
+  try{await saveRecord(r)}
+  catch(e){await supa().storage.from("machine-files").remove([path]);throw e}
+ }else{
+  r.blob=blob;
+  await saveRecord(r);
  }
- showToast(files.length===1?"File added":"Files added");
 }
 $("upload-input").addEventListener("change",async e=>{
  const fs=[...e.target.files];
  if(!fs.length)return;
- try{await uploadFiles(fs,uploadTargetFolder);currentFolder=uploadTargetFolder;renderFileList()}
- catch(x){console.error(x);showToast(x.message||"Upload failed")}
+ try{
+  for(const f of fs)await addBinaryFile(f,f.name,uploadTargetFolder);
+  currentFolder=uploadTargetFolder;renderFileList();
+  showToast(fs.length===1?"File added":"Files added");
+ }catch(x){console.error(x);showToast(x.message||"Upload failed")}
  e.target.value="";
 });
 
-/* Window manager */
-
+/* Windows */
 function createWindow(id){
  const app=apps[id];
  if(!app)return null;
- const old=document.querySelector(\`.window[data-app="\${id}"]\`);
+ const old=document.querySelector(`.window[data-app="${id}"]`);
  if(old){old.classList.remove("minimized");focusWindow(old);return old}
  const w=document.createElement("section");
  w.className="window";
  w.dataset.app=id;
- w.style.left=Math.max(20,Math.min(innerWidth-700,100+windowCount*25))+"px";
- w.style.top=Math.max(20,Math.min(innerHeight-520,45+windowCount*20))+"px";
- w.style.zIndex=++zIndex;
+ w.style.left=Math.max(20,Math.min(innerWidth-700,100+windowCount%8*25))+"px";
+ w.style.top=Math.max(20,Math.min(innerHeight-520,45+windowCount%8*20))+"px";
  windowCount++;
- w.innerHTML=\`
+ w.innerHTML=`
   <div class="titlebar">
-   <img src="\${ICON}\${app.icon}_24_regular.svg" alt="">
-   <div class="window-title">\${app.title}</div>
+   ${ico(app.icon,19)}
+   <div class="window-title">${app.title}</div>
    <div class="win-controls">
     <button data-action="minimize">−</button>
     <button data-action="maximize">□</button>
     <button class="close" data-action="close">×</button>
    </div>
   </div>
-  <div class="window-content"></div>\`;
+  <div class="window-content"></div>`;
  $("window-layer").append(w);
+ const t=document.createElement("button");
+ t.className="task-app";
+ t.dataset.app=id;
+ t.innerHTML=ico(app.icon,19)+`<span>${app.title}</span>`;
+ t.onclick=()=>{w.classList.remove("minimized");focusWindow(w)};
+ $("task-buttons").append(t);
  w.addEventListener("pointerdown",()=>focusWindow(w));
  w.querySelectorAll("[data-action]").forEach(b=>b.onclick=e=>{
   e.stopPropagation();
@@ -556,22 +484,8 @@ function createWindow(id){
  makeDraggable(w);
  focusWindow(w);
  systemBeep();
- ({
-  notes:renderNotesApp,
-  files:renderFilesApp,
-  viewer:renderViewerApp,
-  paint:renderPaintApp,
-  bubble:renderBubbleApp,
-  control:renderControlPanel,
-  calculator:renderCalculator,
-  taskmgr:renderTaskManager
- })[id](w);
- const t=document.createElement("button");
- t.className="task-app active";
- t.dataset.app=id;
- t.innerHTML=\`<img src="\${ICON}\${app.icon}_20_regular.svg" width="19"><span>\${app.title}</span>\`;
- t.onclick=()=>{w.classList.remove("minimized");focusWindow(w)};
- $("task-buttons").append(t);
+ ({notes:renderNotesApp,files:renderFilesApp,viewer:renderViewerApp,paint:renderPaintApp,
+   bubble:renderBubbleApp,control:renderControlPanel,calculator:renderCalculator,taskmgr:renderTaskManager})[id](w);
  return w;
 }
 function focusWindow(w){
@@ -581,9 +495,9 @@ function focusWindow(w){
 function closeWindow(w){
  const id=w.dataset.app;
  w.remove();
- document.querySelector(\`.task-app[data-app="\${id}"]\`)?.remove();
- if(id==="bubble"&&chatPoll){clearInterval(chatPoll);chatPoll=null}
- if(id==="taskmgr"&&taskManagerTimer){clearInterval(taskManagerTimer);taskManagerTimer=null}
+ document.querySelector(`.task-app[data-app="${id}"]`)?.remove();
+ if(id==="bubble"){clearInterval(chatPoll);chatPoll=null}
+ if(id==="taskmgr"){clearInterval(taskManagerTimer);taskManagerTimer=null}
 }
 function makeDraggable(w){
  const bar=w.querySelector(".titlebar");
@@ -605,7 +519,6 @@ function openApp(id){closeStart();return createWindow(id)}
 function openFolder(f){currentFolder=f;openApp("files");renderFileList()}
 
 /* Notes */
-
 function notes(){
  return fileRecords.filter(x=>(x.mime_type==="text/plain"||x.name.toLowerCase().endsWith(".txt"))&&x.folder!=="Recycle Bin");
 }
@@ -618,25 +531,34 @@ function renderNotesList(){
  ns.forEach(n=>{
   const b=document.createElement("button");
   b.className="note-entry"+(selectedNote===n.id?" selected":"");
-  b.innerHTML=\`<strong>\${escapeHTML(n.name)}</strong><small>\${new Date(n.updated_at||n.created_at||Date.now()).toLocaleDateString()}</small>\`;
+  b.innerHTML=`<strong>${escapeHTML(n.name)}</strong><small>${new Date(n.updated_at||n.created_at||Date.now()).toLocaleDateString()}</small>`;
   b.onclick=()=>{selectedNote=n.id;renderNotesList();loadNoteEditor(n)};
   list.append(b);
  });
 }
-function loadNoteEditor(n){
+async function loadNoteEditor(n){
  const w=document.querySelector('.window[data-app="notes"]');
  if(!w)return;
- w.querySelector("#note-title").value=n.name.replace(/\\.txt$/i,"");
- w.querySelector("#note-body").value=n.text_content||"";
- w.querySelector("#note-status").textContent="Opened";
+ const body=w.querySelector("#note-body");
+ const status=w.querySelector("#note-status");
+ w.dataset.loaded="";
+ w.querySelector("#note-title").value=n.name.replace(/\.txt$/i,"");
+ body.value="";body.disabled=true;status.textContent="Loading...";
+ try{
+  const text=await (await getBlob(n)).text();
+  if(selectedNote!==n.id)return;
+  body.value=text;body.disabled=false;
+  w.dataset.loaded=n.id;status.textContent="Opened";
+ }catch(e){console.error(e);status.textContent="Couldn't open this note"}
 }
 function renderNotesApp(w){
+ selectedNote=null;
  const c=w.querySelector(".window-content");
- c.innerHTML=\`
+ c.innerHTML=`
   <div class="toolbar">
-   <button class="tool-button" id="new-note">\${ico("add",20)} New note</button>
-   <button class="tool-button" id="save-note">\${ico("save",20)} Save</button>
-   <button class="tool-button" id="delete-note">\${ico("delete",20)} Delete</button>
+   <button class="tool-button" id="new-note">${ico("add",20)} New note</button>
+   <button class="tool-button" id="save-note">${ico("save",20)} Save</button>
+   <button class="tool-button" id="delete-note">${ico("delete",20)} Delete</button>
   </div>
   <div id="notes-layout">
    <div id="notes-list"></div>
@@ -645,62 +567,59 @@ function renderNotesApp(w){
     <textarea id="note-body" placeholder="Start writing..."></textarea>
     <div id="note-status">Ready</div>
    </div>
-  </div>\`;
- c.querySelector("#new-note").onclick=async()=>{
-  const b=c.querySelector("#new-note");b.disabled=true;
+  </div>`;
+ const title=c.querySelector("#note-title"),body=c.querySelector("#note-body"),status=c.querySelector("#note-status");
+ c.querySelector("#new-note").onclick=async e=>{
+  const b=e.currentTarget;b.disabled=true;
   try{
    const n=await createNote();
-   selectedNote=n.id;renderNotesList();loadNoteEditor(n);
-   c.querySelector("#note-title").focus();
-   showToast("New note created");
-  }catch(e){console.error(e);showToast("Couldn't create note: "+e.message)}
+   selectedNote=n.id;renderNotesList();await loadNoteEditor(n);
+   title.focus();showToast("New note created");
+  }catch(x){console.error(x);showToast("Couldn't create note")}
   finally{b.disabled=false}
  };
  c.querySelector("#save-note").onclick=async()=>{
-  if(!selectedNote){showToast("Create a note first");return}
   const r=fileRecords.find(x=>x.id===selectedNote);
-  if(!r)return;
-  r.name=(c.querySelector("#note-title").value.trim()||"Untitled note").replace(/\\.txt$/i,"")+".txt";
-  r.text_content=c.querySelector("#note-body").value;
-  r.size_bytes=new Blob([r.text_content]).size;
-  try{await saveRecord(r);c.querySelector("#note-status").textContent="Saved";showToast("Note saved")}
-  catch(e){console.error(e);showToast("Couldn't save note: "+e.message)}
+  if(!r){showToast("Create or select a note first");return}
+  if(w.dataset.loaded!==r.id){showToast("This note hasn't loaded");return}
+  const updated={...r,
+   name:(title.value.trim()||"Untitled note").replace(/\.txt$/i,"")+".txt",
+   text_content:body.value,size_bytes:new Blob([body.value]).size};
+  delete updated.blob;
+  try{await saveRecord(updated);status.textContent="Saved";showToast("Note saved")}
+  catch(e){console.error(e);showToast("Couldn't save note")}
  };
  c.querySelector("#delete-note").onclick=async()=>{
   const r=fileRecords.find(x=>x.id===selectedNote);
-  if(!r)return;
-  if(!confirm(\`Delete "\${r.name}"?\`))return;
+  if(!r||!confirm(`Delete "${r.name}"?`))return;
   try{
    await removeRecord(r);selectedNote=null;
-   c.querySelector("#note-title").value="";
-   c.querySelector("#note-body").value="";
-   c.querySelector("#note-status").textContent="Deleted";
-  }catch(e){showToast("Delete failed")}
+   title.value="";body.value="";status.textContent="Deleted";
+  }catch(e){console.error(e);showToast("Delete failed")}
  };
  renderNotesList();
 }
 
 /* File Browser */
-
 function renderFilesApp(w){
  const c=w.querySelector(".window-content");
- c.innerHTML=\`
+ c.innerHTML=`
   <div class="toolbar">
    <button class="tool-button" id="back-folder">Back</button>
-   <input id="file-path" readonly value="This PC / Documents">
+   <input id="file-path" readonly>
    <button class="tool-button" id="new-file-note">New note</button>
    <button class="tool-button" id="upload-files">Upload</button>
   </div>
   <div id="file-layout">
    <aside id="file-sidebar">
     <div class="muted">FAVORITES</div>
-    \${FOLDERS.map(f=>\`<button class="folder-link" data-folder="\${f}">\${ico("folder",18)}\${f}</button>\`).join("")}
+    ${FOLDERS.map(f=>`<button class="folder-link" data-folder="${f}">${ico("folder",18)}${f}</button>`).join("")}
     <div class="muted" style="padding:15px 8px 5px">COMPUTER</div>
-    <button class="folder-link" data-folder="This PC">\${ico("desktop",18)}This PC</button>
-    <button class="folder-link" data-folder="Recycle Bin">\${ico("delete",18)}Recycle Bin</button>
+    <button class="folder-link" data-folder="This PC">${ico("desktop",18)}This PC</button>
+    <button class="folder-link" data-folder="Recycle Bin">${ico("delete",18)}Recycle Bin</button>
    </aside>
    <main id="file-main"><div id="file-list"></div><div id="file-footer">Ready</div></main>
-  </div>\`;
+  </div>`;
  c.querySelectorAll("[data-folder]").forEach(b=>b.onclick=()=>{currentFolder=b.dataset.folder;renderFileList()});
  c.querySelector("#back-folder").onclick=()=>{currentFolder="This PC";renderFileList()};
  c.querySelector("#upload-files").onclick=()=>{
@@ -717,53 +636,40 @@ function renderFilesApp(w){
  };
  renderFileList();
 }
-/* File Browser rendering */
-
+function fileButton(icon,label,action){
+ const b=document.createElement("button");
+ b.className="file-item";
+ b.innerHTML=ico(icon,34)+label;
+ b.onclick=action;
+ return b;
+}
 function renderFileList(){
  const list=$("file-list");
  if(!list)return;
- const path=$("file-path");
- if(path)path.value="This PC / "+currentFolder;
- document.querySelectorAll(".folder-link").forEach(b=>{
-  b.classList.toggle("selected",b.dataset.folder===currentFolder);
- });
+ $("file-path").value="This PC / "+currentFolder;
+ document.querySelectorAll(".folder-link").forEach(b=>b.classList.toggle("selected",b.dataset.folder===currentFolder));
  list.innerHTML="";
  if(currentFolder==="This PC"){
-  FOLDERS.forEach(folder=>{
-   const b=document.createElement("button");
-   b.className="file-item";
-   b.innerHTML=ico("folder",34)+`<span>${escapeHTML(folder)}</span>`;
-   b.onclick=()=>{currentFolder=folder;renderFileList()};
-   list.append(b);
-  });
+  FOLDERS.forEach(f=>list.append(fileButton("folder",`<span>${f}</span>`,()=>{currentFolder=f;renderFileList()})));
   $("file-footer").textContent=FOLDERS.length+" folders";
   return;
  }
  const records=fileRecords.filter(r=>r.folder===currentFolder);
- if(!records.length){
-  list.innerHTML='<div class="empty-folder">This folder is empty.</div>';
- }else{
-  records.forEach(r=>{
-   const b=document.createElement("button");
-   b.className="file-item";
-   const icon=r.mime_type?.startsWith("image/")?"image":
-    r.mime_type?.startsWith("audio/")?"music_note_2":
-    r.mime_type?.startsWith("video/")?"video":
-    r.mime_type==="text/plain"?"document_text":"document";
-   b.innerHTML=ico(icon,34)+`<span>${escapeHTML(r.name)}</span>`;
-   b.onclick=()=>{selectedFile=r.id;openFile(r)};
-   b.oncontextmenu=e=>{
-    e.preventDefault();
-    if(confirm(`Delete "${r.name}"?`)){
-     removeRecord(r).then(()=>showToast("File deleted")).catch(()=>showToast("Delete failed"));
-    }
-   };
-   list.append(b);
-  });
- }
+ if(!records.length)list.innerHTML='<div class="empty-folder">This folder is empty.</div>';
+ records.forEach(r=>{
+  const type=r.mime_type||"";
+  const icon=type.startsWith("image/")?"image":type.startsWith("audio/")?"music_note_2":
+   type.startsWith("video/")?"video":type==="text/plain"?"document_text":"document";
+  const b=fileButton(icon,`<span>${escapeHTML(r.name)}</span>`,()=>openFile(r));
+  b.oncontextmenu=e=>{
+   e.preventDefault();
+   if(confirm(`Delete "${r.name}"?`))
+    removeRecord(r).then(()=>showToast("File deleted")).catch(()=>showToast("Delete failed"));
+  };
+  list.append(b);
+ });
  $("file-footer").textContent=records.length+" item(s) · Right-click an item to delete";
 }
-
 function searchFiles(query){
  const q=String(query||"").trim().toLowerCase();
  if(!q)return;
@@ -772,23 +678,12 @@ function searchFiles(query){
  renderFileList();
  const list=$("file-list");
  const matches=fileRecords.filter(r=>r.name.toLowerCase().includes(q));
- list.innerHTML="";
- if(!matches.length){
-  list.innerHTML='<div class="empty-folder">No matching files found.</div>';
-  return;
- }
- matches.forEach(r=>{
-  const b=document.createElement("button");
-  b.className="file-item";
-  b.innerHTML=ico("document",34)+`<span>${escapeHTML(r.name)}</span><small>${escapeHTML(r.folder)}</small>`;
-  b.onclick=()=>openFile(r);
-  list.append(b);
- });
+ list.innerHTML=matches.length?"":'<div class="empty-folder">No matching files found.</div>';
+ matches.forEach(r=>list.append(fileButton("document",`<span>${escapeHTML(r.name)}</span><small>${escapeHTML(r.folder)}</small>`,()=>openFile(r))));
  $("file-footer").textContent=matches.length+" search result(s)";
 }
 
-/* File Viewer */
-
+/* Viewer */
 function renderViewerApp(w){
  const c=w.querySelector(".window-content");
  c.innerHTML=`
@@ -800,14 +695,10 @@ function renderViewerApp(w){
    <div id="viewer-stage"><div class="muted">Choose a file from File Browser to preview it.</div></div>
    <div id="viewer-meta">No file selected</div>
   </div>`;
- c.querySelector("#viewer-open").onclick=()=>{
-  openApp("files");
- };
+ c.querySelector("#viewer-open").onclick=()=>openApp("files");
 }
-
 async function openFile(r){
  if(!r)return;
- selectedFile=r.id;
  if(r.mime_type==="text/plain"||r.name.toLowerCase().endsWith(".txt")){
   openApp("notes");
   selectedNote=r.id;
@@ -816,23 +707,17 @@ async function openFile(r){
   return;
  }
  const w=openApp("viewer");
- const stage=w.querySelector("#viewer-stage");
- const meta=w.querySelector("#viewer-meta");
+ const stage=w.querySelector("#viewer-stage"),meta=w.querySelector("#viewer-meta");
  stage.innerHTML='<div class="muted">Loading preview...</div>';
  try{
   const blob=await getBlob(r);
   if(viewerURL)URL.revokeObjectURL(viewerURL);
   viewerURL=URL.createObjectURL(blob);
-  if(r.mime_type?.startsWith("image/")){
-   stage.innerHTML=`<img src="${viewerURL}" alt="${escapeHTML(r.name)}">`;
-  }else if(r.mime_type?.startsWith("audio/")){
-   stage.innerHTML=`<audio controls src="${viewerURL}"></audio>`;
-  }else if(r.mime_type?.startsWith("video/")){
-   stage.innerHTML=`<video controls src="${viewerURL}"></video>`;
-  }else{
-   const text=await blob.text();
-   stage.innerHTML=`<pre style="white-space:pre-wrap;max-width:100%;overflow-wrap:anywhere;color:#31586e">${escapeHTML(text.slice(0,30000))}</pre>`;
-  }
+  const type=r.mime_type||"";
+  if(type.startsWith("image/"))stage.innerHTML=`<img src="${viewerURL}" alt="${escapeHTML(r.name)}">`;
+  else if(type.startsWith("audio/"))stage.innerHTML=`<audio controls src="${viewerURL}"></audio>`;
+  else if(type.startsWith("video/"))stage.innerHTML=`<video controls src="${viewerURL}"></video>`;
+  else stage.innerHTML=`<pre>${escapeHTML((await blob.text()).slice(0,30000))}</pre>`;
   meta.textContent=r.name+" · "+(r.size_bytes||blob.size)+" bytes";
  }catch(e){
   console.error(e);
@@ -841,75 +726,56 @@ async function openFile(r){
  }
 }
 
-/* Paint Studio */
-
-let paintState={
- tool:"pencil",color:"#1c6fa0",size:4,opacity:100,fill:false,
- layers:[],active:0,undo:[],redo:[],drawing:false,start:null,last:null,
- snapshot:null,grid:false,zoom:100
-};
-let paintCanvas=null,paintCtx=null;
+/* Paint */
+const FREEHAND=["pencil","pen","marker","airbrush","eraser","pixel","calligraphy"];
+let paintState,paintCanvas=null,paintCtx=null;
 
 function newPaintLayer(name){
  const canvas=document.createElement("canvas");
  canvas.width=1000;canvas.height=650;
  return {name,canvas,visible:true};
 }
+function paintCopy(source){
+ const layer=newPaintLayer("");
+ layer.canvas.getContext("2d").drawImage(source,0,0);
+ return layer.canvas;
+}
 function paintComposite(){
  if(!paintCanvas)return;
- paintCanvas.width=1000;
- paintCanvas.height=650;
- paintCtx=paintCanvas.getContext("2d");
  paintCtx.fillStyle="#ffffff";
  paintCtx.fillRect(0,0,1000,650);
- paintState.layers.forEach(layer=>{
-  if(layer.visible)paintCtx.drawImage(layer.canvas,0,0);
- });
+ paintState.layers.forEach(l=>{if(l.visible)paintCtx.drawImage(l.canvas,0,0)});
+}
+function paintSnapshot(){
+ return {active:paintState.active,layers:paintState.layers.map(l=>({name:l.name,visible:l.visible,canvas:paintCopy(l.canvas)}))};
 }
 function paintSaveHistory(){
- const state=paintState.layers.map(layer=>({
-  name:layer.name,visible:layer.visible,
-  image:layer.canvas.toDataURL("image/png")
- }));
- paintState.undo.push(state);
- if(paintState.undo.length>30)paintState.undo.shift();
+ paintState.undo.push(paintSnapshot());
+ if(paintState.undo.length>20)paintState.undo.shift();
  paintState.redo=[];
 }
 function paintRestore(state){
- paintState.layers=[];
- state.forEach(item=>{
-  const layer=newPaintLayer(item.name);
-  layer.visible=item.visible;
-  const img=new Image();
-  img.onload=()=>{
-   layer.canvas.getContext("2d").drawImage(img,0,0);
-   paintComposite();
-  };
-  img.src=item.image;
-  paintState.layers.push(layer);
- });
- paintState.active=Math.min(paintState.active,paintState.layers.length-1);
- paintRenderLayers();
- paintComposite();
+ paintState.layers=state.layers;
+ paintState.active=state.active;
+ paintRenderLayers();paintComposite();
 }
 function paintUndo(){
  if(!paintState.undo.length)return;
- const now=paintState.layers.map(layer=>({
-  name:layer.name,visible:layer.visible,image:layer.canvas.toDataURL()
- }));
- paintState.redo.push(now);
+ paintState.redo.push(paintSnapshot());
  paintRestore(paintState.undo.pop());
 }
 function paintRedo(){
  if(!paintState.redo.length)return;
- const now=paintState.layers.map(layer=>({
-  name:layer.name,visible:layer.visible,image:layer.canvas.toDataURL()
- }));
- paintState.undo.push(now);
+ paintState.undo.push(paintSnapshot());
  paintRestore(paintState.redo.pop());
 }
-function paintActiveLayer(){
- return paintState.layers[paintState.active];
+const paintActiveLayer=()=>paintState.layers[paintState.active];
+function paintSwap(i,j){
+ if(j<0||j>=paintState.layers.length)return;
+ paintSaveHistory();
+ [paintState.layers[i],paintState.layers[j]]=[paintState.layers[j],paintState.layers[i]];
+ paintState.active=j;
+ paintRenderLayers();paintComposite();
 }
 function paintRenderLayers(){
  const el=$("paint-layers");
@@ -918,73 +784,40 @@ function paintRenderLayers(){
  paintState.layers.forEach((layer,i)=>{
   const row=document.createElement("div");
   row.className="paint-layer"+(i===paintState.active?" active":"");
-  row.innerHTML=`
-   <button title="Toggle visibility">${layer.visible?"◉":"○"}</button>
-   <span title="Select layer">${escapeHTML(layer.name)}</span>
-   <button title="Move layer up">↑</button>`;
-  row.children[0].onclick=()=>{
-   layer.visible=!layer.visible;
-   paintRenderLayers();paintComposite();
-  };
-  row.children[1].onclick=()=>{
-   paintState.active=i;paintRenderLayers();
-  };
-  row.children[2].onclick=()=>{
-   if(i===0)return;
-   [paintState.layers[i-1],paintState.layers[i]]=[paintState.layers[i],paintState.layers[i-1]];
-   paintState.active=i-1;
-   paintRenderLayers();paintComposite();
-  };
+  row.innerHTML=`<button title="Toggle visibility">${layer.visible?"◉":"○"}</button><span title="Select layer">${escapeHTML(layer.name)}</span><button title="Move layer up">↑</button>`;
+  row.children[0].onclick=()=>{layer.visible=!layer.visible;paintRenderLayers();paintComposite()};
+  row.children[1].onclick=()=>{paintState.active=i;paintRenderLayers()};
+  row.children[2].onclick=()=>paintSwap(i,i-1);
   el.append(row);
  });
 }
 function paintSetTool(tool){
  paintState.tool=tool;
- document.querySelectorAll(".paint-tool").forEach(b=>{
-  b.classList.toggle("active",b.dataset.tool===tool);
- });
+ document.querySelectorAll(".paint-tool").forEach(b=>b.classList.toggle("active",b.dataset.tool===tool));
 }
 function paintPoint(e){
  const rect=paintCanvas.getBoundingClientRect();
- return {
-  x:(e.clientX-rect.left)*(paintCanvas.width/rect.width),
-  y:(e.clientY-rect.top)*(paintCanvas.height/rect.height)
- };
+ return {x:(e.clientX-rect.left)*(paintCanvas.width/rect.width),y:(e.clientY-rect.top)*(paintCanvas.height/rect.height)};
 }
-function paintDrawSegment(ctx,a,b,preview=false){
- const tool=paintState.tool;
+function paintDrawSegment(ctx,a,b){
+ const tool=paintState.tool,size=paintState.size;
  ctx.save();
  ctx.globalAlpha=paintState.opacity/100;
- ctx.strokeStyle=paintState.color;
- ctx.fillStyle=paintState.color;
- ctx.lineWidth=paintState.size;
+ ctx.strokeStyle=ctx.fillStyle=paintState.color;
+ ctx.lineWidth=size;
  ctx.lineCap=tool==="pixel"?"square":"round";
  ctx.lineJoin="round";
- if(tool==="eraser"){
-  ctx.globalCompositeOperation="destination-out";
-  ctx.lineWidth=paintState.size*2;
- }
- if(tool==="marker"){
-  ctx.globalAlpha*=.28;
-  ctx.lineWidth=paintState.size*3;
- }
- if(tool==="airbrush"){
-  ctx.globalAlpha*=.18;
-  ctx.lineWidth=paintState.size*5;
- }
- if(["pencil","pen","marker","airbrush","eraser","pixel","calligraphy"].includes(tool)){
-  ctx.beginPath();
-  ctx.moveTo(a.x,a.y);
-  if(tool==="calligraphy")ctx.lineWidth=paintState.size*2;
-  ctx.lineTo(b.x,b.y);
-  ctx.stroke();
+ if(tool==="eraser"){ctx.globalCompositeOperation="destination-out";ctx.lineWidth=size*2}
+ if(tool==="marker"){ctx.globalAlpha*=.28;ctx.lineWidth=size*3}
+ if(tool==="airbrush"){ctx.globalAlpha*=.18;ctx.lineWidth=size*5}
+ if(tool==="calligraphy")ctx.lineWidth=size*2;
+ ctx.beginPath();
+ if(FREEHAND.includes(tool)){
+  ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
  }else{
-  const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);
-  const width=Math.abs(b.x-a.x),height=Math.abs(b.y-a.y);
-  ctx.beginPath();
-  if(tool==="line"){
-   ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-  }else if(tool==="rectangle"||tool==="rounded"){
+  const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),width=Math.abs(b.x-a.x),height=Math.abs(b.y-a.y);
+  if(tool==="line"){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
+  else if(tool==="rectangle"||tool==="rounded"){
    if(tool==="rounded"&&ctx.roundRect)ctx.roundRect(x,y,width,height,12);
    else ctx.rect(x,y,width,height);
   }else if(tool==="ellipse"){
@@ -995,16 +828,13 @@ function paintDrawSegment(ctx,a,b,preview=false){
    for(let i=0;i<10;i++){
     const radius=i%2===0?Math.min(width,height)/2:Math.min(width,height)/4;
     const angle=-Math.PI/2+i*Math.PI/5;
-    const px=x+width/2+Math.cos(angle)*radius;
-    const py=y+height/2+Math.sin(angle)*radius;
+    const px=x+width/2+Math.cos(angle)*radius,py=y+height/2+Math.sin(angle)*radius;
     if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
    }
    ctx.closePath();
   }else if(tool==="arrow"){
-   const angle=Math.atan2(b.y-a.y,b.x-a.x);
-   const head=14+paintState.size;
+   const angle=Math.atan2(b.y-a.y,b.x-a.x),head=14+size;
    ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-   ctx.moveTo(b.x,b.y);
    ctx.lineTo(b.x-head*Math.cos(angle-.45),b.y-head*Math.sin(angle-.45));
    ctx.moveTo(b.x,b.y);
    ctx.lineTo(b.x-head*Math.cos(angle+.45),b.y-head*Math.sin(angle+.45));
@@ -1016,91 +846,48 @@ function paintDrawSegment(ctx,a,b,preview=false){
 }
 function paintPointerDown(e){
  const layer=paintActiveLayer();
- if(!layer||!layer.visible)return;
+ if(e.button!==0||!layer||!layer.visible)return;
  paintCanvas.setPointerCapture(e.pointerId);
- paintState.drawing=true;
- paintState.start=paintPoint(e);
- paintState.last=paintState.start;
  paintSaveHistory();
- if(["pencil","pen","marker","airbrush","eraser","pixel","calligraphy"].includes(paintState.tool)){
-  const ctx=layer.canvas.getContext("2d");
-  paintDrawSegment(ctx,paintState.start,paintState.start);
+ paintState.drawing=true;
+ paintState.start=paintState.last=paintPoint(e);
+ if(FREEHAND.includes(paintState.tool)){
+  paintDrawSegment(layer.canvas.getContext("2d"),paintState.start,paintState.start);
   paintComposite();
- }else{
-  paintState.snapshot=layer.canvas.toDataURL();
- }
+ }else paintState.snapshot=paintCopy(layer.canvas);
 }
 function paintPointerMove(e){
  if(!paintState.drawing)return;
- const point=paintPoint(e),layer=paintActiveLayer();
- if(!layer)return;
- const freehand=["pencil","pen","marker","airbrush","eraser","pixel","calligraphy"].includes(paintState.tool);
- if(freehand){
-  paintDrawSegment(layer.canvas.getContext("2d"),paintState.last,point);
+ const point=paintPoint(e),ctx=paintActiveLayer().canvas.getContext("2d");
+ if(FREEHAND.includes(paintState.tool)){
+  paintDrawSegment(ctx,paintState.last,point);
   paintState.last=point;
-  paintComposite();
  }else{
-  const img=new Image();
-  img.onload=()=>{
-   const ctx=layer.canvas.getContext("2d");
-   ctx.clearRect(0,0,1000,650);
-   ctx.drawImage(img,0,0);
-   paintDrawSegment(ctx,paintState.start,point);
-   paintComposite();
-  };
-  img.src=paintState.snapshot;
+  ctx.clearRect(0,0,1000,650);
+  ctx.drawImage(paintState.snapshot,0,0);
+  paintDrawSegment(ctx,paintState.start,point);
  }
+ paintComposite();
 }
 function paintPointerUp(){
- if(!paintState.drawing)return;
  paintState.drawing=false;
  paintState.snapshot=null;
 }
-function paintAddLayer(){
- paintState.layers.push(newPaintLayer("Layer "+(paintState.layers.length+1)));
- paintState.active=paintState.layers.length-1;
- paintRenderLayers();paintComposite();
-}
-function paintRemoveLayer(){
- if(paintState.layers.length<=1){showToast("You need at least one layer");return}
- paintState.layers.splice(paintState.active,1);
- paintState.active=Math.max(0,paintState.active-1);
- paintRenderLayers();paintComposite();
-}
-async function paintSaveImage(){
+function paintSaveImage(){
  paintComposite();
  paintCanvas.toBlob(async blob=>{
   if(!blob)return;
-  const id=makeId();
-  const name="Painting "+new Date().toLocaleString().replace(/[/:]/g,"-")+".png";
-  const record={
-   id,name,folder:"Pictures",mime_type:"image/png",
-   size_bytes:blob.size,text_content:null,storage_path:null,
-   created_at:new Date().toISOString()
-  };
-  try{
-   if(currentUser){
-    const path=currentUser.id+"/"+id;
-    const {error}=await supa().storage.from("machine-files").upload(path,blob,{contentType:"image/png"});
-    if(error)throw error;
-    record.storage_path=path;
-    await saveRecord(record);
-   }else{
-    record.blob=blob;
-    await saveRecord(record);
-   }
-   showToast("Painting saved to Pictures");
-  }catch(e){console.error(e);showToast("Couldn't save painting")}
+  const name="Painting "+new Date().toLocaleString().replace(/[\/:]/g,"-")+".png";
+  try{await addBinaryFile(blob,name,"Pictures");showToast("Painting saved to Pictures")}
+  catch(e){console.error(e);showToast("Couldn't save painting")}
  },"image/png");
 }
 function renderPaintApp(w){
  const c=w.querySelector(".window-content");
- paintState={
-  tool:"pencil",color:"#1c6fa0",size:4,opacity:100,fill:false,
+ paintState={tool:"pencil",color:"#1c6fa0",size:4,opacity:100,fill:false,
   layers:[newPaintLayer("Background"),newPaintLayer("Layer 1")],
-  active:1,undo:[],redo:[],drawing:false,start:null,last:null,
-  snapshot:null,grid:false,zoom:100
- };
+  active:1,undo:[],redo:[],drawing:false,start:null,last:null,snapshot:null,zoom:100};
+ const tools=[["pencil","Pencil"],["pen","Pen"],["marker","Marker"],["airbrush","Airbrush"],["calligraphy","Calligraphy"],["pixel","Pixel"],["eraser","Eraser"],["line","Line"],["rectangle","Rectangle"],["rounded","Round rect"],["ellipse","Ellipse"],["triangle","Triangle"],["star","Star"],["arrow","Arrow"]];
  c.innerHTML=`
   <div id="paint-wrap">
    <div id="paint-toolbar">
@@ -1116,17 +903,11 @@ function renderPaintApp(w){
     <aside id="paint-tools">
      <div class="paint-panel-title">Tools</div>
      <div class="paint-tool-grid">
-      ${[
-       ["pencil","Pencil"],["pen","Pen"],["marker","Marker"],
-       ["airbrush","Airbrush"],["calligraphy","Calligraphy"],["pixel","Pixel"],
-       ["eraser","Eraser"],["line","Line"],["rectangle","Rectangle"],
-       ["rounded","Round rect"],["ellipse","Ellipse"],["triangle","Triangle"],
-       ["star","Star"],["arrow","Arrow"]
-      ].map(([tool,label])=>`<button class="paint-tool${tool==="pencil"?" active":""}" data-tool="${tool}">${label}</button>`).join("")}
+      ${tools.map(([t,l])=>`<button class="paint-tool${t==="pencil"?" active":""}" data-tool="${t}">${l}</button>`).join("")}
      </div>
      <div class="paint-panel-title">Layers</div>
      <div id="paint-layers"></div>
-     <div class="paint-layer-actions" style="margin-top:6px">
+     <div class="paint-layer-actions">
       <button class="tool-button" id="layer-add">+ Add</button>
       <button class="tool-button" id="layer-delete">− Delete</button>
       <button class="tool-button" id="layer-rename">Rename</button>
@@ -1139,48 +920,47 @@ function renderPaintApp(w){
       <span id="paint-zoom-label" class="muted">100%</span>
       <button class="tool-button" id="paint-zoom-in">+</button>
      </div>
-     <button class="tool-button" id="paint-clear" style="margin-top:8px">Clear layer</button>
+     <button class="tool-button" id="paint-clear">Clear layer</button>
     </aside>
-    <div id="paint-canvas-wrap">
-     <canvas id="paint-canvas" width="1000" height="650"></canvas>
-    </div>
+    <div id="paint-canvas-wrap"><canvas id="paint-canvas" width="1000" height="650"></canvas></div>
    </div>
   </div>`;
- paintCanvas=c.querySelector("#paint-canvas");
+ const q=s=>c.querySelector(s);
+ paintCanvas=q("#paint-canvas");
  paintCtx=paintCanvas.getContext("2d");
  paintRenderLayers();paintComposite();
  c.querySelectorAll(".paint-tool").forEach(b=>b.onclick=()=>paintSetTool(b.dataset.tool));
- c.querySelector("#paint-size").oninput=e=>{
-  paintState.size=Number(e.target.value);
-  c.querySelector("#paint-size-value").textContent=e.target.value;
- };
- c.querySelector("#paint-color").oninput=e=>paintState.color=e.target.value;
- c.querySelector("#paint-opacity").oninput=e=>paintState.opacity=Number(e.target.value);
- c.querySelector("#paint-fill").onchange=e=>paintState.fill=e.target.checked;
+ q("#paint-size").oninput=e=>{paintState.size=Number(e.target.value);q("#paint-size-value").textContent=e.target.value};
+ q("#paint-color").oninput=e=>paintState.color=e.target.value;
+ q("#paint-opacity").oninput=e=>paintState.opacity=Number(e.target.value);
+ q("#paint-fill").onchange=e=>paintState.fill=e.target.checked;
  paintCanvas.addEventListener("pointerdown",paintPointerDown);
  paintCanvas.addEventListener("pointermove",paintPointerMove);
  paintCanvas.addEventListener("pointerup",paintPointerUp);
  paintCanvas.addEventListener("pointercancel",paintPointerUp);
- c.querySelector("#paint-undo").onclick=paintUndo;
- c.querySelector("#paint-redo").onclick=paintRedo;
- c.querySelector("#paint-save").onclick=paintSaveImage;
- c.querySelector("#layer-add").onclick=paintAddLayer;
- c.querySelector("#layer-delete").onclick=paintRemoveLayer;
- c.querySelector("#layer-rename").onclick=()=>{
-  const layer=paintActiveLayer();if(!layer)return;
-  const name=prompt("Layer name:",layer.name);
+ q("#paint-undo").onclick=paintUndo;
+ q("#paint-redo").onclick=paintRedo;
+ q("#paint-save").onclick=paintSaveImage;
+ q("#layer-add").onclick=()=>{
+  paintSaveHistory();
+  paintState.layers.push(newPaintLayer("Layer "+(paintState.layers.length+1)));
+  paintState.active=paintState.layers.length-1;
+  paintRenderLayers();paintComposite();
+ };
+ q("#layer-delete").onclick=()=>{
+  if(paintState.layers.length<=1){showToast("You need at least one layer");return}
+  paintSaveHistory();
+  paintState.layers.splice(paintState.active,1);
+  paintState.active=Math.max(0,paintState.active-1);
+  paintRenderLayers();paintComposite();
+ };
+ q("#layer-rename").onclick=()=>{
+  const layer=paintActiveLayer(),name=prompt("Layer name:",layer.name);
   if(name?.trim()){layer.name=name.trim();paintRenderLayers()}
  };
- c.querySelector("#layer-down").onclick=()=>{
-  const i=paintState.active;
-  if(i>=paintState.layers.length-1)return;
-  [paintState.layers[i],paintState.layers[i+1]]=[paintState.layers[i+1],paintState.layers[i]];
-  paintState.active=i+1;paintRenderLayers();paintComposite();
- };
- c.querySelector("#paint-grid").onchange=e=>{
-  c.querySelector("#paint-canvas-wrap").classList.toggle("show-grid",e.target.checked);
- };
- c.querySelector("#paint-clear").onclick=()=>{
+ q("#layer-down").onclick=()=>paintSwap(paintState.active,paintState.active+1);
+ q("#paint-grid").onchange=e=>q("#paint-canvas-wrap").classList.toggle("show-grid",e.target.checked);
+ q("#paint-clear").onclick=()=>{
   if(!confirm("Clear the active layer?"))return;
   paintSaveHistory();
   paintActiveLayer().canvas.getContext("2d").clearRect(0,0,1000,650);
@@ -1188,59 +968,45 @@ function renderPaintApp(w){
  };
  function setZoom(n){
   paintState.zoom=Math.max(25,Math.min(200,n));
-  paintCanvas.style.width=(1000*paintState.zoom/100)+"px";
-  paintCanvas.style.height=(650*paintState.zoom/100)+"px";
-  c.querySelector("#paint-zoom-label").textContent=paintState.zoom+"%";
+  paintCanvas.style.width=10*paintState.zoom+"px";
+  paintCanvas.style.height=6.5*paintState.zoom+"px";
+  q("#paint-zoom-label").textContent=paintState.zoom+"%";
  }
- c.querySelector("#paint-zoom-in").onclick=()=>setZoom(paintState.zoom+25);
- c.querySelector("#paint-zoom-out").onclick=()=>setZoom(paintState.zoom-25);
+ q("#paint-zoom-in").onclick=()=>setZoom(paintState.zoom+25);
+ q("#paint-zoom-out").onclick=()=>setZoom(paintState.zoom-25);
 }
 
 /* BubbleChat */
-
-function cleanForFilter(value){
- return String(value||"").toLowerCase()
-  .normalize("NFKD")
-  .replace(/[\u0300-\u036f]/g,"")
-  .replace(/[0@]/g,"o").replace(/[1!|]/g,"i")
-  .replace(/[3]/g,"e").replace(/[4]/g,"a")
-  .replace(/[5$]/g,"s").replace(/[7]/g,"t")
-  .replace(/[^a-z]/g,"")
-  .replace(/(.)\1{2,}/g,"$1$1");
-}
 const blockedWords=["fuck","shit","bitch","asshole","bastard","dickhead","motherfucker","cunt","slut","whore"];
 function messageIsBlocked(value){
- const cleaned=cleanForFilter(value);
- return blockedWords.some(word=>cleaned.includes(word));
+ const words=String(value||"").toLowerCase()
+  .normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[0@]/g,"o").replace(/[1!|]/g,"i").replace(/3/g,"e")
+  .replace(/4/g,"a").replace(/[5$]/g,"s").replace(/7/g,"t")
+  .replace(/(.)\1{2,}/g,"$1$1")
+  .split(/[^a-z]+/);
+ return words.some(w=>blockedWords.some(b=>w.includes(b)));
 }
+const pairFilter=other=>`and(sender_id.eq.${currentUser.id},receiver_id.eq.${other}),and(sender_id.eq.${other},receiver_id.eq.${currentUser.id})`;
 async function loadBubbleFriends(){
  if(!currentUser)return;
- const {data,error}=await supa().from("bubblechat_friend_requests")
-  .select("*")
-  .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`)
-  .eq("status","accepted");
+ const {data,error}=await supa().from("bubblechat_friend_requests").select("*")
+  .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).eq("status","accepted");
  if(error)throw error;
  const ids=[...new Set((data||[]).map(r=>r.sender_id===currentUser.id?r.receiver_id:r.sender_id))];
- friends=[];
  chatProfiles={};
  if(ids.length){
-  const {data:profiles,error:pError}=await supa().from("profiles")
-   .select("id,display_name")
-   .in("id",ids);
+  const {data:profiles,error:pError}=await supa().from("profiles").select("id,display_name").in("id",ids);
   if(pError)throw pError;
   (profiles||[]).forEach(p=>chatProfiles[p.id]=p);
-  friends=ids.map(id=>chatProfiles[id]||{id,display_name:"Unknown user"});
  }
+ friends=ids.map(id=>chatProfiles[id]||{id,display_name:"Unknown user"});
  renderBubbleFriends();
 }
 function renderBubbleFriends(){
  const el=$("bubble-friends");
  if(!el)return;
- el.innerHTML="";
- if(!friends.length){
-  el.innerHTML='<div class="muted" style="padding:8px">No friends yet. Search for someone above.</div>';
-  return;
- }
+ el.innerHTML=friends.length?"":'<div class="muted" style="padding:8px">No friends yet. Search for someone above.</div>';
  friends.forEach(friend=>{
   const b=document.createElement("div");
   b.className="chat-row"+(activeChat===friend.id?" active":"");
@@ -1250,117 +1016,112 @@ function renderBubbleFriends(){
  });
 }
 async function selectBubbleFriend(id){
- activeChat=id;
+ activeChat=id;renderedChat="";
  renderBubbleFriends();
- const profile=chatProfiles[id]||{display_name:"User"};
- $("bubble-chat-name").textContent=profile.display_name;
+ $("bubble-chat-name").textContent=chatProfiles[id]?.display_name||"User";
  $("bubble-chat-status").textContent="Friend";
+ $("bubble-messages").innerHTML='<div class="muted">Loading...</div>';
  await loadBubbleMessages();
 }
 async function loadBubbleMessages(){
- const el=$("bubble-messages");
- if(!el||!currentUser||!activeChat)return;
- const {data,error}=await supa().from("bubblechat_messages")
-  .select("*")
-  .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChat}),and(sender_id.eq.${activeChat},receiver_id.eq.${currentUser.id})`)
-  .order("created_at",{ascending:true})
-  .limit(150);
+ const chat=activeChat;
+ if(!currentUser||!chat)return;
+ const {data,error}=await supa().from("bubblechat_messages").select("*")
+  .or(pairFilter(chat)).order("created_at",{ascending:false}).limit(150);
  if(error){console.error(error);return}
- el.innerHTML="";
- if(!data?.length){
-  el.innerHTML='<div class="chat-empty"><div class="empty-orb">B</div><strong>No messages yet</strong><p>Say hello to start chatting.</p></div>';
-  return;
- }
- data.forEach(m=>{
+ const el=$("bubble-messages");
+ if(!el||chat!==activeChat)return;
+ const messages=(data||[]).reverse();
+ const signature=chat+"|"+messages.map(m=>m.id||m.created_at).join();
+ if(signature===renderedChat)return;
+ const stick=!renderedChat||el.scrollHeight-el.scrollTop-el.clientHeight<60;
+ renderedChat=signature;
+ el.innerHTML=messages.length?"":'<div class="chat-empty"><div class="empty-orb">B</div><strong>No messages yet</strong><p>Say hello to start chatting.</p></div>';
+ messages.forEach(m=>{
   const b=document.createElement("div");
   b.className="chat-bubble"+(m.sender_id===currentUser.id?" mine":"");
   b.innerHTML=`${escapeHTML(m.body)}<small>${new Date(m.created_at).toLocaleString()}</small>`;
   el.append(b);
  });
- el.scrollTop=el.scrollHeight;
+ if(stick)el.scrollTop=el.scrollHeight;
 }
 async function searchFriend(){
  if(!currentUser){showToast("Sign in to use BubbleChat");return}
- const input=$("friend-search");
- const name=input.value.trim();
+ const name=$("friend-search").value.trim();
  if(!name){showToast("Enter a display name");return}
- const {data,error}=await supa().from("profiles")
-  .select("id,display_name")
-  .ilike("display_name",name)
-  .limit(5);
+ const {data,error}=await supa().from("profiles").select("id,display_name").ilike("display_name",name).limit(5);
  if(error){showToast("Search failed");return}
- const target=(data||[]).find(p=>p.id!==currentUser.id);
  const result=$("friend-search-result");
+ if(!result)return;
+ const target=(data||[]).find(p=>p.id!==currentUser.id);
  if(!target){result.textContent="No matching user found.";return}
- const {data:existing}=await supa().from("bubblechat_friend_requests")
-  .select("*")
-  .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${target.id}),and(sender_id.eq.${target.id},receiver_id.eq.${currentUser.id})`)
-  .limit(1);
- if(existing?.length){
-  result.textContent="A request or friendship already exists.";
-  return;
- }
+ const {data:existing,error:existingError}=await supa().from("bubblechat_friend_requests").select("*").or(pairFilter(target.id)).limit(1);
+ if(existingError){showToast("Search failed");return}
+ if(existing?.length){result.textContent="A request or friendship already exists.";return}
  result.innerHTML=`<span>${escapeHTML(target.display_name)}</span> `;
  const btn=document.createElement("button");
  btn.className="tool-button";
  btn.textContent="Send request";
  btn.onclick=async()=>{
-  const {error:sendError}=await supa().from("bubblechat_friend_requests").insert({
-   sender_id:currentUser.id,receiver_id:target.id,status:"pending"
-  });
-  if(sendError){showToast("Couldn't send request");return}
+  btn.disabled=true;
+  const {error:e}=await supa().from("bubblechat_friend_requests").insert({sender_id:currentUser.id,receiver_id:target.id,status:"pending"});
+  if(e){btn.disabled=false;showToast("Couldn't send request");return}
   result.textContent="Friend request sent!";
  };
  result.append(btn);
 }
+let loadingRequests=false;
 async function loadBubbleRequests(){
- const el=$("bubble-requests");
- if(!el||!currentUser)return;
- const {data,error}=await supa().from("bubblechat_friend_requests")
-  .select("*").eq("receiver_id",currentUser.id).eq("status","pending");
- if(error){console.error(error);return}
- el.innerHTML="";
- for(const request of data||[]){
-  const {data:profile}=await supa().from("profiles")
-   .select("display_name").eq("id",request.sender_id).maybeSingle();
-  const row=document.createElement("div");
-  row.className="chat-row";
-  row.innerHTML=`<span>${escapeHTML(profile?.display_name||"User")}</span>`;
-  const accept=document.createElement("button");
-  accept.className="tool-button";accept.textContent="Accept";
-  accept.onclick=async()=>{
-   const {error:e}=await supa().from("bubblechat_friend_requests")
-    .update({status:"accepted"}).eq("id",request.id);
-   if(e){showToast("Couldn't accept request");return}
-   await loadBubbleFriends();await loadBubbleRequests();
-  };
-  const reject=document.createElement("button");
-  reject.className="tool-button";reject.textContent="Decline";
-  reject.onclick=async()=>{
-   const {error:e}=await supa().from("bubblechat_friend_requests")
-    .update({status:"rejected"}).eq("id",request.id);
-   if(e){showToast("Couldn't decline request");return}
-   await loadBubbleRequests();
-  };
-  row.append(accept,reject);el.append(row);
- }
- if(!data?.length)el.innerHTML='<div class="muted">No pending requests.</div>';
+ if(!currentUser||loadingRequests)return;
+ loadingRequests=true;
+ try{
+  const {data,error}=await supa().from("bubblechat_friend_requests").select("*").eq("receiver_id",currentUser.id).eq("status","pending");
+  if(error){console.error(error);return}
+  const rows=[];
+  for(const request of data||[]){
+   const {data:profile}=await supa().from("profiles").select("display_name").eq("id",request.sender_id).maybeSingle();
+   const row=document.createElement("div");
+   row.className="chat-row";
+   row.innerHTML=`<span>${escapeHTML(profile?.display_name||"User")}</span>`;
+   [["Accept","accepted"],["Decline","rejected"]].forEach(([label,status])=>{
+    const b=document.createElement("button");
+    b.className="tool-button";b.textContent=label;
+    b.onclick=async()=>{
+     const {error:e}=await supa().from("bubblechat_friend_requests").update({status}).eq("id",request.id);
+     if(e){showToast("Couldn't update request");return}
+     row.remove();
+     await loadBubbleFriends();
+     await loadBubbleRequests();
+    };
+    row.append(b);
+   });
+   rows.push(row);
+  }
+  const el=$("bubble-requests");
+  if(!el)return;
+  el.innerHTML=rows.length?"":'<div class="muted">No pending requests.</div>';
+  el.append(...rows);
+ }finally{loadingRequests=false}
 }
+let sendingMessage=false;
 async function sendBubbleMessage(){
- if(!currentUser||!activeChat)return;
+ if(!currentUser||!activeChat||sendingMessage)return;
  const input=$("bubble-message");
  const body=input.value.trim();
  if(!body)return;
  if(body.length>1500){showToast("Messages must be 1,500 characters or less");return}
  if(messageIsBlocked(body)){showToast("That message contains blocked language");return}
- const {error}=await supa().from("bubblechat_messages").insert({
-  sender_id:currentUser.id,receiver_id:activeChat,body
- });
- if(error){showToast("Message could not be sent");console.error(error);return}
- input.value="";
- await loadBubbleMessages();
+ sendingMessage=true;
+ try{
+  const {error}=await supa().from("bubblechat_messages").insert({sender_id:currentUser.id,receiver_id:activeChat,body});
+  if(error){showToast("Message could not be sent");console.error(error);return}
+  input.value="";
+  renderedChat="";
+  await loadBubbleMessages();
+ }finally{sendingMessage=false}
 }
 function renderBubbleApp(w){
+ activeChat=null;renderedChat="";
  const c=w.querySelector(".window-content");
  c.innerHTML=`
   <div id="chat-shell">
@@ -1409,15 +1170,14 @@ function renderBubbleApp(w){
  }
  loadBubbleFriends().catch(console.error);
  loadBubbleRequests().catch(console.error);
- if(chatPoll)clearInterval(chatPoll);
+ clearInterval(chatPoll);
  chatPoll=setInterval(()=>{
-  loadBubbleMessages();
-  loadBubbleRequests();
+  loadBubbleMessages().catch(console.error);
+  loadBubbleRequests().catch(console.error);
  },6000);
 }
 
 /* Control Panel */
-
 function renderControlPanel(w){
  const c=w.querySelector(".window-content");
  c.innerHTML=`
@@ -1436,10 +1196,8 @@ function renderControlPanel(w){
       <option value="ocean">Ocean</option>
      </select>
     </label>
-    <div style="display:flex;gap:7px;flex-wrap:wrap">
-     <button class="tool-button" id="wallpaper-upload">Choose picture...</button>
-     <button class="tool-button" id="wallpaper-default">Use Bliss wallpaper</button>
-    </div>
+    <button class="tool-button" id="wallpaper-upload">Choose picture...</button>
+    <button class="tool-button" id="wallpaper-default">Use Bliss wallpaper</button>
     <p class="settings-note">Custom wallpapers are stored in this browser. The Bliss background is loaded from Wikimedia Commons.</p>
    </section>
    <section class="settings-card">
@@ -1454,63 +1212,45 @@ function renderControlPanel(w){
     <p class="settings-note">Your settings are saved locally in this browser.</p>
     <button class="tool-button" id="reset-settings">Restore defaults</button>
    </section>
-   <div class="settings-footer">
-    <button class="tool-button" id="settings-save">Apply settings</button>
-   </div>
+   <div class="settings-footer"><button class="tool-button" id="settings-save">Apply settings</button></div>
   </div>`;
- const preview=c.querySelector("#wallpaper-preview");
- const choice=c.querySelector("#wallpaper-choice");
- const accent=c.querySelector("#accent-choice");
- const icons=c.querySelector("#icons-choice");
- const brightness=c.querySelector("#brightness-choice");
- const sounds=c.querySelector("#sounds-choice");
+ const q=s=>c.querySelector(s);
+ const choice=q("#wallpaper-choice");
+ let custom=machineSettings.customWallpaper||null;
  choice.value=machineSettings.wallpaper;
- accent.value=machineSettings.accent;
- icons.checked=machineSettings.icons;
- brightness.value=machineSettings.brightness;
- sounds.checked=machineSettings.sounds;
+ q("#accent-choice").value=machineSettings.accent;
+ q("#icons-choice").checked=machineSettings.icons;
+ q("#brightness-choice").value=machineSettings.brightness;
+ q("#sounds-choice").checked=machineSettings.sounds;
  function previewWallpaper(){
-  preview.style.background=machineSettings.customWallpaper?
-   `url("${machineSettings.customWallpaper}") center / cover no-repeat`:
-   (wallpapers[choice.value]||wallpapers.bliss);
+  q("#wallpaper-preview").style.background=custom?`url("${custom}") center / cover no-repeat`:(wallpapers[choice.value]||wallpapers.bliss);
  }
  previewWallpaper();
- choice.onchange=()=>{
-  machineSettings.wallpaper=choice.value;
-  machineSettings.customWallpaper=null;
-  previewWallpaper();
- };
- c.querySelector("#wallpaper-upload").onclick=()=>{
+ choice.onchange=()=>{custom=null;previewWallpaper()};
+ q("#wallpaper-upload").onclick=()=>{
   const input=document.createElement("input");
   input.type="file";input.accept="image/png,image/jpeg,image/webp";
   input.onchange=()=>{
    const file=input.files?.[0];
    if(!file)return;
-   if(file.size>4*1024*1024){showToast("Please choose an image under 4 MB");return}
+   if(file.size>3*1024*1024){showToast("Please choose an image under 3 MB");return}
    const reader=new FileReader();
-   reader.onload=()=>{
-    machineSettings.customWallpaper=reader.result;
-    previewWallpaper();
-   };
+   reader.onload=()=>{custom=reader.result;previewWallpaper()};
    reader.readAsDataURL(file);
   };
   input.click();
  };
- c.querySelector("#wallpaper-default").onclick=()=>{
-  machineSettings.wallpaper="bliss";
-  machineSettings.customWallpaper=null;
-  choice.value="bliss";previewWallpaper();
+ q("#wallpaper-default").onclick=()=>{custom=null;choice.value="bliss";previewWallpaper()};
+ q("#settings-save").onclick=()=>{
+  machineSettings={
+   accent:q("#accent-choice").value,icons:q("#icons-choice").checked,
+   brightness:Number(q("#brightness-choice").value),sounds:q("#sounds-choice").checked,
+   wallpaper:choice.value,customWallpaper:custom
+  };
+  applyMachineSettings();
+  showToast(saveMachineSettings()?"Settings applied":"Applied, but the picture is too large to save");
  };
- c.querySelector("#settings-save").onclick=()=>{
-  machineSettings.accent=accent.value;
-  machineSettings.icons=icons.checked;
-  machineSettings.brightness=Number(brightness.value);
-  machineSettings.sounds=sounds.checked;
-  machineSettings.wallpaper=choice.value;
-  saveMachineSettings();applyMachineSettings();
-  showToast("Settings applied");
- };
- c.querySelector("#reset-settings").onclick=()=>{
+ q("#reset-settings").onclick=()=>{
   machineSettings={...defaultSettings};
   saveMachineSettings();applyMachineSettings();
   renderControlPanel(w);
@@ -1519,56 +1259,52 @@ function renderControlPanel(w){
 }
 
 /* Calculator */
-
 let calcValue="0",calcPrevious=null,calcOperator=null,calcNewNumber=true;
+function calcReset(){calcValue="0";calcPrevious=null;calcOperator=null;calcNewNumber=true}
+function calcEvaluate(){
+ const a=calcPrevious,b=Number(calcValue);
+ const result=calcOperator==="+"?a+b:calcOperator==="−"?a-b:calcOperator==="×"?a*b:b===0?NaN:a/b;
+ calcValue=Number.isFinite(result)?String(Number(result.toPrecision(12))):"Error";
+ calcPrevious=null;calcOperator=null;calcNewNumber=true;
+}
 function calculatorInput(value){
- if(value==="C"){calcValue="0";calcPrevious=null;calcOperator=null;calcNewNumber=true}
- else if(value==="⌫"){calcValue=calcValue.length>1?calcValue.slice(0,-1):"0"}
- else if(value==="."){
-  if(calcNewNumber){calcValue="0.";calcNewNumber=false}
-  else if(!calcValue.includes("."))calcValue+=".";
- }else if(["+","−","×","÷"].includes(value)){
-  calcPrevious=Number(calcValue);calcOperator=value;calcNewNumber=true;
- }else if(value==="="){
-  if(calcOperator!==null&&calcPrevious!==null){
-   const a=calcPrevious,b=Number(calcValue);
-   let result=b;
-   if(calcOperator==="+")result=a+b;
-   if(calcOperator==="−")result=a-b;
-   if(calcOperator==="×")result=a*b;
-   if(calcOperator==="÷")result=b===0?NaN:a/b;
-   calcValue=Number.isFinite(result)?String(Number(result.toPrecision(12))):"Error";
-   calcPrevious=null;calcOperator=null;calcNewNumber=true;
+ if(value==="C")calcReset();
+ else{
+  if(calcValue==="Error")calcReset();
+  if(value==="⌫"){
+   if(!calcNewNumber){calcValue=calcValue.slice(0,-1);if(!calcValue||calcValue==="-")calcValue="0"}
+  }else if(value==="+/-"){
+   if(calcValue!=="0")calcValue=calcValue.startsWith("-")?calcValue.slice(1):"-"+calcValue;
+  }else if(value==="."){
+   if(calcNewNumber){calcValue="0.";calcNewNumber=false}
+   else if(!calcValue.includes("."))calcValue+=".";
+  }else if(["+","−","×","÷"].includes(value)){
+   if(calcOperator&&!calcNewNumber)calcEvaluate();
+   if(calcValue!=="Error"){calcPrevious=Number(calcValue);calcOperator=value;calcNewNumber=true}
+  }else if(value==="="){
+   if(calcOperator)calcEvaluate();
+  }else if(/^\d$/.test(value)){
+   if(calcNewNumber||calcValue==="0"){calcValue=value;calcNewNumber=false}
+   else if(calcValue.length<16)calcValue+=value;
   }
- }else if(/^\d$/.test(value)){
-  if(calcNewNumber||calcValue==="0"||calcValue==="Error"){calcValue=value;calcNewNumber=false}
-  else if(calcValue.length<16)calcValue+=value;
  }
- const display=$("calc-display");
- if(display)display.value=calcValue;
- const expression=$("calc-expression");
- if(expression)expression.textContent=calcPrevious!==null?calcPrevious+" "+calcOperator:"";
+ if($("calc-display"))$("calc-display").value=calcValue;
+ if($("calc-expression"))$("calc-expression").textContent=calcPrevious!==null?calcPrevious+" "+calcOperator:"";
 }
 function renderCalculator(w){
- const c=w.querySelector(".window-content");
- c.innerHTML=`
+ const keys=["C","⌫","÷","×","7","8","9","−","4","5","6","+","1","2","3","=","0",".","+/-"];
+ w.querySelector(".window-content").innerHTML=`
   <div id="calc-wrap">
    <div><div id="calc-expression"></div><input id="calc-display" value="0" readonly></div>
    <div id="calc-keys">
-    ${["C","⌫","÷","×","7","8","9","−","4","5","6","+","1","2","3","=","0",".","+/-"].map(k=>`<button class="calc-key${["÷","×","−","+"].includes(k)?" operator":""}${k==="="?" equals":""}" data-key="${k}">${k}</button>`).join("")}
+    ${keys.map(k=>`<button class="calc-key${["÷","×","−","+"].includes(k)?" operator":""}${k==="="?" equals":""}${k==="0"?" wide":""}" data-key="${k}">${k}</button>`).join("")}
    </div>
   </div>`;
- c.querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>{
-  if(b.dataset.key==="+/-"){
-   if(calcValue!=="0"&&calcValue!=="Error")calcValue=String(-Number(calcValue));
-   $("calc-display").value=calcValue;
-  }else calculatorInput(b.dataset.key);
- });
- calcValue="0";calcPrevious=null;calcOperator=null;calcNewNumber=true;
+ w.querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>calculatorInput(b.dataset.key));
+ calcReset();
 }
 
 /* Task Manager */
-
 function renderTaskManager(w){
  const c=w.querySelector(".window-content");
  c.innerHTML=`
@@ -1587,9 +1323,9 @@ function renderTaskManager(w){
     <button class="tool-button" id="tm-end">End task</button>
    </div>
   </div>`;
+ selectedProcess=null;
  function refresh(){
   const body=c.querySelector("#tm-processes");
-  if(!body)return;
   const windows=[...document.querySelectorAll(".window")].filter(x=>x!==w);
   c.querySelector("#tm-app-count").textContent=windows.length;
   c.querySelector("#tm-file-count").textContent=fileRecords.length;
@@ -1598,7 +1334,7 @@ function renderTaskManager(w){
   windows.forEach(el=>{
    const tr=document.createElement("tr");
    tr.className=selectedProcess===el.dataset.app?"selected":"";
-   tr.innerHTML=`<td>${escapeHTML(apps[el.dataset.app]?.title||el.dataset.app)}</td><td>${el.classList.contains("minimized")?"Minimized":"Running"}</td>`;
+   tr.innerHTML=`<td>${escapeHTML(apps[el.dataset.app].title)}</td><td>${el.classList.contains("minimized")?"Minimized":"Running"}</td>`;
    tr.onclick=()=>{selectedProcess=el.dataset.app;refresh()};
    body.append(tr);
   });
@@ -1610,12 +1346,11 @@ function renderTaskManager(w){
   selectedProcess=null;refresh();
  };
  refresh();
- if(taskManagerTimer)clearInterval(taskManagerTimer);
+ clearInterval(taskManagerTimer);
  taskManagerTimer=setInterval(refresh,2000);
 }
 
 /* Startup */
-
 async function initializeMachine(){
  loadMachineSettings();
  try{
@@ -1624,24 +1359,32 @@ async function initializeMachine(){
  }catch(e){
   console.error("Machine storage:",e);
   currentUser=null;
-  try{fileRecords=await localAll()}catch(err){fileRecords=[]}
+  try{fileRecords=await localAll()}catch(x){fileRecords=[]}
  }
- if(currentUser)showToast("Welcome back!");
- else showToast("Welcome to SunnySide PC");
+ showToast(currentUser?"Welcome back!":"Welcome to SunnySide PC");
 }
 initializeMachine();
 
 if(supa()){
- supa().auth.onAuthStateChange(async()=>{
-  currentUser=await getAccount();
-  try{await loadFiles()}catch(e){console.error(e)}
+ supa().auth.onAuthStateChange((event,session)=>{
+  setTimeout(async()=>{
+   const user=session?.user||null;
+   if(user?.id===currentUser?.id)return;
+   currentUser=user;
+   selectedNote=null;activeChat=null;
+   ["notes","bubble","viewer"].forEach(id=>{
+    const w=document.querySelector(`.window[data-app="${id}"]`);
+    if(w)closeWindow(w);
+   });
+   try{await loadFiles()}catch(e){console.error(e)}
+  },0);
  });
 }
 
 window.addEventListener("beforeunload",()=>{
  if(viewerURL)URL.revokeObjectURL(viewerURL);
- if(chatPoll)clearInterval(chatPoll);
- if(taskManagerTimer)clearInterval(taskManagerTimer);
+ clearInterval(chatPoll);
+ clearInterval(taskManagerTimer);
 });
 </script>
 </body>
