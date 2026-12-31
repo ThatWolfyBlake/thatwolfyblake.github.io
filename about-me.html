@@ -265,6 +265,10 @@ button:disabled { opacity:.6; cursor:wait; }
 .info-value { font-size:14px; font-weight:600; }
 .online { color:#61E69A; }
 
+.offline {
+    color: var(--muted);
+}
+    
 .connection {
     display:inline-flex;
     align-items:center;
@@ -452,8 +456,7 @@ button:disabled { opacity:.6; cursor:wait; }
 
                 <div class="info-item">
                     <div class="info-label">Status</div>
-                    <div class="info-value online">● Online</div>
-                </div>
+                    <div class="info-value offline" id="onlineStatus">● Offline</div>
             </div>
         </section>
 
