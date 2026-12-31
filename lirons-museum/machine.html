@@ -1,162 +1,68 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#5bb9e9">
 <title>SunnySide PC</title>
 
-<!-- Fluent UI System Icons (MIT licensed, transparent SVG artwork) -->
 <script>
-const ICON_BASE = "https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/";
-function icon(name, size=24) {
-  return `<img class="fluent-icon" src="${ICON_BASE}${name}_${size}_regular.svg" width="${size}" height="${size}" alt="" draggable="false">`;
+const ICON="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/";
+function ico(name,size=24){
+ return `<img src="${ICON}${name}_${size}_regular.svg" width="${size}" height="${size}" alt="" draggable="false">`;
 }
 </script>
 
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#173b52}
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-:root{
- --glass:rgba(230,248,255,.72);
- --glass-strong:rgba(240,251,255,.91);
- --blue:#48a9dc;
- --blue-dark:#176eaa;
- --line:rgba(255,255,255,.85);
- --shadow:0 12px 35px rgba(12,66,100,.28);
-}
-body{
- background:#6fc5e8;
- background-image:
-  radial-gradient(ellipse at 18% 14%,rgba(255,255,255,.95),transparent 22%),
-  radial-gradient(ellipse at 78% 30%,rgba(255,255,255,.7),transparent 19%),
-  radial-gradient(ellipse at 52% 100%,rgba(18,145,188,.8),transparent 42%),
-  linear-gradient(145deg,#b9efff 0%,#63c6ed 42%,#3a9fd4 75%,#b5e9f7 100%);
-}
-#desktop{
- position:absolute;inset:0 0 48px 0;
- overflow:hidden;
- background:
-  radial-gradient(ellipse at 70% 75%,rgba(255,255,255,.25),transparent 35%),
-  radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.28),transparent 30%);
-}
-#desktop:after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.10) 50%,transparent 65%);
-}
-.desktop-icons{
- position:absolute;z-index:2;top:15px;left:13px;
- display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,88px);
- grid-auto-columns:90px;gap:5px;
-}
-.desktop-icon{
- width:82px;height:82px;border:1px solid transparent;border-radius:5px;
- background:transparent;color:white;text-shadow:0 1px 4px #14516e;
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
- font-size:12px;text-align:center;padding:5px;
-}
-.desktop-icon:hover,.desktop-icon:focus{
- background:rgba(205,244,255,.28);
- border-color:rgba(255,255,255,.7);
- outline:none;
-}
-.desktop-icon img{width:38px;height:38px;filter:drop-shadow(0 2px 2px rgba(0,50,80,.25))}
+body{background:radial-gradient(ellipse at 18% 14%,#fff,transparent 22%),radial-gradient(ellipse at 78% 30%,#ffffffb3,transparent 19%),linear-gradient(145deg,#b9efff,#63c6ed 42%,#3a9fd4 75%,#b5e9f7)}
+#desktop{position:absolute;inset:0 0 48px;overflow:hidden}
+#desktop:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 35%,#ffffff19 50%,transparent 65%)}
+.desktop-icons{position:absolute;z-index:2;top:15px;left:13px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,88px);grid-auto-columns:90px;gap:5px}
+.desktop-icon{width:82px;height:82px;border:1px solid transparent;border-radius:5px;background:transparent;color:white;text-shadow:0 1px 4px #14516e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;text-align:center;padding:5px}
+.desktop-icon:hover{background:#cdf4ff47;border-color:#ffffffb3}
+.desktop-icon img{width:38px;height:38px;filter:drop-shadow(0 2px 2px #00325040)}
 .desktop-icon span{max-width:78px;overflow-wrap:anywhere}
-.fluent-icon{object-fit:contain;display:inline-block;vertical-align:middle;flex-shrink:0}
-#taskbar{
- position:absolute;z-index:1000;bottom:0;left:0;right:0;height:48px;
- display:flex;align-items:center;gap:8px;padding:4px 9px;
- background:linear-gradient(180deg,rgba(225,249,255,.76),rgba(73,161,207,.82) 48%,rgba(26,105,161,.88));
- border-top:1px solid rgba(255,255,255,.9);
- box-shadow:0 -3px 15px rgba(12,69,110,.2);
- backdrop-filter:blur(18px);
-}
-#start-button{
- width:42px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.95);
- background:radial-gradient(circle at 35% 25%,#e9fff9,#77e8a7 40%,#078a56 75%,#075a47);
- box-shadow:0 0 8px rgba(255,255,255,.95),inset 0 1px 4px white,0 2px 5px #17536c;
- color:white;font-weight:bold;font-size:13px;text-shadow:0 1px 3px #064b37;
-}
+#taskbar{position:absolute;z-index:1000;bottom:0;left:0;right:0;height:48px;display:flex;align-items:center;gap:8px;padding:4px 9px;background:linear-gradient(#e1f9ffc2,#49a1cfd1 48%,#1a69a1e0);border-top:1px solid white;box-shadow:0 -3px 15px #0c456e33;backdrop-filter:blur(18px)}
+#start-button{width:42px;height:40px;border-radius:50%;border:1px solid white;background:radial-gradient(circle at 35% 25%,#e9fff9,#77e8a7 40%,#078a56 75%,#075a47);box-shadow:0 0 8px white,inset 0 1px 4px white,0 2px 5px #17536c;color:white;font-weight:bold}
 #task-buttons{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
-.task-app{
- height:37px;min-width:43px;max-width:180px;padding:0 10px;
- display:flex;align-items:center;gap:8px;
- border:1px solid rgba(255,255,255,.55);border-radius:5px;
- background:linear-gradient(rgba(255,255,255,.42),rgba(44,138,190,.24));
- color:#073d5b;text-shadow:0 1px white;overflow:hidden;
-}
-.task-app.active{background:linear-gradient(rgba(255,255,255,.85),rgba(102,192,231,.55));box-shadow:inset 0 0 7px white}
+.task-app{height:37px;min-width:43px;max-width:180px;padding:0 10px;display:flex;align-items:center;gap:8px;border:1px solid #ffffff8c;border-radius:5px;background:linear-gradient(#ffffff70,#2c8abe3d);color:#073d5b;overflow:hidden}
+.task-app.active{background:linear-gradient(#ffffffd9,#66c0e78c);box-shadow:inset 0 0 7px white}
 .task-app span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
-#tray{
- height:37px;padding:0 11px;display:flex;align-items:center;gap:12px;
- border:1px solid rgba(255,255,255,.5);border-radius:5px;
- background:rgba(224,247,255,.25);font-size:11px;color:#063e5b;
-}
+#tray{height:37px;padding:0 11px;display:flex;align-items:center;gap:12px;border:1px solid #ffffff80;border-radius:5px;background:#e0f7ff40;font-size:11px;color:#063e5b}
 #clock{text-align:center;min-width:65px;line-height:1.3}
-#start-menu{
- display:none;position:absolute;z-index:1100;bottom:52px;left:8px;
- width:365px;height:420px;border:1px solid rgba(255,255,255,.95);
- border-radius:9px;background:linear-gradient(135deg,rgba(245,253,255,.97),rgba(183,226,247,.94));
- box-shadow:0 12px 35px rgba(0,48,82,.4);backdrop-filter:blur(20px);overflow:hidden;
-}
+#start-menu{display:none;position:absolute;z-index:1100;bottom:52px;left:8px;width:365px;height:430px;border:1px solid white;border-radius:9px;background:linear-gradient(135deg,#f5fdfff7,#b7e2f7f0);box-shadow:0 12px 35px #00305266;backdrop-filter:blur(20px);overflow:hidden}
 #start-menu.open{display:flex}
 .start-left{flex:1;padding:15px}
-.start-right{width:125px;background:rgba(63,146,194,.14);padding:15px 10px}
+.start-right{width:125px;background:#3f92c226;padding:15px 10px}
 .start-title{font-size:19px;font-weight:600;color:#17648f;margin:4px 0 16px}
 .start-link{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:10px 7px;text-align:left;color:#17445f;border-radius:5px;font-size:13px}
-.start-link:hover{background:rgba(255,255,255,.65)}
+.start-link:hover,.start-right button:hover{background:#ffffffa6}
+.start-link img{width:20px;height:20px}
 .start-search{width:100%;padding:8px;border:1px solid #9fc9dd;border-radius:4px;background:white;margin-top:10px}
-.start-right button{display:block;width:100%;padding:10px 5px;border:0;background:transparent;text-align:left;color:#17445f;font-size:12px}
-.start-right button:hover{background:rgba(255,255,255,.55)}
-#window-layer{position:absolute;inset:0 0 48px 0;z-index:10;pointer-events:none}
-.window{
- position:absolute;pointer-events:auto;min-width:300px;min-height:190px;
- width:650px;height:440px;max-width:calc(100vw - 30px);max-height:calc(100vh - 75px);
- display:flex;flex-direction:column;overflow:hidden;
- border:1px solid rgba(255,255,255,.98);border-radius:8px;
- background:rgba(239,250,255,.92);
- box-shadow:var(--shadow),inset 0 0 0 1px rgba(70,160,207,.18);
- backdrop-filter:blur(20px);
-}
+.start-right button{display:block;width:100%;padding:9px 5px;border:0;background:transparent;text-align:left;color:#17445f;font-size:12px}
+#window-layer{position:absolute;inset:0 0 48px;z-index:10;pointer-events:none}
+.window{position:absolute;pointer-events:auto;min-width:320px;min-height:210px;width:680px;height:470px;max-width:calc(100vw - 30px);max-height:calc(100vh - 75px);display:flex;flex-direction:column;overflow:hidden;border:1px solid white;border-radius:8px;background:#effaffeb;box-shadow:0 12px 35px #0c426447,inset 0 0 0 1px #46a0cf2e;backdrop-filter:blur(20px)}
 .window.maximized{left:5px!important;top:5px!important;width:calc(100% - 10px)!important;height:calc(100% - 10px)!important;max-width:none;max-height:none}
 .window.minimized{display:none}
-.titlebar{
- height:37px;flex-shrink:0;display:flex;align-items:center;gap:9px;padding:0 7px 0 11px;
- background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(207,237,250,.75) 50%,rgba(164,215,240,.68));
- border-bottom:1px solid rgba(103,177,212,.5);
- cursor:move;user-select:none;
-}
+.titlebar{height:37px;flex-shrink:0;display:flex;align-items:center;gap:9px;padding:0 7px 0 11px;background:linear-gradient(#fffffff2,#cfeedfc0 50%,#a4d7f0ad);border-bottom:1px solid #67b1d480;cursor:move;user-select:none}
 .titlebar img{width:19px;height:19px}
 .window-title{font-size:13px;font-weight:600;flex:1;color:#174b68}
-.win-controls{display:flex;align-items:center;gap:3px}
-.win-controls button{
- width:29px;height:23px;border:1px solid rgba(70,137,170,.35);border-radius:3px;
- background:linear-gradient(#fff,#cde7f4);color:#285a75;font-size:13px;line-height:1;
-}
-.win-controls button:hover{background:linear-gradient(#fff,#a9d9f1)}
+.win-controls{display:flex;gap:3px}
+.win-controls button{width:29px;height:23px;border:1px solid #4689aa59;border-radius:3px;background:linear-gradient(white,#cde7f4);color:#285a75}
 .win-controls .close:hover{background:linear-gradient(#ffdddd,#e65a5a);color:white}
-.window-content{flex:1;min-height:0;overflow:auto;background:rgba(248,253,255,.93)}
-.toolbar{
- display:flex;align-items:center;gap:6px;padding:7px 10px;
- background:linear-gradient(#f7fcff,#dceef7);border-bottom:1px solid #c5dfeb;
-}
-.tool-button{
- border:1px solid transparent;border-radius:4px;background:transparent;
- padding:6px 9px;color:#225875;font-size:12px;display:inline-flex;align-items:center;gap:6px;
-}
-.tool-button:hover{background:linear-gradient(#fff,#d4effb);border-color:#a4d0e5}
+.window-content{flex:1;min-height:0;overflow:auto;background:#f8fdffed}
+.toolbar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:linear-gradient(#f7fcff,#dceef7);border-bottom:1px solid #c5dfeb;flex-wrap:wrap}
+.tool-button{border:1px solid transparent;border-radius:4px;background:transparent;padding:6px 9px;color:#225875;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.tool-button:hover{background:linear-gradient(white,#d4effb);border-color:#a4d0e5}
 .tool-button img{width:17px;height:17px}
-.panel{padding:14px}
 .muted{color:#6d8b9b;font-size:12px}
-.field{
- width:100%;border:1px solid #a9cbdc;border-radius:4px;background:white;
- padding:8px;color:#244d63;outline:none;
-}
-.field:focus{border-color:#4ba7d5;box-shadow:0 0 0 2px rgba(75,167,213,.15)}
-#notes-layout{height:100%;display:flex;min-height:0}
+.field{width:100%;border:1px solid #a9cbdc;border-radius:4px;background:white;padding:8px;color:#244d63;outline:none}
+.field:focus{border-color:#4ba7d5;box-shadow:0 0 0 2px #4ba7d526}
+#notes-layout{height:calc(100% - 1px);display:flex;min-height:0}
 #notes-list{width:190px;flex-shrink:0;background:#e8f4f9;border-right:1px solid #c9e0eb;overflow:auto;padding:8px}
 .note-entry{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:4px;background:transparent;color:#244e65;margin-bottom:3px}
 .note-entry.selected,.note-entry:hover{background:#d0eaf6}
@@ -164,9 +70,9 @@ body{
 .note-entry small{display:block;color:#6e8d9d;margin-top:4px}
 #note-editor{display:flex;flex-direction:column;flex:1;min-width:0;padding:12px;gap:8px}
 #note-title{font-size:17px;font-weight:600;border:0;border-bottom:1px solid #c6dce7;background:transparent;padding:8px 3px;outline:none;color:#244e65}
-#note-body{flex:1;resize:none;border:1px solid #c6dce7;border-radius:4px;padding:10px;background:#fff;color:#244e65;line-height:1.5;outline:none}
+#note-body{flex:1;resize:none;border:1px solid #c6dce7;border-radius:4px;padding:10px;background:white;color:#244e65;line-height:1.5;outline:none}
 #note-status{font-size:11px;color:#7293a4;min-height:15px}
-#file-layout{display:flex;height:100%;min-height:0}
+#file-layout{display:flex;height:calc(100% - 1px);min-height:0}
 #file-sidebar{width:170px;flex-shrink:0;background:#eaf5fa;border-right:1px solid #c9e0eb;padding:10px 7px;overflow:auto}
 .folder-link{width:100%;border:0;background:transparent;padding:9px 8px;display:flex;align-items:center;gap:8px;text-align:left;color:#28546b;border-radius:4px;font-size:12px}
 .folder-link img{width:18px;height:18px}
@@ -174,37 +80,42 @@ body{
 #file-main{flex:1;min-width:0;display:flex;flex-direction:column}
 #file-path{flex:1;min-width:0;border:1px solid #b5d3e1;border-radius:3px;background:white;padding:6px 9px;font-size:12px}
 #file-list{flex:1;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));align-content:start;gap:8px}
-.file-item{
- border:1px solid transparent;border-radius:5px;background:transparent;padding:10px 5px;
- display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:#31586e;
- min-height:95px;font-size:11px;overflow-wrap:anywhere;
-}
+.file-item{border:1px solid transparent;border-radius:5px;background:transparent;padding:10px 5px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:#31586e;min-height:95px;font-size:11px;overflow-wrap:anywhere}
 .file-item img{width:34px;height:34px}
 .file-item:hover,.file-item.selected{background:#d9f0fb;border-color:#a9d5e8}
 .empty-folder{grid-column:1/-1;text-align:center;color:#7897a7;padding:45px 10px;font-size:13px}
 #file-footer{border-top:1px solid #c9e0eb;background:#f0f8fc;padding:6px 11px;font-size:11px;color:#6b8999}
-#viewer-area{height:100%;display:flex;flex-direction:column}
+#viewer-area{height:calc(100% - 1px);display:flex;flex-direction:column}
 #viewer-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:15px;overflow:auto;background:linear-gradient(135deg,#eaf7fc,#d8edf6)}
-#viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 3px 15px rgba(0,50,75,.15)}
+#viewer-stage img{max-width:100%;max-height:100%;object-fit:contain}
 #viewer-stage video{max-width:100%;max-height:100%;width:100%;background:#102b3a}
 #viewer-stage audio{width:min(500px,100%)}
-.viewer-placeholder{text-align:center;color:#66899b}
-.viewer-placeholder img{width:65px;height:65px;box-shadow:none;margin-bottom:10px}
 #viewer-meta{padding:7px 12px;background:#f5fbfe;border-top:1px solid #c7e0eb;font-size:11px;color:#6a8999}
-#upload-input{display:none}
-#toast{
- position:absolute;z-index:2000;right:15px;bottom:60px;
- padding:11px 17px;border:1px solid white;border-radius:6px;
- background:rgba(236,250,255,.94);box-shadow:var(--shadow);
- font-size:12px;color:#24566f;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;
-}
+#paint-wrap{height:100%;display:flex;flex-direction:column;min-height:0}
+#paint-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px;background:linear-gradient(#f7fcff,#dceef7);border-bottom:1px solid #c5dfeb}
+#paint-toolbar label{font-size:12px;color:#28546b;display:flex;align-items:center;gap:5px}
+#paint-canvas-wrap{flex:1;min-height:0;padding:12px;background:#dceef5;display:flex;align-items:center;justify-content:center;overflow:auto}
+#paint-canvas{background:white;box-shadow:0 2px 12px #31586e33;max-width:100%;max-height:100%;cursor:crosshair;touch-action:none}
+#chat-layout{height:100%;display:grid;grid-template-columns:210px 1fr;min-height:0}
+#chat-side{background:#e8f4f9;border-right:1px solid #c9e0eb;padding:10px;overflow:auto}
+#chat-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chat-section{font-size:11px;font-weight:700;color:#7293a4;margin:9px 0 5px}
+.chat-row{display:flex;align-items:center;gap:7px;padding:7px;border-radius:5px;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
+.chat-row:hover,.chat-row.active{background:#d0eaf6}
+.chat-avatar{width:27px;height:27px;border-radius:50%;background:linear-gradient(#a9e8ff,#4aa7d5);display:grid;place-items:center;color:white;font-weight:bold;flex-shrink:0}
+.chat-head{padding:12px;border-bottom:1px solid #c9e0eb;font-weight:600;color:#225875}
+.chat-messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.chat-bubble{max-width:78%;padding:8px 11px;border-radius:12px;background:#e1f1f8;font-size:13px;overflow-wrap:anywhere;align-self:flex-start}
+.chat-bubble.mine{align-self:flex-end;background:#c8eafa}
+.chat-bubble small{display:block;color:#6e8d9d;font-size:10px;margin-top:4px}
+.chat-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #c9e0eb}
+.chat-compose input{flex:1;min-width:0}
+.chat-empty{margin:auto;text-align:center;color:#7293a4;padding:25px;font-size:13px}
+#toast{position:absolute;z-index:2000;right:15px;bottom:60px;padding:11px 17px;border:1px solid white;border-radius:6px;background:#ecfafff0;box-shadow:0 12px 35px #0c426447;font-size:12px;color:#24566f;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
 #toast.show{opacity:1;transform:translateY(0)}
-#mobile-block{
- display:none;position:fixed;inset:0;z-index:99999;
- align-items:center;justify-content:center;text-align:center;padding:30px;
- background:linear-gradient(145deg,#d8f7ff,#64bce3,#268bbf);color:#174c6a;
-}
-#mobile-block .block-card{max-width:440px;padding:30px;border:1px solid white;border-radius:15px;background:rgba(245,253,255,.82);box-shadow:0 15px 40px #17658b55}
+#upload-input{display:none}
+#mobile-block{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(145deg,#d8f7ff,#64bce3,#268bbf);color:#174c6a}
+#mobile-block .block-card{max-width:440px;padding:30px;border:1px solid white;border-radius:15px;background:#f5fdffd1;box-shadow:0 15px 40px #17658b55}
 #mobile-block h1{font-size:24px}
 #mobile-block p{line-height:1.6;font-size:14px}
 #mobile-block img{width:55px;height:55px}
@@ -216,6 +127,7 @@ body{
 </head>
 
 <body>
+
 <div id="mobile-block">
  <div class="block-card">
   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/desktop_24_regular.svg" alt="">
@@ -227,30 +139,13 @@ body{
 
 <div id="desktop">
  <div class="desktop-icons">
-  <button class="desktop-icon" onclick="openApp('files')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/folder_32_regular.svg" alt="">
-   <span>File Browser</span>
-  </button>
-  <button class="desktop-icon" onclick="openApp('notes')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/notepad_32_regular.svg" alt="">
-   <span>Notes</span>
-  </button>
-  <button class="desktop-icon" onclick="openApp('viewer')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/image_32_regular.svg" alt="">
-   <span>File Viewer</span>
-  </button>
-  <button class="desktop-icon" onclick="openFolder('Documents')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/document_folder_32_regular.svg" alt="">
-   <span>Documents</span>
-  </button>
-  <button class="desktop-icon" onclick="openFolder('Pictures')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/picture_32_regular.svg" alt="">
-   <span>Pictures</span>
-  </button>
-  <button class="desktop-icon" onclick="openFolder('Recycle Bin')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/delete_32_regular.svg" alt="">
-   <span>Recycle Bin</span>
-  </button>
+  <button class="desktop-icon" onclick="openApp('files')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/folder_32_regular.svg"><span>File Browser</span></button>
+  <button class="desktop-icon" onclick="openApp('notes')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/notepad_32_regular.svg"><span>Notes</span></button>
+  <button class="desktop-icon" onclick="openApp('viewer')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/image_32_regular.svg"><span>File Viewer</span></button>
+  <button class="desktop-icon" onclick="openApp('paint')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/paint_brush_32_regular.svg"><span>Paint</span></button>
+  <button class="desktop-icon" onclick="openApp('bubble')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/chat_32_regular.svg"><span>BubbleChat</span></button>
+  <button class="desktop-icon" onclick="openFolder('Documents')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/document_folder_32_regular.svg"><span>Documents</span></button>
+  <button class="desktop-icon" onclick="openFolder('Pictures')"><img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/picture_32_regular.svg"><span>Pictures</span></button>
  </div>
 </div>
 
@@ -259,16 +154,12 @@ body{
 <div id="start-menu">
  <div class="start-left">
   <div class="start-title">SunnySide PC</div>
-  <button class="start-link" onclick="openApp('files')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/folder_24_regular.svg"> File Browser
-  </button>
-  <button class="start-link" onclick="openApp('notes')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/notepad_24_regular.svg"> Notes
-  </button>
-  <button class="start-link" onclick="openApp('viewer')">
-   <img src="https://unpkg.com/@fluentui/svg-icons@1.1.348/icons/image_24_regular.svg"> File Viewer
-  </button>
-  <input class="start-search" id="start-search" placeholder="Search programs and files..." onkeydown="if(event.key==='Enter')searchFiles(this.value)">
+  <button class="start-link" onclick="openApp('files')">File Browser</button>
+  <button class="start-link" onclick="openApp('notes')">Notes</button>
+  <button class="start-link" onclick="openApp('viewer')">File Viewer</button>
+  <button class="start-link" onclick="openApp('paint')">Paint</button>
+  <button class="start-link" onclick="openApp('bubble')">BubbleChat</button>
+  <input class="start-search" id="start-search" placeholder="Search files..." onkeydown="if(event.key==='Enter')searchFiles(this.value)">
  </div>
  <div class="start-right">
   <button onclick="openFolder('Documents')">Documents</button>
@@ -277,19 +168,14 @@ body{
   <button onclick="openFolder('Music')">Music</button>
   <button onclick="openFolder('Videos')">Videos</button>
   <button onclick="openFolder('Desktop')">Desktop</button>
-  <div style="height:1px;background:#b9d5e3;margin:10px 0"></div>
   <button onclick="location.reload()">Shut down</button>
  </div>
 </div>
 
 <div id="taskbar">
- <button id="start-button" aria-label="Start menu" onclick="toggleStart()">S</button>
+ <button id="start-button" onclick="toggleStart()">S</button>
  <div id="task-buttons"></div>
- <div id="tray">
-  <span>◈</span>
-  <span>●</span>
-  <div id="clock"></div>
- </div>
+ <div id="tray"><span>◈</span><span>●</span><div id="clock"></div></div>
 </div>
 <div id="toast"></div>
 <input id="upload-input" type="file" multiple>
@@ -298,360 +184,283 @@ body{
 <script src="/supabase.js"></script>
 
 <script>
-/* -------------------------------------------------------
-   SUNNY SIDE PC
-   Account storage: Supabase machine_files + machine-files
-   Guest storage: IndexedDB
-------------------------------------------------------- */
-
-const $ = id => document.getElementById(id);
-const FOLDERS = ["Desktop","Documents","Downloads","Pictures","Music","Videos"];
-const apps = {
+const $=id=>document.getElementById(id);
+const FOLDERS=["Desktop","Documents","Downloads","Pictures","Music","Videos"];
+const apps={
  notes:{title:"Notes",icon:"notepad"},
  files:{title:"File Browser",icon:"folder"},
- viewer:{title:"File Viewer",icon:"image"}
+ viewer:{title:"File Viewer",icon:"image"},
+ paint:{title:"Paint",icon:"paint_brush"},
+ bubble:{title:"BubbleChat",icon:"chat"}
 };
-let currentUser = null;
-let fileRecords = [];
-let selectedNote = null;
-let currentFolder = "Documents";
-let selectedFile = null;
-let zIndex = 20;
-let windowCount = 0;
-let activeWindow = null;
-let viewerObjectURL = null;
-let uploadTargetFolder = "Downloads";
-let toastTimer = null;
 
-/* ---------- Basic helpers ---------- */
+let currentUser=null,fileRecords=[],selectedNote=null,currentFolder="Documents",selectedFile=null;
+let zIndex=20,windowCount=0,viewerURL=null,uploadTargetFolder="Downloads",toastTimer=null;
+let activeChat=null,chatPoll=null,friends=[],chatProfiles={};
 
-function escapeHTML(value=""){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+const supa=()=>window.supabaseClient||null;
+
+function escapeHTML(v=""){
+ return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function showToast(message){
- const t=$("toast");
- t.textContent=message;
- t.classList.add("show");
+function showToast(m){
+ $("toast").textContent=m;
+ $("toast").classList.add("show");
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+ toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2800);
 }
-function toggleStart(){
- $("start-menu").classList.toggle("open");
-}
-function closeStart(){
- $("start-menu").classList.remove("open");
-}
+function toggleStart(){$("start-menu").classList.toggle("open")}
+function closeStart(){$("start-menu").classList.remove("open")}
 document.addEventListener("pointerdown",e=>{
- if(!$("start-menu").contains(e.target) && e.target!==$("start-button")) closeStart();
+ if(!$("start-menu").contains(e.target)&&e.target!==$("start-button"))closeStart();
 });
 function updateClock(){
- const now=new Date();
- $("clock").innerHTML=now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+
-  "<br>"+now.toLocaleDateString([], {month:"numeric",day:"numeric",year:"numeric"});
+ const d=new Date();
+ $("clock").innerHTML=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+"<br>"+d.toLocaleDateString();
 }
 updateClock();
 setInterval(updateClock,10000);
 
-/* ---------- IndexedDB guest storage ---------- */
+/* Local guest storage */
 
-const DB_NAME="SunnySidePC_DB";
-const DB_VERSION=1;
+const DB="SunnySidePC_DB";
 let dbPromise;
 
-function openLocalDB(){
+function localDB(){
  if(dbPromise)return dbPromise;
  dbPromise=new Promise((resolve,reject)=>{
-  const request=indexedDB.open(DB_NAME,DB_VERSION);
-  request.onupgradeneeded=()=>{
-   const db=request.result;
-   if(!db.objectStoreNames.contains("files")){
-    const store=db.createObjectStore("files",{keyPath:"id"});
-    store.createIndex("folder","folder",{unique:false});
-   }
+  const r=indexedDB.open(DB,1);
+  r.onupgradeneeded=()=>{
+   if(!r.result.objectStoreNames.contains("files"))r.result.createObjectStore("files",{keyPath:"id"});
   };
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error);
+  r.onsuccess=()=>resolve(r.result);
+  r.onerror=()=>reject(r.error);
  });
  return dbPromise;
 }
 async function localAll(){
- const db=await openLocalDB();
+ const d=await localDB();
  return new Promise((resolve,reject)=>{
-  const req=db.transaction("files","readonly").objectStore("files").getAll();
-  req.onsuccess=()=>resolve(req.result||[]);
-  req.onerror=()=>reject(req.error);
+  const r=d.transaction("files","readonly").objectStore("files").getAll();
+  r.onsuccess=()=>resolve(r.result||[]);
+  r.onerror=()=>reject(r.error);
  });
 }
-async function localPut(record){
- const db=await openLocalDB();
+async function localPut(x){
+ const d=await localDB();
  return new Promise((resolve,reject)=>{
-  const req=db.transaction("files","readwrite").objectStore("files").put(record);
-  req.onsuccess=()=>resolve(record);
-  req.onerror=()=>reject(req.error);
+  const r=d.transaction("files","readwrite").objectStore("files").put(x);
+  r.onsuccess=()=>resolve(x);
+  r.onerror=()=>reject(r.error);
  });
 }
-async function localDelete(id){
- const db=await openLocalDB();
+async function localDel(id){
+ const d=await localDB();
  return new Promise((resolve,reject)=>{
-  const req=db.transaction("files","readwrite").objectStore("files").delete(id);
-  req.onsuccess=()=>resolve();
-  req.onerror=()=>reject(req.error);
+  const r=d.transaction("files","readwrite").objectStore("files").delete(id);
+  r.onsuccess=()=>resolve();
+  r.onerror=()=>reject(r.error);
  });
 }
 
-/* ---------- Supabase account storage ---------- */
+/* Account and file storage */
 
-function client(){
- return window.supabaseClient || null;
-}
 async function getAccount(){
- if(!client())return null;
+ if(!supa())return null;
  try{
-  const {data,error}=await client().auth.getSession();
+  const {data,error}=await supa().auth.getSession();
   if(error)throw error;
-  return data.session?.user || null;
- }catch(error){
-  console.error(error);
-  return null;
- }
+  return data.session?.user||null;
+ }catch(e){console.error(e);return null}
 }
 async function loadFiles(){
  if(currentUser){
-  const {data,error}=await client()
-   .from("machine_files")
-   .select("*")
-   .order("updated_at",{ascending:false});
-  if(error){
-   console.error(error);
-   showToast("Couldn't load account files. Check your connection.");
-   fileRecords=[];
-  }else fileRecords=data||[];
- }else{
-  try{fileRecords=await localAll()}
-  catch(error){console.error(error);fileRecords=[]}
- }
+  const {data,error}=await supa().from("machine_files").select("*").order("updated_at",{ascending:false});
+  if(error)throw error;
+  fileRecords=data||[];
+ }else fileRecords=await localAll();
  renderFileList();
  renderNotesList();
 }
-async function saveRecord(record){
+async function saveRecord(r){
  if(currentUser){
-  const payload={
-   id:record.id,
-   user_id:currentUser.id,
-   name:record.name,
-   folder:record.folder,
-   mime_type:record.mime_type||"text/plain",
-   size_bytes:record.size_bytes||0,
-   text_content:record.text_content??null,
-   storage_path:record.storage_path??null,
+  const p={
+   id:r.id,user_id:currentUser.id,name:r.name,folder:r.folder,
+   mime_type:r.mime_type||"text/plain",size_bytes:r.size_bytes||0,
+   text_content:r.text_content??null,storage_path:r.storage_path??null,
    updated_at:new Date().toISOString()
   };
-  const {error}=await client().from("machine_files").upsert(payload);
+  const {error}=await supa().from("machine_files").upsert(p);
   if(error)throw error;
- }else{
-  await localPut(record);
- }
+ }else await localPut(r);
  await loadFiles();
 }
-async function removeRecord(record){
+async function removeRecord(r){
  if(currentUser){
-  if(record.storage_path){
-   const {error:storageError}=await client().storage.from("machine-files").remove([record.storage_path]);
-   if(storageError)console.warn("Storage removal:",storageError);
+  if(r.storage_path){
+   const {error:storageError}=await supa().storage.from("machine-files").remove([r.storage_path]);
+   if(storageError)console.warn(storageError);
   }
-  const {error}=await client().from("machine_files").delete().eq("id",record.id);
+  const {error}=await supa().from("machine_files").delete().eq("id",r.id);
   if(error)throw error;
- }else{
-  await localDelete(record.id);
- }
+ }else await localDel(r.id);
  await loadFiles();
 }
-async function getRecordBlob(record){
- if(record.blob)return record.blob;
- if(currentUser && record.storage_path){
-  const {data,error}=await client().storage.from("machine-files").download(record.storage_path);
+async function getBlob(r){
+ if(r.blob)return r.blob;
+ if(currentUser&&r.storage_path){
+  const {data,error}=await supa().storage.from("machine-files").download(r.storage_path);
   if(error)throw error;
   return data;
  }
- return new Blob([record.text_content||""],{type:record.mime_type||"text/plain"});
+ return new Blob([r.text_content||""],{type:r.mime_type||"text/plain"});
 }
-
-/* ---------- File creation and uploads ---------- */
-
 function makeId(){
- return crypto.randomUUID ? crypto.randomUUID() :
-  "file-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+ return crypto.randomUUID?crypto.randomUUID():"f-"+Date.now()+"-"+Math.random().toString(36).slice(2);
 }
 async function createNote(name="Untitled note",folder="Documents",content=""){
- const record={
-  id:makeId(),name:name.endsWith(".txt")?name:name+".txt",
+ name=String(name||"Untitled note").trim().slice(0,170)||"Untitled note";
+ const r={
+  id:makeId(),name:name.toLowerCase().endsWith(".txt")?name:name+".txt",
   folder,mime_type:"text/plain",size_bytes:new Blob([content]).size,
   text_content:content,storage_path:null,
   created_at:new Date().toISOString(),updated_at:new Date().toISOString()
  };
- await saveRecord(record);
- return record;
+ await saveRecord(r);
+ return r;
 }
 async function uploadFiles(files,folder){
- for(const file of files){
+ for(const f of files){
   const id=makeId();
-  const record={
-   id,name:file.name,folder,
-   mime_type:file.type||"application/octet-stream",
-   size_bytes:file.size,
-   text_content:null,storage_path:null,
-   created_at:new Date().toISOString(),updated_at:new Date().toISOString()
-  };
+  const r={id,name:f.name,folder,mime_type:f.type||"application/octet-stream",size_bytes:f.size,text_content:null,storage_path:null,created_at:new Date().toISOString()};
   if(currentUser){
-   const path=`${currentUser.id}/${id}`;
-   const {error}=await client().storage.from("machine-files").upload(path,file,{
-    contentType:record.mime_type,upsert:false
-   });
+   const path=currentUser.id+"/"+id;
+   const {error}=await supa().storage.from("machine-files").upload(path,f,{contentType:r.mime_type});
    if(error)throw error;
-   record.storage_path=path;
-   try{await saveRecord(record)}
-   catch(error){
-    await client().storage.from("machine-files").remove([path]);
-    throw error;
-   }
+   r.storage_path=path;
+   try{await saveRecord(r)}
+   catch(e){await supa().storage.from("machine-files").remove([path]);throw e}
   }else{
-   record.blob=file;
-   await saveRecord(record);
+   r.blob=f;
+   await saveRecord(r);
   }
  }
  showToast(files.length===1?"File added":"Files added");
 }
 $("upload-input").addEventListener("change",async e=>{
- const files=Array.from(e.target.files||[]);
- if(!files.length)return;
- try{
-  await uploadFiles(files,uploadTargetFolder);
-  currentFolder=uploadTargetFolder;
-  renderFileList();
- }catch(error){
-  console.error(error);
-  showToast(error.message||"Upload failed");
- }
+ const fs=[...e.target.files];
+ if(!fs.length)return;
+ try{await uploadFiles(fs,uploadTargetFolder);currentFolder=uploadTargetFolder;renderFileList()}
+ catch(x){console.error(x);showToast(x.message||"Upload failed")}
  e.target.value="";
 });
 
-/* ---------- Window manager ---------- */
+/* Window manager */
 
-function createWindow(appId){
- const app=apps[appId];
+function createWindow(id){
+ const app=apps[id];
  if(!app)return null;
- const existing=document.querySelector(`.window[data-app="${appId}"]`);
- if(existing){
-  existing.classList.remove("minimized");
-  focusWindow(existing);
-  return existing;
- }
- const win=document.createElement("section");
- win.className="window";
- win.dataset.app=appId;
- win.dataset.winid="w"+(++windowCount);
- win.style.left=(Math.max(20,Math.min(window.innerWidth-690,110+windowCount*24)))+"px";
- win.style.top=(Math.max(20,Math.min(window.innerHeight-520,55+windowCount*20)))+"px";
- win.style.zIndex=++zIndex;
- win.innerHTML=`
+ const old=document.querySelector(`.window[data-app="${id}"]`);
+ if(old){old.classList.remove("minimized");focusWindow(old);return old}
+ const w=document.createElement("section");
+ w.className="window";
+ w.dataset.app=id;
+ w.style.left=Math.max(20,Math.min(innerWidth-700,100+windowCount*25))+"px";
+ w.style.top=Math.max(20,Math.min(innerHeight-520,45+windowCount*20))+"px";
+ w.style.zIndex=++zIndex;
+ windowCount++;
+ w.innerHTML=`
   <div class="titlebar">
-   <img src="${ICON_BASE}${app.icon}_24_regular.svg" alt="">
+   <img src="${ICON}${app.icon}_24_regular.svg" alt="">
    <div class="window-title">${app.title}</div>
    <div class="win-controls">
-    <button title="Minimize" data-action="minimize">−</button>
-    <button title="Maximize" data-action="maximize">□</button>
-    <button class="close" title="Close" data-action="close">×</button>
+    <button data-action="minimize">−</button>
+    <button data-action="maximize">□</button>
+    <button class="close" data-action="close">×</button>
    </div>
   </div>
-  <div class="window-content" id="content-${win.dataset.winid}"></div>
- `;
- $("window-layer").appendChild(win);
- win.addEventListener("pointerdown",()=>focusWindow(win));
- win.querySelectorAll(".win-controls button").forEach(btn=>{
-  btn.addEventListener("click",e=>{
-   e.stopPropagation();
-   const action=btn.dataset.action;
-   if(action==="close")closeWindow(win);
-   if(action==="minimize")minimizeWindow(win);
-   if(action==="maximize")win.classList.toggle("maximized");
-  });
+  <div class="window-content"></div>`;
+ $("window-layer").append(w);
+ w.addEventListener("pointerdown",()=>focusWindow(w));
+ w.querySelectorAll("[data-action]").forEach(b=>b.onclick=e=>{
+  e.stopPropagation();
+  if(b.dataset.action==="close")closeWindow(w);
+  if(b.dataset.action==="minimize")w.classList.add("minimized");
+  if(b.dataset.action==="maximize")w.classList.toggle("maximized");
  });
- makeDraggable(win);
- focusWindow(win);
- if(appId==="notes")renderNotesApp(win);
- if(appId==="files")renderFilesApp(win);
- if(appId==="viewer")renderViewerApp(win);
- addTaskButton(appId,win);
- return win;
+ makeDraggable(w);
+ focusWindow(w);
+ ({notes:renderNotesApp,files:renderFilesApp,viewer:renderViewerApp,paint:renderPaintApp,bubble:renderBubbleApp})[id](w);
+ const t=document.createElement("button");
+ t.className="task-app active";
+ t.dataset.app=id;
+ t.innerHTML=`<img src="${ICON}${app.icon}_20_regular.svg" width="19"><span>${app.title}</span>`;
+ t.onclick=()=>{w.classList.remove("minimized");focusWindow(w)};
+ $("task-buttons").append(t);
+ return w;
 }
-function focusWindow(win){
- document.querySelectorAll(".window").forEach(w=>w.classList.remove("focused"));
- win.classList.add("focused");
- win.style.zIndex=++zIndex;
- activeWindow=win;
- document.querySelectorAll(".task-app").forEach(b=>b.classList.toggle("active",b.dataset.app===win.dataset.app));
+function focusWindow(w){
+ w.style.zIndex=++zIndex;
+ document.querySelectorAll(".task-app").forEach(x=>x.classList.toggle("active",x.dataset.app===w.dataset.app));
 }
-function closeWindow(win){
- const appId=win.dataset.app;
- win.remove();
- const task=document.querySelector(`.task-app[data-app="${appId}"]`);
- if(task)task.remove();
- if(activeWindow===win)activeWindow=null;
+function closeWindow(w){
+ const id=w.dataset.app;
+ w.remove();
+ document.querySelector(`.task-app[data-app="${id}"]`)?.remove();
+ if(id==="bubble"&&chatPoll){clearInterval(chatPoll);chatPoll=null}
 }
-function minimizeWindow(win){
- win.classList.add("minimized");
- const task=document.querySelector(`.task-app[data-app="${win.dataset.app}"]`);
- if(task)task.classList.remove("active");
-}
-function addTaskButton(appId,win){
- const b=document.createElement("button");
- b.className="task-app active";
- b.dataset.app=appId;
- b.innerHTML=`<img src="${ICON_BASE}${apps[appId].icon}_20_regular.svg" width="19" height="19" alt=""><span>${apps[appId].title}</span>`;
- b.onclick=()=>{
-  if(win.classList.contains("minimized"))win.classList.remove("minimized");
-  focusWindow(win);
- };
- $("task-buttons").appendChild(b);
-}
-function makeDraggable(win){
- const bar=win.querySelector(".titlebar");
- let dragging=false,startX=0,startY=0,left=0,top=0;
+function makeDraggable(w){
+ const bar=w.querySelector(".titlebar");
+ let drag=false,sx=0,sy=0,l=0,t=0;
  bar.addEventListener("pointerdown",e=>{
-  if(e.target.closest(".win-controls")||win.classList.contains("maximized"))return;
-  dragging=true;
-  startX=e.clientX;startY=e.clientY;
-  left=win.offsetLeft;top=win.offsetTop;
+  if(e.target.closest(".win-controls")||w.classList.contains("maximized"))return;
+  drag=true;sx=e.clientX;sy=e.clientY;l=w.offsetLeft;t=w.offsetTop;
   bar.setPointerCapture(e.pointerId);
-  focusWindow(win);
  });
  bar.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  const maxX=window.innerWidth-win.offsetWidth;
-  const maxY=window.innerHeight-48-win.offsetHeight;
-  win.style.left=Math.max(0,Math.min(maxX,left+e.clientX-startX))+"px";
-  win.style.top=Math.max(0,Math.min(maxY,top+e.clientY-startY))+"px";
+  if(!drag)return;
+  w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,l+e.clientX-sx))+"px";
+  w.style.top=Math.max(0,Math.min(innerHeight-48-w.offsetHeight,t+e.clientY-sy))+"px";
  });
- bar.addEventListener("pointerup",()=>dragging=false);
- bar.addEventListener("pointercancel",()=>dragging=false);
+ bar.addEventListener("pointerup",()=>drag=false);
+ bar.addEventListener("pointercancel",()=>drag=false);
 }
-function openApp(appId){
- closeStart();
- const win=createWindow(appId);
- return win;
+function openApp(id){closeStart();return createWindow(id)}
+function openFolder(f){currentFolder=f;openApp("files");renderFileList()}
+
+/* Notes */
+
+function notes(){
+ return fileRecords.filter(x=>(x.mime_type==="text/plain"||x.name.toLowerCase().endsWith(".txt"))&&x.folder!=="Recycle Bin");
 }
-
-/* ---------- Notes app ---------- */
-
-function renderNotesApp(win){
- const content=win.querySelector(".window-content");
- content.innerHTML=`
+function renderNotesList(){
+ const list=$("notes-list");
+ if(!list)return;
+ list.innerHTML="";
+ const ns=notes();
+ if(!ns.length){list.innerHTML='<div class="muted" style="padding:12px">No notes yet. Create one!</div>';return}
+ ns.forEach(n=>{
+  const b=document.createElement("button");
+  b.className="note-entry"+(selectedNote===n.id?" selected":"");
+  b.innerHTML=`<strong>${escapeHTML(n.name)}</strong><small>${new Date(n.updated_at||n.created_at||Date.now()).toLocaleDateString()}</small>`;
+  b.onclick=()=>{selectedNote=n.id;renderNotesList();loadNoteEditor(n)};
+  list.append(b);
+ });
+}
+function loadNoteEditor(n){
+ const w=document.querySelector('.window[data-app="notes"]');
+ if(!w)return;
+ w.querySelector("#note-title").value=n.name.replace(/\.txt$/i,"");
+ w.querySelector("#note-body").value=n.text_content||"";
+ w.querySelector("#note-status").textContent="Opened";
+}
+function renderNotesApp(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
   <div class="toolbar">
-   <button class="tool-button" id="new-note">${icon("add",20)} New note</button>
-   <button class="tool-button" id="save-note">${icon("save",20)} Save</button>
-   <button class="tool-button" id="delete-note">${icon("delete",20)} Delete</button>
+   <button class="tool-button" id="new-note">${ico("add",20)} New note</button>
+   <button class="tool-button" id="save-note">${ico("save",20)} Save</button>
+   <button class="tool-button" id="delete-note">${ico("delete",20)} Delete</button>
   </div>
   <div id="notes-layout">
    <div id="notes-list"></div>
@@ -661,322 +470,457 @@ function renderNotesApp(win){
     <div id="note-status">Ready</div>
    </div>
   </div>`;
- content.querySelector("#new-note").onclick=async()=>{
-  const note=await createNote("Untitled note");
-  selectedNote=note.id;
-  renderNotesList();
-  loadNoteIntoEditor(note);
+ c.querySelector("#new-note").onclick=async()=>{
+  const b=c.querySelector("#new-note");b.disabled=true;
+  try{
+   const n=await createNote();
+   selectedNote=n.id;renderNotesList();loadNoteEditor(n);
+   c.querySelector("#note-title").focus();
+   showToast("New note created");
+  }catch(e){console.error(e);showToast("Couldn't create note: "+e.message)}
+  finally{b.disabled=false}
  };
- content.querySelector("#save-note").onclick=saveCurrentNote;
- content.querySelector("#delete-note").onclick=deleteCurrentNote;
+ c.querySelector("#save-note").onclick=async()=>{
+  if(!selectedNote){showToast("Create a note first");return}
+  const r=fileRecords.find(x=>x.id===selectedNote);
+  if(!r)return;
+  r.name=(c.querySelector("#note-title").value.trim()||"Untitled note").replace(/\.txt$/i,"")+".txt";
+  r.text_content=c.querySelector("#note-body").value;
+  r.size_bytes=new Blob([r.text_content]).size;
+  try{await saveRecord(r);c.querySelector("#note-status").textContent="Saved";showToast("Note saved")}
+  catch(e){console.error(e);showToast("Couldn't save note: "+e.message)}
+ };
+ c.querySelector("#delete-note").onclick=async()=>{
+  const r=fileRecords.find(x=>x.id===selectedNote);
+  if(!r)return;
+  if(!confirm(`Delete "${r.name}"?`))return;
+  try{
+   await removeRecord(r);selectedNote=null;
+   c.querySelector("#note-title").value="";
+   c.querySelector("#note-body").value="";
+   c.querySelector("#note-status").textContent="Deleted";
+  }catch(e){showToast("Delete failed")}
+ };
  renderNotesList();
 }
-function notes(){
- return fileRecords.filter(f=>
-  (f.mime_type==="text/plain"||f.name.toLowerCase().endsWith(".txt")) &&
-  f.folder!=="Recycle Bin"
- );
-}
-function renderNotesList(){
- const list=$("notes-list");
- if(!list)return;
- list.innerHTML="";
- const records=notes();
- if(!records.length){
-  list.innerHTML='<div class="muted" style="padding:12px">No notes yet. Create one!</div>';
-  return;
- }
- records.forEach(note=>{
-  const b=document.createElement("button");
-  b.className="note-entry"+(selectedNote===note.id?" selected":"");
-  b.innerHTML=`<strong>${escapeHTML(note.name)}</strong><small>${new Date(note.updated_at||note.created_at||Date.now()).toLocaleDateString()}</small>`;
-  b.onclick=async()=>{
-   selectedNote=note.id;
-   renderNotesList();
-   loadNoteIntoEditor(note);
-  };
-  list.appendChild(b);
- });
-}
-function loadNoteIntoEditor(note){
- if(!$("note-title")||!$("note-body"))return;
- $("note-title").value=note.name.replace(/\.txt$/i,"");
- $("note-body").value=note.text_content||"";
- $("note-status").textContent="Opened";
-}
-async function saveCurrentNote(){
- if(!selectedNote){showToast("Create a note first");return}
- const record=fileRecords.find(f=>f.id===selectedNote);
- if(!record)return;
- const title=$("note-title").value.trim()||"Untitled note";
- record.name=title.endsWith(".txt")?title:title+".txt";
- record.text_content=$("note-body").value;
- record.size_bytes=new Blob([record.text_content]).size;
- record.updated_at=new Date().toISOString();
- try{
-  await saveRecord(record);
-  $("note-status").textContent="Saved";
-  showToast("Note saved");
- }catch(error){
-  console.error(error);showToast("Couldn't save note");
- }
-}
-async function deleteCurrentNote(){
- if(!selectedNote)return;
- const record=fileRecords.find(f=>f.id===selectedNote);
- if(!record)return;
- if(!confirm(`Delete "${record.name}"?`))return;
- try{
-  await removeRecord(record);
-  selectedNote=null;
-  if($("note-title"))$("note-title").value="";
-  if($("note-body"))$("note-body").value="";
-  if($("note-status"))$("note-status").textContent="Deleted";
-  showToast("Note deleted");
- }catch(error){console.error(error);showToast("Couldn't delete note")}
-}
 
-/* ---------- File Browser ---------- */
+/* File Browser */
 
-function renderFilesApp(win){
- const content=win.querySelector(".window-content");
- content.innerHTML=`
+function renderFilesApp(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
   <div class="toolbar">
-   <button class="tool-button" id="back-folder">${icon("arrow_left",20)} Back</button>
-   <input id="file-path" value="This PC / Documents" readonly>
-   <button class="tool-button" id="new-folder-note">${icon("document_add",20)} New note</button>
-   <button class="tool-button" id="upload-files">${icon("arrow_upload",20)} Upload</button>
+   <button class="tool-button" id="back-folder">Back</button>
+   <input id="file-path" readonly value="This PC / Documents">
+   <button class="tool-button" id="new-file-note">New note</button>
+   <button class="tool-button" id="upload-files">Upload</button>
   </div>
   <div id="file-layout">
    <aside id="file-sidebar">
-    <div class="muted" style="padding:5px 8px 10px;font-weight:600">FAVORITES</div>
-    ${["Desktop","Documents","Downloads","Pictures","Music","Videos"].map(folder=>`
-     <button class="folder-link ${folder===currentFolder?"selected":""}" data-folder="${folder}">
-      <img src="${ICON_BASE}folder_24_regular.svg" alt="">${folder}
-     </button>`).join("")}
-    <div class="muted" style="padding:15px 8px 8px;font-weight:600">COMPUTER</div>
-    <button class="folder-link" data-folder="This PC">
-     <img src="${ICON_BASE}desktop_24_regular.svg" alt="">This PC
-    </button>
-    <button class="folder-link" data-folder="Recycle Bin">
-     <img src="${ICON_BASE}delete_24_regular.svg" alt="">Recycle Bin
-    </button>
+    <div class="muted">FAVORITES</div>
+    ${FOLDERS.map(f=>`<button class="folder-link" data-folder="${f}">${ico("folder",18)}${f}</button>`).join("")}
+    <div class="muted" style="padding:15px 8px 5px">COMPUTER</div>
+    <button class="folder-link" data-folder="This PC">${ico("desktop",18)}This PC</button>
+    <button class="folder-link" data-folder="Recycle Bin">${ico("delete",18)}Recycle Bin</button>
    </aside>
-   <main id="file-main">
-    <div id="file-list"></div>
-    <div id="file-footer">Ready</div>
-   </main>
+   <main id="file-main"><div id="file-list"></div><div id="file-footer">Ready</div></main>
   </div>`;
- content.querySelectorAll("[data-folder]").forEach(b=>{
-  b.onclick=()=>{currentFolder=b.dataset.folder;renderFileList();updateFolderButtons()};
- });
- content.querySelector("#back-folder").onclick=()=>{currentFolder="This PC";renderFileList();updateFolderButtons()};
- content.querySelector("#upload-files").onclick=()=>{
+ c.querySelectorAll("[data-folder]").forEach(b=>b.onclick=()=>{currentFolder=b.dataset.folder;renderFileList()});
+ c.querySelector("#back-folder").onclick=()=>{currentFolder="This PC";renderFileList()};
+ c.querySelector("#upload-files").onclick=()=>{
   uploadTargetFolder=currentFolder==="This PC"?"Downloads":currentFolder;
   $("upload-input").click();
  };
- content.querySelector("#new-folder-note").onclick=async()=>{
-  const name=prompt("Name your new note:","New note");
-  if(name===null)return;
+ c.querySelector("#new-file-note").onclick=async()=>{
+  const n=prompt("Name your note:","New note");
+  if(n===null)return;
   try{
-   const note=await createNote(name,currentFolder==="This PC"?"Documents":currentFolder);
-   showToast("New note created");
-   currentFolder=note.folder;renderFileList();
-  }catch(error){console.error(error);showToast("Couldn't create note")}
+   const r=await createNote(n,currentFolder==="This PC"?"Documents":currentFolder);
+   currentFolder=r.folder;renderFileList();showToast("Note created");
+  }catch(e){showToast("Couldn't create note: "+e.message)}
  };
  renderFileList();
 }
 function updateFolderButtons(){
  document.querySelectorAll(".folder-link").forEach(b=>b.classList.toggle("selected",b.dataset.folder===currentFolder));
- const path=$("file-path");
- if(path)path.value=currentFolder==="This PC"?"This PC":"This PC / "+currentFolder;
-}
-function fileIcon(record){
- const type=(record.mime_type||"").toLowerCase();
- const name=(record.name||"").toLowerCase();
- if(type.startsWith("image/"))return "image";
- if(type.startsWith("audio/"))return "music_note_2";
- if(type.startsWith("video/"))return "video";
- if(type.includes("pdf")||name.endsWith(".pdf"))return "document_pdf";
- if(type.startsWith("text/")||name.endsWith(".txt"))return "document";
- return "document";
+ const p=$("file-path");
+ if(p)p.value=currentFolder==="This PC"?"This PC":"This PC / "+currentFolder;
 }
 function renderFileList(){
  const list=$("file-list");
  if(!list)return;
  updateFolderButtons();
  list.innerHTML="";
- let records;
  if(currentFolder==="This PC"){
-  list.innerHTML=FOLDERS.map(folder=>`
-   <button class="file-item" data-open-folder="${folder}">
-    <img src="${ICON_BASE}folder_32_regular.svg" alt="">
-    <span>${escapeHTML(folder)}</span>
-   </button>`).join("");
-  list.querySelectorAll("[data-open-folder]").forEach(b=>b.onclick=()=>{
-   currentFolder=b.dataset.openFolder;renderFileList();
-  });
-  $("file-footer").textContent="6 folders";
-  return;
+  list.innerHTML=FOLDERS.map(f=>`<button class="file-item" data-open-folder="${f}">${ico("folder",32)}<span>${f}</span></button>`).join("");
+  list.querySelectorAll("[data-open-folder]").forEach(b=>b.onclick=()=>{currentFolder=b.dataset.openFolder;renderFileList()});
+  $("file-footer").textContent="6 folders";return;
  }
- if(currentFolder==="Recycle Bin"){
-  records=fileRecords.filter(f=>f.folder==="Recycle Bin");
- }else{
-  records=fileRecords.filter(f=>f.folder===currentFolder);
- }
- if(!records.length){
-  list.innerHTML='<div class="empty-folder">This folder is empty.<br><br>Upload a file or create a note to get started.</div>';
- }else{
-  records.forEach(record=>{
-   const b=document.createElement("button");
-   b.className="file-item";
-   b.innerHTML=`<img src="${ICON_BASE}${fileIcon(record)}_32_regular.svg" alt=""><span>${escapeHTML(record.name)}</span>`;
-   b.ondblclick=()=>openFile(record);
-   b.onclick=()=>{
-    document.querySelectorAll(".file-item").forEach(x=>x.classList.remove("selected"));
-    b.classList.add("selected");
-    selectedFile=record;
-   };
-   b.oncontextmenu=e=>{
-    e.preventDefault();
-    selectedFile=record;
-    if(confirm(`Delete "${record.name}"?`))deleteFile(record);
-   };
-   list.appendChild(b);
-  });
- }
- $("file-footer").textContent=`${records.length} item(s)`;
-}
-async function deleteFile(record){
- try{
-  await removeRecord(record);
-  showToast("File deleted");
-  renderFileList();
- }catch(error){console.error(error);showToast("Couldn't delete file")}
-}
-function openFolder(folder){
- currentFolder=folder;
- const win=openApp("files");
- renderFileList();
- if(win)focusWindow(win);
+ const arr=fileRecords.filter(x=>x.folder===currentFolder);
+ if(!arr.length)list.innerHTML='<div class="empty-folder">This folder is empty.<br><br>Upload a file or create a note to get started.</div>';
+ arr.forEach(r=>{
+  const b=document.createElement("button");
+  b.className="file-item";
+  const type=r.mime_type||"";
+  const icoName=type.startsWith("image/")?"image":type.startsWith("audio/")?"music_note_2":type.startsWith("video/")?"video":"document";
+  b.innerHTML=`${ico(icoName,32)}<span>${escapeHTML(r.name)}</span>`;
+  b.ondblclick=()=>openFile(r);
+  b.onclick=()=>{document.querySelectorAll(".file-item").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");selectedFile=r};
+  b.oncontextmenu=e=>{
+   e.preventDefault();
+   if(confirm(`Move "${r.name}" to Recycle Bin?`)){r.folder="Recycle Bin";saveRecord(r)}
+  };
+  list.append(b);
+ });
+ $("file-footer").textContent=arr.length+" item(s)";
 }
 
-/* ---------- File Viewer ---------- */
+/* File Viewer */
 
-function renderViewerApp(win){
- const content=win.querySelector(".window-content");
- content.innerHTML=`
+function renderViewerApp(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
   <div class="toolbar">
-   <button class="tool-button" id="viewer-open">${icon("folder_open",20)} Open file</button>
-   <button class="tool-button" id="viewer-download">${icon("arrow_download",20)} Download</button>
+   <button class="tool-button" id="viewer-open">Open file</button>
+   <button class="tool-button" id="viewer-download">Download</button>
   </div>
   <div id="viewer-area">
-   <div id="viewer-stage">
-    <div class="viewer-placeholder">
-     <img src="${ICON_BASE}image_48_regular.svg" alt="">
-     <div>Choose a file to view</div>
-     <div class="muted" style="margin-top:7px">Images, audio, video and text files</div>
-    </div>
-   </div>
+   <div id="viewer-stage"><div class="chat-empty">Choose a file in File Browser to view it.</div></div>
    <div id="viewer-meta">No file selected</div>
   </div>`;
- content.querySelector("#viewer-open").onclick=()=>openApp("files");
- content.querySelector("#viewer-download").onclick=downloadSelectedFile;
+ c.querySelector("#viewer-open").onclick=()=>openApp("files");
+ c.querySelector("#viewer-download").onclick=downloadSelectedFile;
 }
-async function openFile(record){
- if(!record)return;
- const win=openApp("viewer");
- if(!win)return;
- const stage=win.querySelector("#viewer-stage");
- const meta=win.querySelector("#viewer-meta");
- if(viewerObjectURL){URL.revokeObjectURL(viewerObjectURL);viewerObjectURL=null}
- stage.innerHTML='<div class="muted">Loading file...</div>';
+async function openFile(r){
+ const w=openApp("viewer");
+ const stage=w.querySelector("#viewer-stage"),meta=w.querySelector("#viewer-meta");
+ if(viewerURL)URL.revokeObjectURL(viewerURL);
+ stage.textContent="Loading...";
  try{
-  const blob=await getRecordBlob(record);
-  viewerObjectURL=URL.createObjectURL(blob);
-  const type=(record.mime_type||blob.type||"").toLowerCase();
-  if(type.startsWith("image/")){
-   stage.innerHTML=`<img src="${viewerObjectURL}" alt="${escapeHTML(record.name)}">`;
-  }else if(type.startsWith("audio/")){
-   stage.innerHTML=`<audio controls autoplay src="${viewerObjectURL}"></audio>`;
-  }else if(type.startsWith("video/")){
-   stage.innerHTML=`<video controls autoplay src="${viewerObjectURL}"></video>`;
-  }else if(type.startsWith("text/")||record.name.toLowerCase().endsWith(".txt")){
-   const text=record.text_content??await blob.text();
-   stage.innerHTML=`<pre style="white-space:pre-wrap;overflow-wrap:anywhere;width:100%;height:100%;overflow:auto;padding:15px;color:#244e65">${escapeHTML(text)}</pre>`;
-  }else{
-   stage.innerHTML=`<div class="viewer-placeholder">${icon("document",48)}<div>This file type cannot be previewed.</div><div class="muted">${escapeHTML(record.mime_type||"Unknown file type")}</div></div>`;
-  }
-  meta.textContent=`${record.name}  •  ${formatBytes(record.size_bytes||blob.size)}`;
-  selectedFile=record;
- }catch(error){
-  console.error(error);
-  stage.innerHTML='<div class="viewer-placeholder">Unable to open this file.</div>';
-  meta.textContent="File could not be loaded";
-  showToast("Couldn't open file");
- }
+  const blob=await getBlob(r);
+  viewerURL=URL.createObjectURL(blob);
+  const type=(r.mime_type||blob.type||"").toLowerCase();
+  if(type.startsWith("image/"))stage.innerHTML=`<img src="${viewerURL}" alt="${escapeHTML(r.name)}">`;
+  else if(type.startsWith("audio/"))stage.innerHTML=`<audio controls src="${viewerURL}"></audio>`;
+  else if(type.startsWith("video/"))stage.innerHTML=`<video controls src="${viewerURL}"></video>`;
+  else if(type.startsWith("text/")||r.name.endsWith(".txt"))stage.innerHTML=`<pre style="white-space:pre-wrap;overflow-wrap:anywhere;width:100%;height:100%;overflow:auto;padding:15px">${escapeHTML(r.text_content??await blob.text())}</pre>`;
+  else stage.textContent="This file type cannot be previewed.";
+  meta.textContent=r.name+" · "+formatBytes(r.size_bytes||blob.size);
+  selectedFile=r;
+ }catch(e){stage.textContent="Unable to open file.";showToast("Couldn't open file")}
 }
 async function downloadSelectedFile(){
  if(!selectedFile){showToast("Select a file first");return}
  try{
-  const blob=await getRecordBlob(selectedFile);
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download=selectedFile.name;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
- }catch(error){console.error(error);showToast("Download failed")}
+  const u=URL.createObjectURL(await getBlob(selectedFile));
+  const a=document.createElement("a");a.href=u;a.download=selectedFile.name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),1500);
+ }catch(e){showToast("Download failed")}
 }
-function formatBytes(bytes){
- if(!bytes)return "0 B";
- const units=["B","KB","MB","GB"];
- const i=Math.min(Math.floor(Math.log(bytes)/Math.log(1024)),3);
- return (bytes/Math.pow(1024,i)).toFixed(i?1:0)+" "+units[i];
+function formatBytes(n){
+ if(!n)return"0 B";
+ const u=["B","KB","MB","GB"],i=Math.min(3,Math.floor(Math.log(n)/Math.log(1024)));
+ return(n/1024**i).toFixed(i?1:0)+" "+u[i];
 }
-
-/* ---------- Search ---------- */
-
-function searchFiles(query){
+function searchFiles(q){
  closeStart();
- if(!query.trim())return;
+ if(!q.trim())return;
  openApp("files");
- const found=fileRecords.filter(f=>f.name.toLowerCase().includes(query.toLowerCase()));
- if(!found.length){showToast("No matching files found");return}
- currentFolder=found[0].folder;
- renderFileList();
- showToast(`${found.length} matching file(s)`);
+ const r=fileRecords.find(x=>x.name.toLowerCase().includes(q.toLowerCase()));
+ if(!r){showToast("No matching files");return}
+ currentFolder=r.folder;renderFileList();showToast("Showing "+r.name);
 }
 
-/* ---------- Initialization ---------- */
+/* Paint */
+
+function renderPaintApp(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
+  <div id="paint-wrap">
+   <div id="paint-toolbar">
+    <label>Tool
+     <select id="paint-tool">
+      <option value="pencil">Pencil</option>
+      <option value="eraser">Eraser</option>
+      <option value="line">Line</option>
+      <option value="rect">Rectangle</option>
+      <option value="circle">Circle</option>
+     </select>
+    </label>
+    <label>Color <input type="color" id="paint-color" value="#176eaa"></label>
+    <label>Brush <input type="range" id="paint-size" min="1" max="40" value="5"></label>
+    <button class="tool-button" id="paint-undo">Undo</button>
+    <button class="tool-button" id="paint-clear">Clear</button>
+    <button class="tool-button" id="paint-save">Save to Pictures</button>
+   </div>
+   <div id="paint-canvas-wrap"><canvas id="paint-canvas" width="1000" height="620"></canvas></div>
+  </div>`;
+ const cv=c.querySelector("#paint-canvas"),ctx=cv.getContext("2d");
+ let undo=[],drawing=false,start=null,snapshot=null;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+ function remember(){
+  undo.push(ctx.getImageData(0,0,cv.width,cv.height));
+  if(undo.length>20)undo.shift();
+ }
+ function pos(e){
+  const r=cv.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};
+ }
+ function drawShape(p){
+  ctx.putImageData(snapshot,0,0);
+  ctx.lineWidth=+$("paint-size").value;
+  ctx.lineCap="round";ctx.strokeStyle=$("paint-color").value;
+  const t=$("paint-tool").value;
+  if(t==="line"){ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(p.x,p.y);ctx.stroke()}
+  if(t==="rect")ctx.strokeRect(start.x,start.y,p.x-start.x,p.y-start.y);
+  if(t==="circle"){
+   const dx=p.x-start.x,dy=p.y-start.y;
+   ctx.beginPath();ctx.ellipse(start.x,start.y,Math.abs(dx),Math.abs(dy),0,0,Math.PI*2);ctx.stroke();
+  }
+ }
+ cv.addEventListener("pointerdown",e=>{
+  drawing=true;cv.setPointerCapture(e.pointerId);start=pos(e);remember();
+  snapshot=ctx.getImageData(0,0,cv.width,cv.height);
+  if(["line","rect","circle"].includes($("paint-tool").value))return;
+  ctx.beginPath();ctx.moveTo(start.x,start.y);
+  ctx.lineWidth=+$("paint-size").value;ctx.lineCap="round";
+  ctx.strokeStyle=$("paint-tool").value==="eraser"?"#fff":$("paint-color").value;
+ });
+ cv.addEventListener("pointermove",e=>{
+  if(!drawing)return;
+  const p=pos(e),tool=$("paint-tool").value;
+  if(["line","rect","circle"].includes(tool)){drawShape(p);return}
+  ctx.lineTo(p.x,p.y);ctx.stroke();
+ });
+ cv.addEventListener("pointerup",()=>drawing=false);
+ cv.addEventListener("pointercancel",()=>drawing=false);
+ c.querySelector("#paint-undo").onclick=()=>{
+  if(undo.length)ctx.putImageData(undo.pop(),0,0);
+  else showToast("Nothing to undo");
+ };
+ c.querySelector("#paint-clear").onclick=()=>{
+  remember();ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+ };
+ c.querySelector("#paint-save").onclick=()=>cv.toBlob(async blob=>{
+  if(!blob){showToast("Couldn't create image");return}
+  const f=new File([blob],"Painting-"+Date.now()+".png",{type:"image/png"});
+  try{await uploadFiles([f],"Pictures");showToast("Painting saved to Pictures")}
+  catch(e){showToast("Save failed: "+e.message)}
+ },"image/png");
+}
+
+/* BubbleChat */
+
+const BAD_WORDS=["fuck","shit","bitch","asshole","bastard","dickhead","motherfucker","cunt","slut","whore"];
+function cleanForFilter(s){
+ return String(s).toLowerCase().normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .replace(/[013457@$!]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s","!":"i"}[c]||c))
+  .replace(/[^a-z]/g,"");
+}
+function validChatText(s){
+ const n=cleanForFilter(s);
+ return s.trim().length>0&&s.length<=2000&&!BAD_WORDS.some(w=>n.includes(w));
+}
+function renderBubbleApp(w){
+ const c=w.querySelector(".window-content");
+ c.innerHTML=`
+  <div class="toolbar"><span class="muted" id="bubble-status">BubbleChat · Frutiger Aero Messenger</span></div>
+  <div id="chat-layout">
+   <aside id="chat-side">
+    <div class="chat-section">ADD A FRIEND</div>
+    <div style="display:flex;gap:4px">
+     <input class="field" id="friend-search" placeholder="Display name">
+     <button class="tool-button" id="friend-find">Find</button>
+    </div>
+    <div id="friend-results"></div>
+    <div class="chat-section">FRIEND REQUESTS</div>
+    <div id="friend-requests"></div>
+    <div class="chat-section">FRIENDS</div>
+    <div id="friend-list"></div>
+   </aside>
+   <main id="chat-main">
+    <div class="chat-head" id="chat-head">Welcome to BubbleChat</div>
+    <div class="chat-messages" id="chat-messages"><div class="chat-empty">Add a friend to start chatting.</div></div>
+    <form class="chat-compose" id="chat-form">
+     <input class="field" id="chat-input" maxlength="2000" placeholder="Write a message..." autocomplete="off">
+     <button class="tool-button" type="submit">Send</button>
+    </form>
+   </main>
+  </div>`;
+ if(!currentUser){
+  c.querySelector("#bubble-status").textContent="Sign in to use BubbleChat.";
+  c.querySelector("#chat-form").onsubmit=e=>{e.preventDefault();showToast("Please sign in first")};
+  return;
+ }
+ c.querySelector("#friend-find").onclick=searchFriend;
+ c.querySelector("#friend-search").onkeydown=e=>{
+  if(e.key==="Enter"){e.preventDefault();searchFriend()}
+ };
+ c.querySelector("#chat-form").onsubmit=sendChatMessage;
+ refreshBubble();
+ if(chatPoll)clearInterval(chatPoll);
+ chatPoll=setInterval(()=>refreshBubble(true),6000);
+}
+async function searchFriend(){
+ const c=document.querySelector('.window[data-app="bubble"]');
+ const q=c?.querySelector("#friend-search").value.trim();
+ if(!q)return;
+ const box=c.querySelector("#friend-results");
+ box.textContent="Searching...";
+ try{
+  const {data,error}=await supa().from("profiles").select("id,display_name").ilike("display_name",q).neq("id",currentUser.id).limit(8);
+  if(error)throw error;
+  box.innerHTML="";
+  if(!data?.length){box.textContent="No matching users.";return}
+  data.forEach(p=>{
+   const row=document.createElement("div");row.className="chat-row";
+   const name=document.createElement("span");name.textContent=p.display_name||"Unnamed user";
+   const btn=document.createElement("button");btn.className="tool-button";btn.textContent="Add";
+   btn.onclick=async()=>{
+    try{
+     const {error}=await supa().from("bubblechat_friend_requests").insert({sender_id:currentUser.id,receiver_id:p.id,status:"pending"});
+     if(error)throw error;
+     showToast("Friend request sent");row.remove();refreshBubble();
+    }catch(e){showToast(e.message||"Couldn't send request")}
+   };
+   row.append(name,btn);box.append(row);
+  });
+ }catch(e){console.error(e);box.textContent="Search failed: "+e.message}
+}
+async function refreshBubble(silent=false){
+ if(!currentUser)return;
+ const c=document.querySelector('.window[data-app="bubble"]');
+ if(!c)return;
+ try{
+  const {data:req,error}=await supa().from("bubblechat_friend_requests").select("*").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`);
+  if(error)throw error;
+  const accepted=(req||[]).filter(x=>x.status==="accepted");
+  const inc=(req||[]).filter(x=>x.receiver_id===currentUser.id&&x.status==="pending");
+  const out=(req||[]).filter(x=>x.sender_id===currentUser.id&&x.status==="pending");
+  friends=accepted.map(x=>x.sender_id===currentUser.id?x.receiver_id:x.sender_id);
+  const ids=[...new Set([...friends,...inc.map(x=>x.sender_id),...out.map(x=>x.receiver_id)])];
+  chatProfiles={};
+  if(ids.length){
+   const {data:p,error:pe}=await supa().from("profiles").select("id,display_name").in("id",ids);
+   if(pe)throw pe;
+   (p||[]).forEach(x=>chatProfiles[x.id]=x.display_name||"User");
+  }
+  const requestBox=c.querySelector("#friend-requests");
+  requestBox.innerHTML="";
+  if(!inc.length&&!out.length)requestBox.innerHTML='<div class="muted">No pending requests.</div>';
+  inc.forEach(r=>{
+   const row=document.createElement("div");row.className="chat-row";
+   const name=document.createElement("span");name.textContent=chatProfiles[r.sender_id]||"User";
+   ["Accept","Reject"].forEach((label,i)=>{
+    const b=document.createElement("button");b.className="tool-button";b.textContent=label;
+    b.onclick=()=>respondRequest(r.id,i?"rejected":"accepted");
+    row.append(b);
+   });
+   row.prepend(name);requestBox.append(row);
+  });
+  out.forEach(r=>{
+   const row=document.createElement("div");row.className="muted";
+   row.textContent="Sent to "+(chatProfiles[r.receiver_id]||"User")+" · pending";
+   requestBox.append(row);
+  });
+  const friendBox=c.querySelector("#friend-list");
+  friendBox.innerHTML="";
+  if(!friends.length)friendBox.innerHTML='<div class="muted">No friends yet.</div>';
+  friends.forEach(id=>{
+   const row=document.createElement("div");
+   row.className="chat-row"+(activeChat===id?" active":"");
+   const avatar=document.createElement("span");avatar.className="chat-avatar";
+   avatar.textContent=(chatProfiles[id]||"U").slice(0,1).toUpperCase();
+   const name=document.createElement("span");name.textContent=chatProfiles[id]||"User";
+   row.append(avatar,name);
+   row.onclick=()=>{activeChat=id;renderFriendSelection();loadMessages()};
+   friendBox.append(row);
+  });
+  if(activeChat&&!friends.includes(activeChat))activeChat=null;
+  if(!silent&&activeChat)await loadMessages();
+ }catch(e){console.error(e);if(!silent)showToast("BubbleChat couldn't load: "+e.message)}
+}
+function renderFriendSelection(){
+ const c=document.querySelector('.window[data-app="bubble"]');
+ if(!c)return;
+ c.querySelectorAll("#friend-list .chat-row").forEach(row=>row.classList.toggle("active",row.textContent===(chatProfiles[activeChat]||"User")));
+ c.querySelector("#chat-head").textContent=activeChat?chatProfiles[activeChat]||"Friend":"Welcome to BubbleChat";
+}
+async function respondRequest(id,status){
+ try{
+  const {error}=await supa().from("bubblechat_friend_requests").update({status}).eq("id",id);
+  if(error)throw error;
+  showToast(status==="accepted"?"Friend request accepted":"Request rejected");
+  await refreshBubble();
+ }catch(e){showToast("Couldn't update request: "+e.message)}
+}
+async function loadMessages(){
+ const c=document.querySelector('.window[data-app="bubble"]');
+ if(!c||!activeChat)return;
+ try{
+  const {data,error}=await supa().from("bubblechat_messages").select("*")
+   .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChat}),and(sender_id.eq.${activeChat},receiver_id.eq.${currentUser.id})`)
+   .order("created_at",{ascending:true}).limit(150);
+  if(error)throw error;
+  const box=c.querySelector("#chat-messages");
+  box.innerHTML="";
+  if(!data?.length){box.innerHTML='<div class="chat-empty">Say hello and start the conversation.</div>';return}
+  data.forEach(m=>{
+   const b=document.createElement("div");
+   b.className="chat-bubble"+(m.sender_id===currentUser.id?" mine":"");
+   b.textContent=m.body;
+   const time=document.createElement("small");
+   time.textContent=new Date(m.created_at||Date.now()).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+   b.append(time);box.append(b);
+  });
+  box.scrollTop=box.scrollHeight;
+ }catch(e){
+  console.error(e);
+  c.querySelector("#chat-messages").innerHTML='<div class="chat-empty">Unable to load messages. Check your BubbleChat database policies.</div>';
+ }
+}
+async function sendChatMessage(e){
+ e.preventDefault();
+ const c=document.querySelector('.window[data-app="bubble"]');
+ const input=c?.querySelector("#chat-input");
+ const body=input?.value.trim();
+ if(!activeChat){showToast("Choose a friend first");return}
+ if(!body)return;
+ if(!validChatText(body)){showToast("Please keep messages respectful and avoid profanity.");return}
+ try{
+  const {error}=await supa().from("bubblechat_messages").insert({sender_id:currentUser.id,receiver_id:activeChat,body});
+  if(error)throw error;
+  input.value="";
+  await loadMessages();
+ }catch(e){console.error(e);showToast(e.message||"Message could not be sent")}
+}
+
+/* Start */
 
 async function initializeMachine(){
  try{
   currentUser=await getAccount();
   await loadFiles();
-  if(currentUser)showToast("Welcome back! Your account files are ready.");
-  else showToast("Welcome! Files will be saved in this browser.");
- }catch(error){
-  console.error(error);
-  showToast("SunnySide PC started in offline mode.");
- }
+  showToast(currentUser?"Welcome back! Account storage is ready.":"Welcome! Files are saved in this browser.");
+ }catch(e){console.error(e);showToast("Started in offline mode")}
 }
 initializeMachine();
 
-if(client()){
- client().auth.onAuthStateChange(async(event,session)=>{
-  const newUser=session?.user||null;
-  const changed=(currentUser?.id||null)!==(newUser?.id||null);
-  if(changed){
-   currentUser=newUser;
-   await loadFiles();
-   showToast(currentUser?"Account storage connected":"Using browser storage");
+if(supa()){
+ supa().auth.onAuthStateChange(async(_,session)=>{
+  const u=session?.user||null;
+  if((u?.id||null)!==(currentUser?.id||null)){
+   currentUser=u;
+   try{await loadFiles()}catch(e){showToast("Storage connection failed")}
+   const bw=document.querySelector('.window[data-app="bubble"]');
+   if(bw){bw.remove();document.querySelector('.task-app[data-app="bubble"]')?.remove();openApp("bubble")}
   }
  });
 }
-
-/* Clean up preview media when leaving the page */
 window.addEventListener("beforeunload",()=>{
- if(viewerObjectURL)URL.revokeObjectURL(viewerObjectURL);
+ if(viewerURL)URL.revokeObjectURL(viewerURL);
+ if(chatPoll)clearInterval(chatPoll);
 });
 </script>
 </body>
